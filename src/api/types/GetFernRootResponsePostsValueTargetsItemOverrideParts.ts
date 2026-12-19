@@ -1,0 +1,4 @@
+import { GetFernRootResponsePostsValueTargetsItemOverridePartsItem } from './GetFernRootResponsePostsValueTargetsItemOverridePartsItem';
+
+export type GetFernRootResponsePostsValueTargetsItemOverrideParts =
+  GetFernRootResponsePostsValueTargetsItemOverridePartsItem[];

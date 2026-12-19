@@ -1,0 +1,12 @@
+import * as core from '../../core';
+
+export const TikTokPrivacyLevel = {
+  PublicToEveryone: 'PUBLIC_TO_EVERYONE',
+  MutualFollowFriends: 'MUTUAL_FOLLOW_FRIENDS',
+  FollowerOfCreator: 'FOLLOWER_OF_CREATOR',
+  SelfOnly: 'SELF_ONLY',
+} as const;
+
+export type TikTokPrivacyLevel = (typeof TikTokPrivacyLevel)[keyof typeof TikTokPrivacyLevel];
+
+export const tikTokPrivacyLevel = core.cast.identity<TikTokPrivacyLevel>();
