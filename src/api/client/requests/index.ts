@@ -1,0 +1,11 @@
+export type { GetAdsRequest } from './GetAdsRequest';
+export type { WatchAdsRequest } from './WatchAdsRequest';
+export type { GetAnalyticsRequest } from './GetAnalyticsRequest';
+export type { GetConnectionsRequest } from './GetConnectionsRequest';
+export type { WatchConnectionsRequest } from './WatchConnectionsRequest';
+export type { GetEntitlementsBillingRequest } from './GetEntitlementsBillingRequest';
+export type { GetKeysWorkspacesRequest } from './GetKeysWorkspacesRequest';
+export type { GetMembersWorkspacesRequest } from './GetMembersWorkspacesRequest';
+export type { GetPostsRequest } from './GetPostsRequest';
+export type { WatchPostsRequest } from './WatchPostsRequest';
+export type { GetReviewsRequest } from './GetReviewsRequest';
