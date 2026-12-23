@@ -1,0 +1,1 @@
+export { CapabilitiesClient } from './Client';
