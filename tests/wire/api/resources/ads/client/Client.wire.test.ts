@@ -206,7 +206,7 @@ describe('AdsClient (wire)', () => {
     );
 
     const service = new AdsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.getChangeSheet({ changeSheetId: 'test-value' });
+    const result = await service.getChangeSheet('test-value');
 
     expect(capturedRequests).toHaveLength(1);
     const { url, init } = capturedRequests[0];
@@ -261,10 +261,8 @@ describe('AdsClient (wire)', () => {
 
     const service = new AdsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
-    await expect(service.getChangeSheet({ changeSheetId: 'test-value' })).rejects.toBeInstanceOf(
-      BadRequestError,
-    );
-    await expect(service.getChangeSheet({ changeSheetId: 'test-value' })).rejects.toMatchObject({
+    await expect(service.getChangeSheet('test-value')).rejects.toBeInstanceOf(BadRequestError);
+    await expect(service.getChangeSheet('test-value')).rejects.toMatchObject({
       body: {
         _tag: 'ApiBadRequestError',
         error: {
@@ -950,8 +948,7 @@ describe('AdsClient (wire)', () => {
     );
 
     const service = new AdsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.get({
-      key: 'test-value',
+    const result = await service.get('test-value', {
       stream: 'test-value',
       version: 1,
       sig: 'test-value',
@@ -1023,7 +1020,7 @@ describe('AdsClient (wire)', () => {
     const service = new AdsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
     await expect(
-      service.get({ key: 'test-value', stream: 'test-value', version: 1, sig: 'test-value' }),
+      service.get('test-value', { stream: 'test-value', version: 1, sig: 'test-value' }),
     ).rejects.toBeInstanceOf(UnauthorizedError);
   });
 
@@ -1045,7 +1042,7 @@ describe('AdsClient (wire)', () => {
 
     const service = new AdsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
     const events: unknown[] = [];
-    for await (const event of await service.watch({ key: 'test-value' })) {
+    for await (const event of await service.watch('test-value')) {
       events.push(event);
     }
 
@@ -1078,7 +1075,7 @@ describe('AdsClient (wire)', () => {
     const service = new AdsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
     const drainStream = async () => {
       const events: unknown[] = [];
-      for await (const event of await service.watch({ key: 'test-value' })) {
+      for await (const event of await service.watch('test-value')) {
         events.push(event);
       }
       return events;

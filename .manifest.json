@@ -27,7 +27,26 @@
     },
     "api": {
       "baseUrl": "https://api.peal.social",
-      "environments": [],
+      "environments": [
+        {
+          "name": "Production",
+          "urls": [
+            {
+              "name": "Production",
+              "url": "https://api.peal.social"
+            }
+          ]
+        },
+        {
+          "name": "Local",
+          "urls": [
+            {
+              "name": "Local",
+              "url": "http://127.0.0.1:4000"
+            }
+          ]
+        }
+      ],
       "environmentVariables": [],
       "defaultEnvironment": "Production",
       "auth": {
@@ -56,6 +75,7 @@
       "multiTenant": false,
       "additionalConstructorParameters": [],
       "timeoutMs": 60000,
+      "pathParameterStyle": "wrapped",
       "respectOptionalRequestBody": true
     },
     "package": {
@@ -94,7 +114,7 @@
           },
           {
             "title": "Standard Webhooks Verification (HMAC-SHA256)",
-            "content": "Peal signs every outbound webhook delivery using Standard Webhooks headers (`webhook-id`, `webhook-timestamp`, `webhook-signature` with `v1,<base64>` HMAC-SHA256 over `${webhookId}.${webhookTimestamp}.${rawBody}`).\n\nUse `client.webhooks.constructEvent(rawBody, headers, secret)` (TypeScript) or `client.webhooks.construct_event(raw_body, headers, secret)` (Python) from the `.fernignore`d SDK wrapper (`packages/sdk/fern/custom/`) to verify signatures with constant-time comparison and 5-minute replay protection.\n"
+            "content": "Peal signs every outbound webhook delivery using Standard Webhooks headers (`webhook-id`, `webhook-timestamp`, `webhook-signature` with `v1,<base64>` HMAC-SHA256 over `${webhookId}.${webhookTimestamp}.${rawBody}`).\n\nUse `client.webhooks.constructEvent(rawBody, headers, secret)` (TypeScript) or `client.webhooks.construct_event(raw_body, headers, secret)` (Python) to check the signature. Both reject requests more than five minutes old.\n"
           },
           {
             "title": "Human-in-the-Loop Ads Safety",
@@ -1021,7 +1041,6 @@
     "src/api/resources/queues/client/requests/index.ts",
     "src/api/resources/connectSessions/client/index.ts",
     "src/api/resources/connectSessions/index.ts",
-    "src/api/resources/connectSessions/client/requests/index.ts",
     "src/api/resources/connections/client/index.ts",
     "src/api/resources/connections/index.ts",
     "src/api/resources/connections/client/requests/index.ts",
@@ -1030,7 +1049,6 @@
     "src/api/resources/reviews/client/requests/index.ts",
     "src/api/resources/media/client/index.ts",
     "src/api/resources/media/index.ts",
-    "src/api/resources/media/client/requests/index.ts",
     "src/api/resources/profiles/client/index.ts",
     "src/api/resources/profiles/index.ts",
     "src/api/resources/profiles/client/requests/index.ts",
@@ -1057,32 +1075,18 @@
     "src/http/handlers/handler-chain.ts",
     "src/api/resources/workspaces/client/requests/GetKeysWorkspacesRequest.ts",
     "src/api/resources/workspaces/client/requests/GetMembersWorkspacesRequest.ts",
-    "src/api/resources/ads/client/requests/GetChangeSheetAdsRequest.ts",
     "src/api/resources/ads/client/requests/GetAdsRequest.ts",
-    "src/api/resources/ads/client/requests/WatchAdsRequest.ts",
     "src/api/resources/analytics/client/requests/ListAccountMetricsAnalyticsRequest.ts",
     "src/api/resources/analytics/client/requests/ListPaidAdMetricsAnalyticsRequest.ts",
     "src/api/resources/analytics/client/requests/GetDeltaAnalyticsRequest.ts",
     "src/api/resources/analytics/client/requests/ListPostMetricsAnalyticsRequest.ts",
     "src/api/resources/analytics/client/requests/GetAnalyticsRequest.ts",
-    "src/api/resources/posts/client/requests/RetryTargetPostsRequest.ts",
     "src/api/resources/posts/client/requests/GetPostsRequest.ts",
-    "src/api/resources/posts/client/requests/WatchPostsRequest.ts",
     "src/api/resources/billing/client/requests/GetEntitlementsBillingRequest.ts",
     "src/api/resources/queues/client/requests/GetSlotsQueuesRequest.ts",
-    "src/api/resources/connectSessions/client/requests/GetConnectSessionsRequest.ts",
-    "src/api/resources/connectSessions/client/requests/FinalizeConnectSessionRequest.ts",
     "src/api/resources/connections/client/requests/GetConnectionsRequest.ts",
-    "src/api/resources/connections/client/requests/WatchConnectionsRequest.ts",
     "src/api/resources/reviews/client/requests/GetReviewsRequest.ts",
-    "src/api/resources/media/client/requests/AbortUploadMediaRequest.ts",
-    "src/api/resources/media/client/requests/CompleteMediaUploadRequest.ts",
-    "src/api/resources/media/client/requests/ResignMediaPartsRequest.ts",
     "src/api/resources/profiles/client/requests/ListProfilesRequest.ts",
-    "src/api/resources/profiles/client/requests/GetProfilesRequest.ts",
-    "src/api/resources/profiles/client/requests/UpsertProfileBody.ts",
-    "src/api/resources/webhooks/client/requests/ReplayDeliveryWebhooksRequest.ts",
-    "src/api/resources/webhooks/client/requests/SendTestWebhookRequest.ts",
     "src/api/resources/webhooks/client/requests/ListWebhooksRequest.ts",
     "reference.md",
     "CONTRIBUTING.md",
@@ -1195,6 +1199,7 @@
     "src/api/resources/billing/client/requests/RemovePaymentMethodRequest.ts",
     "src/api/resources/queues/client/requests/ConfigureQueueSlotsRequest.ts",
     "src/api/resources/connectSessions/client/requests/CreateConnectSessionRequest.ts",
+    "src/api/resources/connectSessions/client/requests/FinalizeConnectSessionRequest.ts",
     "src/api/resources/connections/client/requests/BlueskyAppPasswordConnectRequest.ts",
     "src/api/resources/connections/client/requests/ConnectSocialAccountRequest.ts",
     "src/api/resources/connections/client/requests/CreateConnectLinkRequest.ts",
@@ -1208,10 +1213,14 @@
     "src/api/resources/media/client/requests/MarkMediaReadyRequest.ts",
     "src/api/resources/media/client/requests/IngestMediaFromUrlRequest.ts",
     "src/api/resources/media/client/requests/InitiateMediaUploadRequest.ts",
+    "src/api/resources/media/client/requests/CompleteMediaUploadRequest.ts",
+    "src/api/resources/media/client/requests/ResignMediaPartsRequest.ts",
     "src/api/resources/media/client/requests/ReserveMediaUploadRequest.ts",
     "src/api/resources/profiles/client/requests/CreateProfileRequest.ts",
+    "src/api/resources/profiles/client/requests/UpsertProfileBody.ts",
     "src/api/resources/webhooks/client/requests/RegisterWebhookEndpointRequest.ts",
     "src/api/resources/webhooks/client/requests/RevokeWebhookEndpointRequest.ts",
+    "src/api/resources/webhooks/client/requests/SendTestWebhookRequest.ts",
     "src/core/stream/Stream.ts",
     "src/auth/BearerAuthProvider.ts",
     "src/auth/index.ts",

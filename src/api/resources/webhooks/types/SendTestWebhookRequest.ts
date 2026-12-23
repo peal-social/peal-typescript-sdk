@@ -1,10 +1,11 @@
 import * as core from '../../../../core';
-import { SendTestWebhookRequest } from '../client/requests/SendTestWebhookRequest';
 
 /**
  * Optional event type override when sending a synthetic test webhook ping.
  */
-export type { SendTestWebhookRequest };
+export interface SendTestWebhookRequest {
+  eventType?: string;
+}
 
 /**
  * Cast schema for the SendTestWebhookRequest model — a bare identity (see cast.ts): this

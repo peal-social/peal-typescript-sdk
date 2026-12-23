@@ -138,6 +138,7 @@ export class QueuesClient extends BaseService {
 
   /**
    * Reads the workspace's weekly publishing slots and the time zone they were saved in. Returns `null` when none were ever configured.
+   * @param {string} key - Your workspace's ID, such as `ws_northstar`.
    * @param {Peal.GetSlotsQueuesRequest} request
    * @param {QueuesClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.GetSlotsQueuesResponse>} - Success
@@ -149,18 +150,18 @@ export class QueuesClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.queues.getSlots({
-   *         key: "key"
-   *     })
+   *     await client.queues.getSlots("key")
    */
   getSlots(
-    request: Peal.GetSlotsQueuesRequest,
+    key: string,
+    request: Peal.GetSlotsQueuesRequest = {},
     requestOptions?: QueuesClient.RequestOptions,
   ): HttpResponsePromise<Peal.GetSlotsQueuesResponse> {
-    return HttpResponsePromise.fromPromise(this.__getSlots(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__getSlots(key, request, requestOptions));
   }
   private async __getSlots(
-    request: Peal.GetSlotsQueuesRequest,
+    key: string,
+    request: Peal.GetSlotsQueuesRequest = {},
     requestOptions?: QueuesClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.GetSlotsQueuesResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.getSlotsConfig, requestOptions);
@@ -197,7 +198,7 @@ export class QueuesClient extends BaseService {
       .setDeclaredErrorStatuses([401, 403, 422])
       .addPathParam({
         key: 'key',
-        value: request.key,
+        value: key,
       })
       .addQueryParam({
         key: 'stream',

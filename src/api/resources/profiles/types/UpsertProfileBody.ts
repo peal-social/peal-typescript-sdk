@@ -1,10 +1,13 @@
 import * as core from '../../../../core';
-import { UpsertProfileBody } from '../client/requests/UpsertProfileBody';
 
 /**
  * Payload for idempotent upsert of a customer profile by `externalId`.
  */
-export type { UpsertProfileBody };
+export interface UpsertProfileBody {
+  displayName: string;
+  metadata?: Record<string, string>;
+  timeZone?: string;
+}
 
 /**
  * Cast schema for the UpsertProfileBody model — a bare identity (see cast.ts): this

@@ -32,8 +32,10 @@ import {
   GetConnectSessionsResponse,
   getConnectSessionsResponseResponse,
 } from '../types/GetConnectSessionsResponse';
-import { FinalizeConnectSessionRequest, GetConnectSessionsRequest } from './requests';
-import { finalizeConnectSessionRequestRequest } from '../types/FinalizeConnectSessionRequest';
+import {
+  FinalizeConnectSessionRequest,
+  finalizeConnectSessionRequestRequest,
+} from '../types/FinalizeConnectSessionRequest';
 import {
   FinalizeConnectSessionsResponse,
   finalizeConnectSessionsResponseResponse,
@@ -158,7 +160,7 @@ export class ConnectSessionsClient extends BaseService {
 
   /**
    * Returns a connect session's status, so you can tell whether the customer finished.
-   * @param {Peal.GetConnectSessionsRequest} request
+   * @param {string} sessionId -
    * @param {ConnectSessionsClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.GetConnectSessionsResponse>} - Success
    *
@@ -172,18 +174,16 @@ export class ConnectSessionsClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.connectSessions.get({
-   *         sessionId: "sessionId"
-   *     })
+   *     await client.connectSessions.get("sessionId")
    */
   get(
-    request: Peal.GetConnectSessionsRequest,
+    sessionId: string,
     requestOptions?: ConnectSessionsClient.RequestOptions,
   ): HttpResponsePromise<Peal.GetConnectSessionsResponse> {
-    return HttpResponsePromise.fromPromise(this.__get(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__get(sessionId, requestOptions));
   }
   private async __get(
-    request: Peal.GetConnectSessionsRequest,
+    sessionId: string,
     requestOptions?: ConnectSessionsClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.GetConnectSessionsResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.getConfig, requestOptions);
@@ -220,7 +220,7 @@ export class ConnectSessionsClient extends BaseService {
       .setDeclaredErrorStatuses([400, 401, 403, 404, 409, 503])
       .addPathParam({
         key: 'sessionId',
-        value: request.sessionId,
+        value: sessionId,
       })
       .build();
     return this.client.callWithRawResponse<Peal.GetConnectSessionsResponse>(_request);
@@ -228,6 +228,7 @@ export class ConnectSessionsClient extends BaseService {
 
   /**
    * Completes a session by choosing which connected accounts to keep. The accounts have to be connected first.
+   * @param {string} sessionId -
    * @param {Peal.FinalizeConnectSessionRequest} request
    * @param {ConnectSessionsClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.FinalizeConnectSessionsResponse>} - Success
@@ -242,18 +243,19 @@ export class ConnectSessionsClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.connectSessions.finalize({
-   *         sessionId: "sessionId",
+   *     await client.connectSessions.finalize("sessionId", {
    *         selectedAccountIds: ["selectedAccountIds"]
    *     })
    */
   finalize(
+    sessionId: string,
     request: Peal.FinalizeConnectSessionRequest,
     requestOptions?: ConnectSessionsClient.RequestOptions,
   ): HttpResponsePromise<Peal.FinalizeConnectSessionsResponse> {
-    return HttpResponsePromise.fromPromise(this.__finalize(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__finalize(sessionId, request, requestOptions));
   }
   private async __finalize(
+    sessionId: string,
     request: Peal.FinalizeConnectSessionRequest,
     requestOptions?: ConnectSessionsClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.FinalizeConnectSessionsResponse>> {
@@ -291,10 +293,10 @@ export class ConnectSessionsClient extends BaseService {
       .setDeclaredErrorStatuses([400, 401, 403, 404, 409, 503])
       .addPathParam({
         key: 'sessionId',
-        value: request.sessionId,
+        value: sessionId,
       })
       .addHeaderParam({ key: 'Content-Type', value: 'application/json' })
-      .addBody({ selectedAccountIds: request.selectedAccountIds })
+      .addBody(request)
       .build();
     return this.client.callWithRawResponse<Peal.FinalizeConnectSessionsResponse>(_request);
   }

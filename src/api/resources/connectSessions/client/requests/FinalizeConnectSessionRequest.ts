@@ -1,4 +1,1 @@
-export interface FinalizeConnectSessionRequest {
-  sessionId: string;
-  selectedAccountIds: string[];
-}
+export * from '../../types/FinalizeConnectSessionRequest';

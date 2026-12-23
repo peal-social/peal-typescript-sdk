@@ -51,16 +51,17 @@ import {
   abortUploadMediaResponseResponse,
 } from '../types/AbortUploadMediaResponse';
 import {
-  AbortUploadMediaRequest,
   CompleteMediaUploadRequest,
-  ResignMediaPartsRequest,
-} from './requests';
-import { completeMediaUploadRequestRequest } from '../types/CompleteMediaUploadRequest';
+  completeMediaUploadRequestRequest,
+} from '../types/CompleteMediaUploadRequest';
 import {
   CompleteUploadMediaResponse,
   completeUploadMediaResponseResponse,
 } from '../types/CompleteUploadMediaResponse';
-import { resignMediaPartsRequestRequest } from '../types/ResignMediaPartsRequest';
+import {
+  ResignMediaPartsRequest,
+  resignMediaPartsRequestRequest,
+} from '../types/ResignMediaPartsRequest';
 import {
   ResignUploadPartsMediaResponse,
   resignUploadPartsMediaResponseResponse,
@@ -464,7 +465,7 @@ export class MediaClient extends BaseService {
 
   /**
    * Stops an unfinished upload and removes the parts you've already sent.
-   * @param {Peal.AbortUploadMediaRequest} request
+   * @param {string} mediaId -
    * @param {MediaClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.AbortUploadMediaResponse>} - Success
    *
@@ -478,18 +479,16 @@ export class MediaClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.media.abortUpload({
-   *         mediaId: "mediaId"
-   *     })
+   *     await client.media.abortUpload("mediaId")
    */
   abortUpload(
-    request: Peal.AbortUploadMediaRequest,
+    mediaId: string,
     requestOptions?: MediaClient.RequestOptions,
   ): HttpResponsePromise<Peal.AbortUploadMediaResponse> {
-    return HttpResponsePromise.fromPromise(this.__abortUpload(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__abortUpload(mediaId, requestOptions));
   }
   private async __abortUpload(
-    request: Peal.AbortUploadMediaRequest,
+    mediaId: string,
     requestOptions?: MediaClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.AbortUploadMediaResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.abortUploadConfig, requestOptions);
@@ -526,7 +525,7 @@ export class MediaClient extends BaseService {
       .setDeclaredErrorStatuses([400, 401, 403, 404, 409, 503])
       .addPathParam({
         key: 'mediaId',
-        value: request.mediaId,
+        value: mediaId,
       })
       .build();
     return this.client.callWithRawResponse<Peal.AbortUploadMediaResponse>(_request);
@@ -534,6 +533,7 @@ export class MediaClient extends BaseService {
 
   /**
    * Marks the file as ready to use in posts. For a file sent in parts, include each part's `etag`.
+   * @param {string} mediaId -
    * @param {Peal.CompleteMediaUploadRequest} request
    * @param {MediaClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.CompleteUploadMediaResponse>} - Success
@@ -548,18 +548,18 @@ export class MediaClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.media.completeUpload({
-   *         mediaId: "mediaId"
-   *     })
+   *     await client.media.completeUpload("mediaId", {})
    */
   completeUpload(
-    request: Peal.CompleteMediaUploadRequest,
+    mediaId: string,
+    request: Peal.CompleteMediaUploadRequest = {},
     requestOptions?: MediaClient.RequestOptions,
   ): HttpResponsePromise<Peal.CompleteUploadMediaResponse> {
-    return HttpResponsePromise.fromPromise(this.__completeUpload(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__completeUpload(mediaId, request, requestOptions));
   }
   private async __completeUpload(
-    request: Peal.CompleteMediaUploadRequest,
+    mediaId: string,
+    request: Peal.CompleteMediaUploadRequest = {},
     requestOptions?: MediaClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.CompleteUploadMediaResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.completeUploadConfig, requestOptions);
@@ -596,16 +596,17 @@ export class MediaClient extends BaseService {
       .setDeclaredErrorStatuses([400, 401, 403, 404, 409, 503])
       .addPathParam({
         key: 'mediaId',
-        value: request.mediaId,
+        value: mediaId,
       })
       .addHeaderParam({ key: 'Content-Type', value: 'application/json' })
-      .addBody({ parts: request.parts, sha256: request.sha256 })
+      .addBody(request)
       .build();
     return this.client.callWithRawResponse<Peal.CompleteUploadMediaResponse>(_request);
   }
 
   /**
    * Returns new addresses for parts of a large upload whose addresses have expired.
+   * @param {string} mediaId -
    * @param {Peal.ResignMediaPartsRequest} request
    * @param {MediaClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.ResignUploadPartsMediaResponse>} - Success
@@ -620,18 +621,21 @@ export class MediaClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.media.resignUploadParts({
-   *         mediaId: "mediaId",
+   *     await client.media.resignUploadParts("mediaId", {
    *         partNumbers: [1]
    *     })
    */
   resignUploadParts(
+    mediaId: string,
     request: Peal.ResignMediaPartsRequest,
     requestOptions?: MediaClient.RequestOptions,
   ): HttpResponsePromise<Peal.ResignUploadPartsMediaResponse> {
-    return HttpResponsePromise.fromPromise(this.__resignUploadParts(request, requestOptions));
+    return HttpResponsePromise.fromPromise(
+      this.__resignUploadParts(mediaId, request, requestOptions),
+    );
   }
   private async __resignUploadParts(
+    mediaId: string,
     request: Peal.ResignMediaPartsRequest,
     requestOptions?: MediaClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.ResignUploadPartsMediaResponse>> {
@@ -669,10 +673,10 @@ export class MediaClient extends BaseService {
       .setDeclaredErrorStatuses([400, 401, 403, 404, 409, 503])
       .addPathParam({
         key: 'mediaId',
-        value: request.mediaId,
+        value: mediaId,
       })
       .addHeaderParam({ key: 'Content-Type', value: 'application/json' })
-      .addBody({ partNumbers: request.partNumbers })
+      .addBody(request)
       .build();
     return this.client.callWithRawResponse<Peal.ResignUploadPartsMediaResponse>(_request);
   }

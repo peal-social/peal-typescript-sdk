@@ -115,8 +115,7 @@ describe('QueuesClient (wire)', () => {
     );
 
     const service = new QueuesClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.getSlots({
-      key: 'test-value',
+    const result = await service.getSlots('test-value', {
       stream: 'test-value',
       version: 1,
       sig: 'test-value',
@@ -154,7 +153,7 @@ describe('QueuesClient (wire)', () => {
     const service = new QueuesClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
     await expect(
-      service.getSlots({ key: 'test-value', stream: 'test-value', version: 1, sig: 'test-value' }),
+      service.getSlots('test-value', { stream: 'test-value', version: 1, sig: 'test-value' }),
     ).rejects.toBeInstanceOf(UnauthorizedError);
   });
 });

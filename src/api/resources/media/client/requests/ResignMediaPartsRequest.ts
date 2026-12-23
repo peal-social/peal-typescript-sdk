@@ -1,4 +1,1 @@
-export interface ResignMediaPartsRequest {
-  mediaId: string;
-  partNumbers: number[];
-}
+export * from '../../types/ResignMediaPartsRequest';

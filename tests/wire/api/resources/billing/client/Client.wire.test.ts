@@ -344,8 +344,7 @@ describe('BillingClient (wire)', () => {
     );
 
     const service = new BillingClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.getEntitlements({
-      key: 'test-value',
+    const result = await service.getEntitlements('test-value', {
       stream: 'test-value',
       version: 1,
       sig: 'test-value',
@@ -392,8 +391,7 @@ describe('BillingClient (wire)', () => {
     const service = new BillingClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
     await expect(
-      service.getEntitlements({
-        key: 'test-value',
+      service.getEntitlements('test-value', {
         stream: 'test-value',
         version: 1,
         sig: 'test-value',

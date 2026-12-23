@@ -228,7 +228,7 @@ describe('PostsClient (wire)', () => {
     );
 
     const service = new PostsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.retryTarget({ postId: 'test-value', targetId: 'test-value' });
+    const result = await service.retryTarget('test-value', 'test-value');
 
     expect(capturedRequests).toHaveLength(1);
     const { url, init } = capturedRequests[0];
@@ -266,12 +266,10 @@ describe('PostsClient (wire)', () => {
 
     const service = new PostsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
-    await expect(
-      service.retryTarget({ postId: 'test-value', targetId: 'test-value' }),
-    ).rejects.toBeInstanceOf(BadRequestError);
-    await expect(
-      service.retryTarget({ postId: 'test-value', targetId: 'test-value' }),
-    ).rejects.toMatchObject({
+    await expect(service.retryTarget('test-value', 'test-value')).rejects.toBeInstanceOf(
+      BadRequestError,
+    );
+    await expect(service.retryTarget('test-value', 'test-value')).rejects.toMatchObject({
       body: {
         _tag: 'ApiBadRequestError',
         error: {
@@ -937,8 +935,7 @@ describe('PostsClient (wire)', () => {
     );
 
     const service = new PostsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.get({
-      key: 'test-value',
+    const result = await service.get('test-value', {
       stream: 'test-value',
       version: 1,
       sig: 'test-value',
@@ -1001,7 +998,7 @@ describe('PostsClient (wire)', () => {
     const service = new PostsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
     await expect(
-      service.get({ key: 'test-value', stream: 'test-value', version: 1, sig: 'test-value' }),
+      service.get('test-value', { stream: 'test-value', version: 1, sig: 'test-value' }),
     ).rejects.toBeInstanceOf(UnauthorizedError);
   });
 
@@ -1023,7 +1020,7 @@ describe('PostsClient (wire)', () => {
 
     const service = new PostsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
     const events: unknown[] = [];
-    for await (const event of await service.watch({ key: 'test-value' })) {
+    for await (const event of await service.watch('test-value')) {
       events.push(event);
     }
 
@@ -1056,7 +1053,7 @@ describe('PostsClient (wire)', () => {
     const service = new PostsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
     const drainStream = async () => {
       const events: unknown[] = [];
-      for await (const event of await service.watch({ key: 'test-value' })) {
+      for await (const event of await service.watch('test-value')) {
         events.push(event);
       }
       return events;

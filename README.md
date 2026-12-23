@@ -56,7 +56,7 @@ Every write command returns a `CommandReceipt` containing `{ stream, version, si
 
 Peal signs every outbound webhook delivery using Standard Webhooks headers (`webhook-id`, `webhook-timestamp`, `webhook-signature` with `v1,<base64>` HMAC-SHA256 over `${webhookId}.${webhookTimestamp}.${rawBody}`).
 
-Use `client.webhooks.constructEvent(rawBody, headers, secret)` (TypeScript) or `client.webhooks.construct_event(raw_body, headers, secret)` (Python) from the `.fernignore`d SDK wrapper (`packages/sdk/fern/custom/`) to verify signatures with constant-time comparison and 5-minute replay protection.
+Use `client.webhooks.constructEvent(rawBody, headers, secret)` (TypeScript) or `client.webhooks.construct_event(raw_body, headers, secret)` (Python) to check the signature. Both reject requests more than five minutes old.
 
 ## Human-in-the-Loop Ads Safety
 
@@ -117,7 +117,7 @@ This SDK allows you to configure different environments for API requests.
 import { PealClient, PealEnvironment } from '@peal-social/sdk';
 
 const client = new PealClient({
-  environment: PealEnvironment.Default,
+  environment: PealEnvironment.Production,
 });
 ```
 
@@ -163,9 +163,7 @@ The SDK uses async iterators, so you can consume the responses using a `for awai
 import { PealClient } from '@peal-social/sdk';
 
 const client = new PealClient({ token: 'YOUR_TOKEN' });
-const response = await client.ads.watch({
-  key: 'key',
-});
+const response = await client.ads.watch('key');
 for await (const item of response) {
   console.log(item);
 }

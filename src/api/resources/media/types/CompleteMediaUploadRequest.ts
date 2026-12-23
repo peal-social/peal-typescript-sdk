@@ -5,13 +5,22 @@ import {
   completeMediaUploadRequestPartsItemRequest,
   completeMediaUploadRequestPartsItemResponse,
 } from './CompleteMediaUploadRequestPartsItem';
-import { CompleteMediaUploadRequest } from '../client/requests/CompleteMediaUploadRequest';
 import { CompleteMediaUploadRequestParts } from '../../../types/CompleteMediaUploadRequestParts';
 
 /**
  * Payload completing a single PUT or S3 multipart media upload.
  */
-export type { CompleteMediaUploadRequest };
+export interface CompleteMediaUploadRequest {
+  parts?: CompleteMediaUploadRequestPartsItem[];
+  sha256?: string;
+}
+
+export namespace CompleteMediaUploadRequest {
+  export type Parts = CompleteMediaUploadRequestParts;
+  export namespace Parts {
+    export type Item = CompleteMediaUploadRequestPartsItem;
+  }
+}
 
 /**
  * Cast schema for the CompleteMediaUploadRequest model — a bare identity (see cast.ts): this

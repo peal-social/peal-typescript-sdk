@@ -43,7 +43,7 @@ describe('PostsClient', () => {
     });
     Object.assign(service, { client: { callWithRawResponse } });
 
-    await service.retryTarget({ postId: 'test-value', targetId: 'test-value' });
+    await service.retryTarget('test-value', 'test-value');
 
     expect(callWithRawResponse).toHaveBeenCalledTimes(1);
     const request = callWithRawResponse.mock.calls[0][0];
@@ -141,7 +141,7 @@ describe('PostsClient', () => {
     });
     Object.assign(service, { client: { callWithRawResponse } });
 
-    await service.get({ key: 'test-value', stream: 'test-value', version: 1, sig: 'test-value' });
+    await service.get('test-value', { stream: 'test-value', version: 1, sig: 'test-value' });
 
     expect(callWithRawResponse).toHaveBeenCalledTimes(1);
     const request = callWithRawResponse.mock.calls[0][0];

@@ -33,7 +33,6 @@ import { ApiForbiddenErrorEncoded } from '../../../types/ApiForbiddenErrorEncode
 import { ApiNotFoundErrorEncoded } from '../../../types/ApiNotFoundErrorEncoded';
 import { ApiConflictErrorEncoded } from '../../../types/ApiConflictErrorEncoded';
 import { ApiServiceUnavailableErrorEncoded } from '../../../types/ApiServiceUnavailableErrorEncoded';
-import { GetPostsRequest, RetryTargetPostsRequest, WatchPostsRequest } from './requests';
 import { ValidatePostRequest, validatePostRequestRequest } from '../types/ValidatePostRequest';
 import {
   ValidatePostsResponse,
@@ -54,6 +53,7 @@ import { UpdatePostRequest, updatePostRequestRequest } from '../types/UpdatePost
 import { UpdateUnprocessableEntityResponse } from '../types/UpdateUnprocessableEntityResponse';
 import { GetPostsResponse, getPostsResponseResponse } from '../types/GetPostsResponse';
 import { ConsistencyTimeoutEncoded } from '../../../types/ConsistencyTimeoutEncoded';
+import { GetPostsRequest } from './requests';
 import { WatchPostsResponse, watchPostsResponseResponse } from '../types/WatchPostsResponse';
 
 export declare namespace PostsClient {
@@ -335,7 +335,8 @@ export class PostsClient extends BaseService {
 
   /**
    * Publishes again to a target that failed. Targets that are already live are left alone.
-   * @param {Peal.RetryTargetPostsRequest} request
+   * @param {string} postId -
+   * @param {string} targetId -
    * @param {PostsClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.RetryTargetPostsResponse>} - Success
    *
@@ -349,19 +350,18 @@ export class PostsClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.posts.retryTarget({
-   *         postId: "postId",
-   *         targetId: "targetId"
-   *     })
+   *     await client.posts.retryTarget("postId", "targetId")
    */
   retryTarget(
-    request: Peal.RetryTargetPostsRequest,
+    postId: string,
+    targetId: string,
     requestOptions?: PostsClient.RequestOptions,
   ): HttpResponsePromise<Peal.RetryTargetPostsResponse> {
-    return HttpResponsePromise.fromPromise(this.__retryTarget(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__retryTarget(postId, targetId, requestOptions));
   }
   private async __retryTarget(
-    request: Peal.RetryTargetPostsRequest,
+    postId: string,
+    targetId: string,
     requestOptions?: PostsClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.RetryTargetPostsResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.retryTargetConfig, requestOptions);
@@ -398,11 +398,11 @@ export class PostsClient extends BaseService {
       .setDeclaredErrorStatuses([400, 401, 403, 404, 409, 503])
       .addPathParam({
         key: 'postId',
-        value: request.postId,
+        value: postId,
       })
       .addPathParam({
         key: 'targetId',
-        value: request.targetId,
+        value: targetId,
       })
       .build();
     return this.client.callWithRawResponse<Peal.RetryTargetPostsResponse>(_request);
@@ -770,6 +770,7 @@ export class PostsClient extends BaseService {
 
   /**
    * Returns every post in the workspace with its status and targets.
+   * @param {string} key - Your workspace's ID, such as `ws_northstar`.
    * @param {Peal.GetPostsRequest} request
    * @param {PostsClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.GetPostsResponse>} - Success
@@ -781,18 +782,18 @@ export class PostsClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.posts.get({
-   *         key: "key"
-   *     })
+   *     await client.posts.get("key")
    */
   get(
-    request: Peal.GetPostsRequest,
+    key: string,
+    request: Peal.GetPostsRequest = {},
     requestOptions?: PostsClient.RequestOptions,
   ): HttpResponsePromise<Peal.GetPostsResponse> {
-    return HttpResponsePromise.fromPromise(this.__get(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__get(key, request, requestOptions));
   }
   private async __get(
-    request: Peal.GetPostsRequest,
+    key: string,
+    request: Peal.GetPostsRequest = {},
     requestOptions?: PostsClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.GetPostsResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.getConfig, requestOptions);
@@ -829,7 +830,7 @@ export class PostsClient extends BaseService {
       .setDeclaredErrorStatuses([401, 403, 422])
       .addPathParam({
         key: 'key',
-        value: request.key,
+        value: key,
       })
       .addQueryParam({
         key: 'stream',
@@ -849,7 +850,7 @@ export class PostsClient extends BaseService {
 
   /**
    * Sends the current posts, then again whenever one changes status.
-   * @param {WatchPostsRequest} request
+   * @param {string} key - Your workspace's ID, such as `ws_northstar`.
    * @param {PostsClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Stream<WatchPostsResponse>>} - Success
    *
@@ -859,18 +860,16 @@ export class PostsClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.posts.watch({
-   *         key: "key"
-   *     })
+   *     await client.posts.watch("key")
    */
   public watch(
-    request: WatchPostsRequest,
+    key: string,
     requestOptions?: PostsClient.RequestOptions,
   ): HttpResponsePromise<Stream<WatchPostsResponse>> {
-    return HttpResponsePromise.fromPromise(this.__watch(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__watch(key, requestOptions));
   }
   private async __watch(
-    request: WatchPostsRequest,
+    key: string,
     requestOptions?: PostsClient.RequestOptions,
   ): Promise<WithRawResponse<Stream<WatchPostsResponse>>> {
     const resolvedConfig = this.getResolvedConfig(this.watchConfig, requestOptions);
@@ -908,7 +907,7 @@ export class PostsClient extends BaseService {
       .setDeclaredErrorStatuses([401, 403])
       .addPathParam({
         key: 'key',
-        value: request.key,
+        value: key,
       })
       .addHeaderParam({ key: 'Accept', value: 'text/event-stream' })
       .build();

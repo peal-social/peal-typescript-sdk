@@ -171,12 +171,7 @@ describe('WorkspacesClient', () => {
     });
     Object.assign(service, { client: { callWithRawResponse } });
 
-    await service.getKeys({
-      key: 'test-value',
-      stream: 'test-value',
-      version: 1,
-      sig: 'test-value',
-    });
+    await service.getKeys('test-value', { stream: 'test-value', version: 1, sig: 'test-value' });
 
     expect(callWithRawResponse).toHaveBeenCalledTimes(1);
     const request = callWithRawResponse.mock.calls[0][0];
@@ -196,12 +191,7 @@ describe('WorkspacesClient', () => {
     });
     Object.assign(service, { client: { callWithRawResponse } });
 
-    await service.getMembers({
-      key: 'test-value',
-      stream: 'test-value',
-      version: 1,
-      sig: 'test-value',
-    });
+    await service.getMembers('test-value', { stream: 'test-value', version: 1, sig: 'test-value' });
 
     expect(callWithRawResponse).toHaveBeenCalledTimes(1);
     const request = callWithRawResponse.mock.calls[0][0];

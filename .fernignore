@@ -1,4 +1,8 @@
-# Specify files that shouldn't be modified by Fern
-.fern/replay.lock
-.fern/replay.yml
-.gitattributes
+# Files owned by Peal, kept when Fern regenerates this repository.
+# Their source is packages/sdk/fern/custom/typescript in peal-social/peal.
+
+.fernignore
+src/index.ts
+src/wrapper/
+tests/unit/custom/
+LICENSE

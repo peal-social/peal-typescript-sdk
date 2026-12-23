@@ -27,12 +27,7 @@ describe('QueuesClient', () => {
     });
     Object.assign(service, { client: { callWithRawResponse } });
 
-    await service.getSlots({
-      key: 'test-value',
-      stream: 'test-value',
-      version: 1,
-      sig: 'test-value',
-    });
+    await service.getSlots('test-value', { stream: 'test-value', version: 1, sig: 'test-value' });
 
     expect(callWithRawResponse).toHaveBeenCalledTimes(1);
     const request = callWithRawResponse.mock.calls[0][0];

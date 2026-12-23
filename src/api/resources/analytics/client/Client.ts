@@ -466,6 +466,7 @@ export class AnalyticsClient extends BaseService {
 
   /**
    * Returns post results and ad results for the workspace, kept separate.
+   * @param {string} key - Your workspace's ID, such as `ws_northstar`.
    * @param {Peal.GetAnalyticsRequest} request
    * @param {AnalyticsClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.GetAnalyticsResponse>} - Success
@@ -477,18 +478,18 @@ export class AnalyticsClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.analytics.get({
-   *         key: "key"
-   *     })
+   *     await client.analytics.get("key")
    */
   get(
-    request: Peal.GetAnalyticsRequest,
+    key: string,
+    request: Peal.GetAnalyticsRequest = {},
     requestOptions?: AnalyticsClient.RequestOptions,
   ): HttpResponsePromise<Peal.GetAnalyticsResponse> {
-    return HttpResponsePromise.fromPromise(this.__get(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__get(key, request, requestOptions));
   }
   private async __get(
-    request: Peal.GetAnalyticsRequest,
+    key: string,
+    request: Peal.GetAnalyticsRequest = {},
     requestOptions?: AnalyticsClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.GetAnalyticsResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.getConfig, requestOptions);
@@ -525,7 +526,7 @@ export class AnalyticsClient extends BaseService {
       .setDeclaredErrorStatuses([401, 403, 422])
       .addPathParam({
         key: 'key',
-        value: request.key,
+        value: key,
       })
       .addQueryParam({
         key: 'stream',

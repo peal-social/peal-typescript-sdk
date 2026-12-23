@@ -21,14 +21,14 @@ import { ApiForbiddenErrorEncoded } from '../../../types/ApiForbiddenErrorEncode
 import { ApiNotFoundErrorEncoded } from '../../../types/ApiNotFoundErrorEncoded';
 import { ApiConflictErrorEncoded } from '../../../types/ApiConflictErrorEncoded';
 import { ApiServiceUnavailableErrorEncoded } from '../../../types/ApiServiceUnavailableErrorEncoded';
-import { GetProfilesRequest, ListProfilesRequest, UpsertProfileBody } from './requests';
+import { ListProfilesRequest } from './requests';
 import { CreateProfileRequest, createProfileRequestRequest } from '../types/CreateProfileRequest';
 import {
   CreateProfilesResponse,
   createProfilesResponseResponse,
 } from '../types/CreateProfilesResponse';
 import { GetProfilesResponse, getProfilesResponseResponse } from '../types/GetProfilesResponse';
-import { upsertProfileBodyRequest } from '../types/UpsertProfileBody';
+import { UpsertProfileBody, upsertProfileBodyRequest } from '../types/UpsertProfileBody';
 import {
   UpsertByExternalIdProfilesResponse,
   upsertByExternalIdProfilesResponseResponse,
@@ -240,7 +240,7 @@ export class ProfilesClient extends BaseService {
 
   /**
    * Returns one customer profile.
-   * @param {Peal.GetProfilesRequest} request
+   * @param {string} profileId -
    * @param {ProfilesClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.GetProfilesResponse>} - Success
    *
@@ -254,18 +254,16 @@ export class ProfilesClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.profiles.get({
-   *         profileId: "profileId"
-   *     })
+   *     await client.profiles.get("profileId")
    */
   get(
-    request: Peal.GetProfilesRequest,
+    profileId: string,
     requestOptions?: ProfilesClient.RequestOptions,
   ): HttpResponsePromise<Peal.GetProfilesResponse> {
-    return HttpResponsePromise.fromPromise(this.__get(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__get(profileId, requestOptions));
   }
   private async __get(
-    request: Peal.GetProfilesRequest,
+    profileId: string,
     requestOptions?: ProfilesClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.GetProfilesResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.getConfig, requestOptions);
@@ -302,7 +300,7 @@ export class ProfilesClient extends BaseService {
       .setDeclaredErrorStatuses([400, 401, 403, 404, 409, 503])
       .addPathParam({
         key: 'profileId',
-        value: request.profileId,
+        value: profileId,
       })
       .build();
     return this.client.callWithRawResponse<Peal.GetProfilesResponse>(_request);
@@ -310,6 +308,7 @@ export class ProfilesClient extends BaseService {
 
   /**
    * Creates a profile for your own customer ID, or updates it if it already exists. You can call it as often as you like.
+   * @param {string} externalId -
    * @param {Peal.UpsertProfileBody} request
    * @param {ProfilesClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.UpsertByExternalIdProfilesResponse>} - Success
@@ -324,18 +323,21 @@ export class ProfilesClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.profiles.upsertByExternalId({
-   *         externalId: "externalId",
+   *     await client.profiles.upsertByExternalId("externalId", {
    *         displayName: "displayName"
    *     })
    */
   upsertByExternalId(
+    externalId: string,
     request: Peal.UpsertProfileBody,
     requestOptions?: ProfilesClient.RequestOptions,
   ): HttpResponsePromise<Peal.UpsertByExternalIdProfilesResponse> {
-    return HttpResponsePromise.fromPromise(this.__upsertByExternalId(request, requestOptions));
+    return HttpResponsePromise.fromPromise(
+      this.__upsertByExternalId(externalId, request, requestOptions),
+    );
   }
   private async __upsertByExternalId(
+    externalId: string,
     request: Peal.UpsertProfileBody,
     requestOptions?: ProfilesClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.UpsertByExternalIdProfilesResponse>> {
@@ -373,14 +375,10 @@ export class ProfilesClient extends BaseService {
       .setDeclaredErrorStatuses([400, 401, 403, 404, 409, 503])
       .addPathParam({
         key: 'externalId',
-        value: request.externalId,
+        value: externalId,
       })
       .addHeaderParam({ key: 'Content-Type', value: 'application/json' })
-      .addBody({
-        displayName: request.displayName,
-        metadata: request.metadata,
-        timeZone: request.timeZone,
-      })
+      .addBody(request)
       .build();
     return this.client.callWithRawResponse<Peal.UpsertByExternalIdProfilesResponse>(_request);
   }

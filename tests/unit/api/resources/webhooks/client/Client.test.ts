@@ -43,7 +43,7 @@ describe('WebhooksClient', () => {
     });
     Object.assign(service, { client: { callWithRawResponse } });
 
-    await service.replayDelivery({ endpointId: 'test-value', deliveryId: 'test-value' });
+    await service.replayDelivery('test-value', 'test-value');
 
     expect(callWithRawResponse).toHaveBeenCalledTimes(1);
     const request = callWithRawResponse.mock.calls[0][0];
@@ -61,7 +61,7 @@ describe('WebhooksClient', () => {
     });
     Object.assign(service, { client: { callWithRawResponse } });
 
-    await service.sendTest({ ...({} as any), endpointId: 'test-value' });
+    await service.sendTest('test-value', {} as never);
 
     expect(callWithRawResponse).toHaveBeenCalledTimes(1);
     const request = callWithRawResponse.mock.calls[0][0];
@@ -78,7 +78,7 @@ describe('WebhooksClient', () => {
     });
     Object.assign(service, { client: { callWithRawResponse } });
 
-    await service.list({ key: 'test-value', stream: 'test-value', version: 1, sig: 'test-value' });
+    await service.list('test-value', { stream: 'test-value', version: 1, sig: 'test-value' });
 
     expect(callWithRawResponse).toHaveBeenCalledTimes(1);
     const request = callWithRawResponse.mock.calls[0][0];

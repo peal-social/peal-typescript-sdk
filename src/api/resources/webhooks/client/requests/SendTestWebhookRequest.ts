@@ -1,4 +1,1 @@
-export interface SendTestWebhookRequest {
-  endpointId: string;
-  eventType?: string;
-}
+export * from '../../types/SendTestWebhookRequest';

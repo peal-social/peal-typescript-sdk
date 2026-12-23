@@ -199,10 +199,7 @@ describe('WebhooksClient (wire)', () => {
     );
 
     const service = new WebhooksClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.replayDelivery({
-      endpointId: 'test-value',
-      deliveryId: 'test-value',
-    });
+    const result = await service.replayDelivery('test-value', 'test-value');
 
     expect(capturedRequests).toHaveLength(1);
     const { url, init } = capturedRequests[0];
@@ -245,12 +242,10 @@ describe('WebhooksClient (wire)', () => {
 
     const service = new WebhooksClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
-    await expect(
-      service.replayDelivery({ endpointId: 'test-value', deliveryId: 'test-value' }),
-    ).rejects.toBeInstanceOf(BadRequestError);
-    await expect(
-      service.replayDelivery({ endpointId: 'test-value', deliveryId: 'test-value' }),
-    ).rejects.toMatchObject({
+    await expect(service.replayDelivery('test-value', 'test-value')).rejects.toBeInstanceOf(
+      BadRequestError,
+    );
+    await expect(service.replayDelivery('test-value', 'test-value')).rejects.toMatchObject({
       body: {
         _tag: 'ApiBadRequestError',
         error: {
@@ -288,10 +283,7 @@ describe('WebhooksClient (wire)', () => {
     );
 
     const service = new WebhooksClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.sendTest({
-      ...{ eventType: 'test-value' },
-      endpointId: 'test-value',
-    });
+    const result = await service.sendTest('test-value', { eventType: 'test-value' });
 
     expect(capturedRequests).toHaveLength(1);
     const { url, init } = capturedRequests[0];
@@ -336,21 +328,21 @@ describe('WebhooksClient (wire)', () => {
     const service = new WebhooksClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
     await expect(
-      service.sendTest({ ...{ eventType: 'test-value' }, endpointId: 'test-value' }),
+      service.sendTest('test-value', { eventType: 'test-value' }),
     ).rejects.toBeInstanceOf(BadRequestError);
-    await expect(
-      service.sendTest({ ...{ eventType: 'test-value' }, endpointId: 'test-value' }),
-    ).rejects.toMatchObject({
-      body: {
-        _tag: 'ApiBadRequestError',
-        error: {
-          code: 'INVALID_REQUEST',
-          hint: 'test-value',
-          message: 'test-value',
-          retryable: true,
+    await expect(service.sendTest('test-value', { eventType: 'test-value' })).rejects.toMatchObject(
+      {
+        body: {
+          _tag: 'ApiBadRequestError',
+          error: {
+            code: 'INVALID_REQUEST',
+            hint: 'test-value',
+            message: 'test-value',
+            retryable: true,
+          },
         },
       },
-    });
+    );
   });
 
   it('list sends the real wire request and decodes the response', async () => {
@@ -374,8 +366,7 @@ describe('WebhooksClient (wire)', () => {
     );
 
     const service = new WebhooksClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.list({
-      key: 'test-value',
+    const result = await service.list('test-value', {
       stream: 'test-value',
       version: 1,
       sig: 'test-value',
@@ -412,7 +403,7 @@ describe('WebhooksClient (wire)', () => {
     const service = new WebhooksClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
     await expect(
-      service.list({ key: 'test-value', stream: 'test-value', version: 1, sig: 'test-value' }),
+      service.list('test-value', { stream: 'test-value', version: 1, sig: 'test-value' }),
     ).rejects.toBeInstanceOf(UnauthorizedError);
   });
 });

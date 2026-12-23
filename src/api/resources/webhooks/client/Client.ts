@@ -43,11 +43,9 @@ import { ApiNotFoundErrorEncoded } from '../../../types/ApiNotFoundErrorEncoded'
 import { ApiConflictErrorEncoded } from '../../../types/ApiConflictErrorEncoded';
 import { ApiServiceUnavailableErrorEncoded } from '../../../types/ApiServiceUnavailableErrorEncoded';
 import {
-  ListWebhooksRequest,
-  ReplayDeliveryWebhooksRequest,
   SendTestWebhookRequest,
-} from './requests';
-import { sendTestWebhookRequestRequest } from '../types/SendTestWebhookRequest';
+  sendTestWebhookRequestRequest,
+} from '../types/SendTestWebhookRequest';
 import {
   SendTestWebhooksResponse,
   sendTestWebhooksResponseResponse,
@@ -55,6 +53,7 @@ import {
 import { ListWebhooksResponse, listWebhooksResponseResponse } from '../types/ListWebhooksResponse';
 import { ForbiddenEncoded } from '../../../types/ForbiddenEncoded';
 import { ConsistencyTimeoutEncoded } from '../../../types/ConsistencyTimeoutEncoded';
+import { ListWebhooksRequest } from './requests';
 
 export declare namespace WebhooksClient {
   export type Options = Partial<BaseClientOptions>;
@@ -268,7 +267,8 @@ export class WebhooksClient extends BaseService {
 
   /**
    * Sends a failed webhook delivery again.
-   * @param {Peal.ReplayDeliveryWebhooksRequest} request
+   * @param {string} endpointId -
+   * @param {string} deliveryId -
    * @param {WebhooksClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.ReplayDeliveryWebhooksResponse>} - Success
    *
@@ -282,19 +282,20 @@ export class WebhooksClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.webhooks.replayDelivery({
-   *         endpointId: "endpointId",
-   *         deliveryId: "deliveryId"
-   *     })
+   *     await client.webhooks.replayDelivery("endpointId", "deliveryId")
    */
   replayDelivery(
-    request: Peal.ReplayDeliveryWebhooksRequest,
+    endpointId: string,
+    deliveryId: string,
     requestOptions?: WebhooksClient.RequestOptions,
   ): HttpResponsePromise<Peal.ReplayDeliveryWebhooksResponse> {
-    return HttpResponsePromise.fromPromise(this.__replayDelivery(request, requestOptions));
+    return HttpResponsePromise.fromPromise(
+      this.__replayDelivery(endpointId, deliveryId, requestOptions),
+    );
   }
   private async __replayDelivery(
-    request: Peal.ReplayDeliveryWebhooksRequest,
+    endpointId: string,
+    deliveryId: string,
     requestOptions?: WebhooksClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.ReplayDeliveryWebhooksResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.replayDeliveryConfig, requestOptions);
@@ -331,11 +332,11 @@ export class WebhooksClient extends BaseService {
       .setDeclaredErrorStatuses([400, 401, 403, 404, 409, 503])
       .addPathParam({
         key: 'endpointId',
-        value: request.endpointId,
+        value: endpointId,
       })
       .addPathParam({
         key: 'deliveryId',
-        value: request.deliveryId,
+        value: deliveryId,
       })
       .build();
     return this.client.callWithRawResponse<Peal.ReplayDeliveryWebhooksResponse>(_request);
@@ -343,6 +344,7 @@ export class WebhooksClient extends BaseService {
 
   /**
    * Sends a signed test event to a webhook.
+   * @param {string} endpointId -
    * @param {Peal.SendTestWebhookRequest} request
    * @param {WebhooksClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.SendTestWebhooksResponse>} - Success
@@ -357,18 +359,18 @@ export class WebhooksClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.webhooks.sendTest({
-   *         endpointId: "endpointId"
-   *     })
+   *     await client.webhooks.sendTest("endpointId", {})
    */
   sendTest(
-    request: Peal.SendTestWebhookRequest,
+    endpointId: string,
+    request: Peal.SendTestWebhookRequest = {},
     requestOptions?: WebhooksClient.RequestOptions,
   ): HttpResponsePromise<Peal.SendTestWebhooksResponse> {
-    return HttpResponsePromise.fromPromise(this.__sendTest(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__sendTest(endpointId, request, requestOptions));
   }
   private async __sendTest(
-    request: Peal.SendTestWebhookRequest,
+    endpointId: string,
+    request: Peal.SendTestWebhookRequest = {},
     requestOptions?: WebhooksClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.SendTestWebhooksResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.sendTestConfig, requestOptions);
@@ -405,16 +407,17 @@ export class WebhooksClient extends BaseService {
       .setDeclaredErrorStatuses([400, 401, 403, 404, 409, 503])
       .addPathParam({
         key: 'endpointId',
-        value: request.endpointId,
+        value: endpointId,
       })
       .addHeaderParam({ key: 'Content-Type', value: 'application/json' })
-      .addBody({ eventType: request.eventType })
+      .addBody(request)
       .build();
     return this.client.callWithRawResponse<Peal.SendTestWebhooksResponse>(_request);
   }
 
   /**
    * Lists active webhook endpoints with their URL, events and creation time. Signing secrets are never returned. Requires an owner; API keys need the `workspace:write` scope.
+   * @param {string} key - Your workspace's ID, such as `ws_northstar`.
    * @param {Peal.ListWebhooksRequest} request
    * @param {WebhooksClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.ListWebhooksResponse>} - Success
@@ -426,18 +429,18 @@ export class WebhooksClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.webhooks.list({
-   *         key: "key"
-   *     })
+   *     await client.webhooks.list("key")
    */
   list(
-    request: Peal.ListWebhooksRequest,
+    key: string,
+    request: Peal.ListWebhooksRequest = {},
     requestOptions?: WebhooksClient.RequestOptions,
   ): HttpResponsePromise<Peal.ListWebhooksResponse> {
-    return HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__list(key, request, requestOptions));
   }
   private async __list(
-    request: Peal.ListWebhooksRequest,
+    key: string,
+    request: Peal.ListWebhooksRequest = {},
     requestOptions?: WebhooksClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.ListWebhooksResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.listConfig, requestOptions);
@@ -474,7 +477,7 @@ export class WebhooksClient extends BaseService {
       .setDeclaredErrorStatuses([401, 403, 422])
       .addPathParam({
         key: 'key',
-        value: request.key,
+        value: key,
       })
       .addQueryParam({
         key: 'stream',

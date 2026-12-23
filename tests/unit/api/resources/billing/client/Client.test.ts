@@ -75,8 +75,7 @@ describe('BillingClient', () => {
     });
     Object.assign(service, { client: { callWithRawResponse } });
 
-    await service.getEntitlements({
-      key: 'test-value',
+    await service.getEntitlements('test-value', {
       stream: 'test-value',
       version: 1,
       sig: 'test-value',

@@ -833,8 +833,7 @@ describe('WorkspacesClient (wire)', () => {
     );
 
     const service = new WorkspacesClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.getKeys({
-      key: 'test-value',
+    const result = await service.getKeys('test-value', {
       stream: 'test-value',
       version: 1,
       sig: 'test-value',
@@ -874,7 +873,7 @@ describe('WorkspacesClient (wire)', () => {
     const service = new WorkspacesClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
     await expect(
-      service.getKeys({ key: 'test-value', stream: 'test-value', version: 1, sig: 'test-value' }),
+      service.getKeys('test-value', { stream: 'test-value', version: 1, sig: 'test-value' }),
     ).rejects.toBeInstanceOf(UnauthorizedError);
   });
 
@@ -902,8 +901,7 @@ describe('WorkspacesClient (wire)', () => {
     );
 
     const service = new WorkspacesClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.getMembers({
-      key: 'test-value',
+    const result = await service.getMembers('test-value', {
       stream: 'test-value',
       version: 1,
       sig: 'test-value',
@@ -945,12 +943,7 @@ describe('WorkspacesClient (wire)', () => {
     const service = new WorkspacesClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
     await expect(
-      service.getMembers({
-        key: 'test-value',
-        stream: 'test-value',
-        version: 1,
-        sig: 'test-value',
-      }),
+      service.getMembers('test-value', { stream: 'test-value', version: 1, sig: 'test-value' }),
     ).rejects.toBeInstanceOf(UnauthorizedError);
   });
 });
