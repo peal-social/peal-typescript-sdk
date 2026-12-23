@@ -1,6 +1,6 @@
 {
   "name": "@peal-social/sdk",
-  "version": "2.0.0-alpha.0",
+  "version": "2.0.0-alpha.2",
   "description": "Official Peal SDK for social media scheduling (8 networks) and Meta/Google Ads control plane.",
   "source": "./src/index.ts",
   "type": "commonjs",

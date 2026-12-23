@@ -52,10 +52,10 @@ export class RequestBuilder<Page extends unknown[] = unknown[]> {
       headers: new Map(),
       cookies: new Map(),
     };
-    this.addHeaderParam({ key: 'User-Agent', value: '@peal-social/sdk/2.0.0-alpha.0' });
+    this.addHeaderParam({ key: 'User-Agent', value: '@peal-social/sdk/2.0.0-alpha.2' });
     this.addHeaderParam({ key: 'X-Fern-Language', value: 'JavaScript' });
     this.addHeaderParam({ key: 'X-Fern-SDK-Name', value: '@peal-social/sdk' });
-    this.addHeaderParam({ key: 'X-Fern-SDK-Version', value: '2.0.0-alpha.0' });
+    this.addHeaderParam({ key: 'X-Fern-SDK-Version', value: '2.0.0-alpha.2' });
     this.addHeaderParam({ key: 'X-Fern-Runtime', value: RUNTIME.type });
     if (RUNTIME.version !== undefined) {
       this.addHeaderParam({ key: 'X-Fern-Runtime-Version', value: RUNTIME.version });
