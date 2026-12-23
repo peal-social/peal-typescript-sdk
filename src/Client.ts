@@ -132,8 +132,8 @@ export class PealClient {
     const identityHeaders = {
       'X-Fern-Language': 'JavaScript',
       'X-Fern-SDK-Name': '@peal-social/sdk',
-      'X-Fern-SDK-Version': '2.0.0-alpha.0',
-      'User-Agent': '@peal-social/sdk/2.0.0-alpha.0',
+      'X-Fern-SDK-Version': '2.0.0-alpha.1',
+      'User-Agent': '@peal-social/sdk/2.0.0-alpha.1',
       'X-Fern-Runtime': RUNTIME.type,
       ...(RUNTIME.version !== undefined ? { 'X-Fern-Runtime-Version': RUNTIME.version } : {}),
     };
