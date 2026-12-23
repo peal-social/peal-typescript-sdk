@@ -75,7 +75,7 @@ import {
 } from '../types/GetConnectionsResponse';
 import { ForbiddenEncoded } from '../../../types/ForbiddenEncoded';
 import { ConsistencyTimeoutEncoded } from '../../../types/ConsistencyTimeoutEncoded';
-import { GetConnectionsRequest, WatchConnectionsRequest } from './requests';
+import { GetConnectionsRequest } from './requests';
 import {
   WatchConnectionsResponse,
   watchConnectionsResponseResponse,
@@ -620,6 +620,7 @@ export class ConnectionsClient extends BaseService {
 
   /**
    * Returns connected social accounts with their status, and active client connect links.
+   * @param {string} key - Your workspace's ID, such as `ws_northstar`.
    * @param {Peal.GetConnectionsRequest} request
    * @param {ConnectionsClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.GetConnectionsResponse>} - Success
@@ -631,18 +632,18 @@ export class ConnectionsClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.connections.get({
-   *         key: "key"
-   *     })
+   *     await client.connections.get("key")
    */
   get(
-    request: Peal.GetConnectionsRequest,
+    key: string,
+    request: Peal.GetConnectionsRequest = {},
     requestOptions?: ConnectionsClient.RequestOptions,
   ): HttpResponsePromise<Peal.GetConnectionsResponse> {
-    return HttpResponsePromise.fromPromise(this.__get(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__get(key, request, requestOptions));
   }
   private async __get(
-    request: Peal.GetConnectionsRequest,
+    key: string,
+    request: Peal.GetConnectionsRequest = {},
     requestOptions?: ConnectionsClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.GetConnectionsResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.getConfig, requestOptions);
@@ -679,7 +680,7 @@ export class ConnectionsClient extends BaseService {
       .setDeclaredErrorStatuses([401, 403, 422])
       .addPathParam({
         key: 'key',
-        value: request.key,
+        value: key,
       })
       .addQueryParam({
         key: 'stream',
@@ -699,7 +700,7 @@ export class ConnectionsClient extends BaseService {
 
   /**
    * Sends the current connections, then again whenever one is added, removed, or needs reconnecting.
-   * @param {WatchConnectionsRequest} request
+   * @param {string} key - Your workspace's ID, such as `ws_northstar`.
    * @param {ConnectionsClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Stream<WatchConnectionsResponse>>} - Success
    *
@@ -709,18 +710,16 @@ export class ConnectionsClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.connections.watch({
-   *         key: "key"
-   *     })
+   *     await client.connections.watch("key")
    */
   public watch(
-    request: WatchConnectionsRequest,
+    key: string,
     requestOptions?: ConnectionsClient.RequestOptions,
   ): HttpResponsePromise<Stream<WatchConnectionsResponse>> {
-    return HttpResponsePromise.fromPromise(this.__watch(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__watch(key, requestOptions));
   }
   private async __watch(
-    request: WatchConnectionsRequest,
+    key: string,
     requestOptions?: ConnectionsClient.RequestOptions,
   ): Promise<WithRawResponse<Stream<WatchConnectionsResponse>>> {
     const resolvedConfig = this.getResolvedConfig(this.watchConfig, requestOptions);
@@ -758,7 +757,7 @@ export class ConnectionsClient extends BaseService {
       .setDeclaredErrorStatuses([401, 403])
       .addPathParam({
         key: 'key',
-        value: request.key,
+        value: key,
       })
       .addHeaderParam({ key: 'Accept', value: 'text/event-stream' })
       .build();

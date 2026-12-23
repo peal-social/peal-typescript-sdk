@@ -1,10 +1,11 @@
 import * as core from '../../../../core';
-import { FinalizeConnectSessionRequest } from '../client/requests/FinalizeConnectSessionRequest';
 
 /**
  * Request payload to finalize headless page/account selection.
  */
-export type { FinalizeConnectSessionRequest };
+export interface FinalizeConnectSessionRequest {
+  selectedAccountIds: string[];
+}
 
 /**
  * Cast schema for the FinalizeConnectSessionRequest model — a bare identity (see cast.ts): this

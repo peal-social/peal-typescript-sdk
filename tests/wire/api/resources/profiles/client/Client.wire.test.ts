@@ -254,7 +254,7 @@ describe('ProfilesClient (wire)', () => {
     );
 
     const service = new ProfilesClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.get({ profileId: 'test-value' });
+    const result = await service.get('test-value');
 
     expect(capturedRequests).toHaveLength(1);
     const { url, init } = capturedRequests[0];
@@ -300,8 +300,8 @@ describe('ProfilesClient (wire)', () => {
 
     const service = new ProfilesClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
-    await expect(service.get({ profileId: 'test-value' })).rejects.toBeInstanceOf(BadRequestError);
-    await expect(service.get({ profileId: 'test-value' })).rejects.toMatchObject({
+    await expect(service.get('test-value')).rejects.toBeInstanceOf(BadRequestError);
+    await expect(service.get('test-value')).rejects.toMatchObject({
       body: {
         _tag: 'ApiBadRequestError',
         error: {
@@ -343,9 +343,10 @@ describe('ProfilesClient (wire)', () => {
     );
 
     const service = new ProfilesClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.upsertByExternalId({
-      ...{ displayName: 'test-value', metadata: { key: 'test-value' }, timeZone: 'test-value' },
-      externalId: 'test-value',
+    const result = await service.upsertByExternalId('test-value', {
+      displayName: 'test-value',
+      metadata: { key: 'test-value' },
+      timeZone: 'test-value',
     });
 
     expect(capturedRequests).toHaveLength(1);
@@ -399,15 +400,17 @@ describe('ProfilesClient (wire)', () => {
     const service = new ProfilesClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
     await expect(
-      service.upsertByExternalId({
-        ...{ displayName: 'test-value', metadata: { key: 'test-value' }, timeZone: 'test-value' },
-        externalId: 'test-value',
+      service.upsertByExternalId('test-value', {
+        displayName: 'test-value',
+        metadata: { key: 'test-value' },
+        timeZone: 'test-value',
       }),
     ).rejects.toBeInstanceOf(BadRequestError);
     await expect(
-      service.upsertByExternalId({
-        ...{ displayName: 'test-value', metadata: { key: 'test-value' }, timeZone: 'test-value' },
-        externalId: 'test-value',
+      service.upsertByExternalId('test-value', {
+        displayName: 'test-value',
+        metadata: { key: 'test-value' },
+        timeZone: 'test-value',
       }),
     ).rejects.toMatchObject({
       body: {

@@ -390,6 +390,7 @@ export class BillingClient extends BaseService {
 
   /**
    * Returns the workspace's plan, its limits, and X usage this month.
+   * @param {string} key - Your workspace's ID, such as `ws_northstar`.
    * @param {Peal.GetEntitlementsBillingRequest} request
    * @param {BillingClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.GetEntitlementsBillingResponse>} - Success
@@ -401,18 +402,18 @@ export class BillingClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.billing.getEntitlements({
-   *         key: "key"
-   *     })
+   *     await client.billing.getEntitlements("key")
    */
   getEntitlements(
-    request: Peal.GetEntitlementsBillingRequest,
+    key: string,
+    request: Peal.GetEntitlementsBillingRequest = {},
     requestOptions?: BillingClient.RequestOptions,
   ): HttpResponsePromise<Peal.GetEntitlementsBillingResponse> {
-    return HttpResponsePromise.fromPromise(this.__getEntitlements(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__getEntitlements(key, request, requestOptions));
   }
   private async __getEntitlements(
-    request: Peal.GetEntitlementsBillingRequest,
+    key: string,
+    request: Peal.GetEntitlementsBillingRequest = {},
     requestOptions?: BillingClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.GetEntitlementsBillingResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.getEntitlementsConfig, requestOptions);
@@ -449,7 +450,7 @@ export class BillingClient extends BaseService {
       .setDeclaredErrorStatuses([401, 403, 422])
       .addPathParam({
         key: 'key',
-        value: request.key,
+        value: key,
       })
       .addQueryParam({
         key: 'stream',

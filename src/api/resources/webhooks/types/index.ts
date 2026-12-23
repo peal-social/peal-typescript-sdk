@@ -2,6 +2,7 @@ export type { RegisterWebhookEndpointRequest } from './RegisterWebhookEndpointRe
 export type { RevokeWebhookEndpointRequest } from './RevokeWebhookEndpointRequest';
 export type { ReplayDeliveryWebhooksResponse } from './ReplayDeliveryWebhooksResponse';
 export type { SendTestWebhooksResponse } from './SendTestWebhooksResponse';
+export type { SendTestWebhookRequest } from './SendTestWebhookRequest';
 export type { ListWebhooksResponse } from './ListWebhooksResponse';
 export type { ListWebhooksResponseEndpointsValue } from './ListWebhooksResponseEndpointsValue';
 export type { RegisterForbiddenResponse } from './RegisterForbiddenResponse';

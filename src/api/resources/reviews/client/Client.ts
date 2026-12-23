@@ -313,6 +313,7 @@ export class ReviewsClient extends BaseService {
 
   /**
    * Returns review batches with how many posts have been decided.
+   * @param {string} key - Your workspace's ID, such as `ws_northstar`.
    * @param {Peal.GetReviewsRequest} request
    * @param {ReviewsClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.GetReviewsResponse>} - Success
@@ -324,18 +325,18 @@ export class ReviewsClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.reviews.get({
-   *         key: "key"
-   *     })
+   *     await client.reviews.get("key")
    */
   get(
-    request: Peal.GetReviewsRequest,
+    key: string,
+    request: Peal.GetReviewsRequest = {},
     requestOptions?: ReviewsClient.RequestOptions,
   ): HttpResponsePromise<Peal.GetReviewsResponse> {
-    return HttpResponsePromise.fromPromise(this.__get(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__get(key, request, requestOptions));
   }
   private async __get(
-    request: Peal.GetReviewsRequest,
+    key: string,
+    request: Peal.GetReviewsRequest = {},
     requestOptions?: ReviewsClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.GetReviewsResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.getConfig, requestOptions);
@@ -372,7 +373,7 @@ export class ReviewsClient extends BaseService {
       .setDeclaredErrorStatuses([401, 403, 422])
       .addPathParam({
         key: 'key',
-        value: request.key,
+        value: key,
       })
       .addQueryParam({
         key: 'stream',

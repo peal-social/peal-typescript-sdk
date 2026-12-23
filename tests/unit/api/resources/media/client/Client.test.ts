@@ -75,7 +75,7 @@ describe('MediaClient', () => {
     });
     Object.assign(service, { client: { callWithRawResponse } });
 
-    await service.abortUpload({ mediaId: 'test-value' });
+    await service.abortUpload('test-value');
 
     expect(callWithRawResponse).toHaveBeenCalledTimes(1);
     const request = callWithRawResponse.mock.calls[0][0];
@@ -92,7 +92,7 @@ describe('MediaClient', () => {
     });
     Object.assign(service, { client: { callWithRawResponse } });
 
-    await service.completeUpload({ ...({} as any), mediaId: 'test-value' });
+    await service.completeUpload('test-value', {} as never);
 
     expect(callWithRawResponse).toHaveBeenCalledTimes(1);
     const request = callWithRawResponse.mock.calls[0][0];
@@ -109,7 +109,7 @@ describe('MediaClient', () => {
     });
     Object.assign(service, { client: { callWithRawResponse } });
 
-    await service.resignUploadParts({ ...({} as any), mediaId: 'test-value' });
+    await service.resignUploadParts('test-value', {} as never);
 
     expect(callWithRawResponse).toHaveBeenCalledTimes(1);
     const request = callWithRawResponse.mock.calls[0][0];

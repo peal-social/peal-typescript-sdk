@@ -46,7 +46,7 @@ describe('ProfilesClient', () => {
     });
     Object.assign(service, { client: { callWithRawResponse } });
 
-    await service.get({ profileId: 'test-value' });
+    await service.get('test-value');
 
     expect(callWithRawResponse).toHaveBeenCalledTimes(1);
     const request = callWithRawResponse.mock.calls[0][0];
@@ -63,7 +63,7 @@ describe('ProfilesClient', () => {
     });
     Object.assign(service, { client: { callWithRawResponse } });
 
-    await service.upsertByExternalId({ ...({} as any), externalId: 'test-value' });
+    await service.upsertByExternalId('test-value', {} as never);
 
     expect(callWithRawResponse).toHaveBeenCalledTimes(1);
     const request = callWithRawResponse.mock.calls[0][0];

@@ -932,6 +932,7 @@ export class WorkspacesClient extends BaseService {
 
   /**
    * Lists API keys with their name, scopes, and status. It never returns the keys themselves.
+   * @param {string} key - Your workspace's ID, such as `ws_northstar`.
    * @param {Peal.GetKeysWorkspacesRequest} request
    * @param {WorkspacesClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.GetKeysWorkspacesResponse>} - Success
@@ -943,18 +944,18 @@ export class WorkspacesClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.workspaces.getKeys({
-   *         key: "key"
-   *     })
+   *     await client.workspaces.getKeys("key")
    */
   getKeys(
-    request: Peal.GetKeysWorkspacesRequest,
+    key: string,
+    request: Peal.GetKeysWorkspacesRequest = {},
     requestOptions?: WorkspacesClient.RequestOptions,
   ): HttpResponsePromise<Peal.GetKeysWorkspacesResponse> {
-    return HttpResponsePromise.fromPromise(this.__getKeys(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__getKeys(key, request, requestOptions));
   }
   private async __getKeys(
-    request: Peal.GetKeysWorkspacesRequest,
+    key: string,
+    request: Peal.GetKeysWorkspacesRequest = {},
     requestOptions?: WorkspacesClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.GetKeysWorkspacesResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.getKeysConfig, requestOptions);
@@ -991,7 +992,7 @@ export class WorkspacesClient extends BaseService {
       .setDeclaredErrorStatuses([401, 403, 422])
       .addPathParam({
         key: 'key',
-        value: request.key,
+        value: key,
       })
       .addQueryParam({
         key: 'stream',
@@ -1011,6 +1012,7 @@ export class WorkspacesClient extends BaseService {
 
   /**
    * Lists members with their roles, and invitations that are still open.
+   * @param {string} key - Your workspace's ID, such as `ws_northstar`.
    * @param {Peal.GetMembersWorkspacesRequest} request
    * @param {WorkspacesClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.GetMembersWorkspacesResponse>} - Success
@@ -1022,18 +1024,18 @@ export class WorkspacesClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.workspaces.getMembers({
-   *         key: "key"
-   *     })
+   *     await client.workspaces.getMembers("key")
    */
   getMembers(
-    request: Peal.GetMembersWorkspacesRequest,
+    key: string,
+    request: Peal.GetMembersWorkspacesRequest = {},
     requestOptions?: WorkspacesClient.RequestOptions,
   ): HttpResponsePromise<Peal.GetMembersWorkspacesResponse> {
-    return HttpResponsePromise.fromPromise(this.__getMembers(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__getMembers(key, request, requestOptions));
   }
   private async __getMembers(
-    request: Peal.GetMembersWorkspacesRequest,
+    key: string,
+    request: Peal.GetMembersWorkspacesRequest = {},
     requestOptions?: WorkspacesClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.GetMembersWorkspacesResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.getMembersConfig, requestOptions);
@@ -1070,7 +1072,7 @@ export class WorkspacesClient extends BaseService {
       .setDeclaredErrorStatuses([401, 403, 422])
       .addPathParam({
         key: 'key',
-        value: request.key,
+        value: key,
       })
       .addQueryParam({
         key: 'stream',

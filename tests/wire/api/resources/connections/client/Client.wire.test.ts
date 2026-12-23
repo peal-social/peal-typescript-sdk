@@ -586,8 +586,7 @@ describe('ConnectionsClient (wire)', () => {
     );
 
     const service = new ConnectionsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.get({
-      key: 'test-value',
+    const result = await service.get('test-value', {
       stream: 'test-value',
       version: 1,
       sig: 'test-value',
@@ -643,7 +642,7 @@ describe('ConnectionsClient (wire)', () => {
     const service = new ConnectionsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
     await expect(
-      service.get({ key: 'test-value', stream: 'test-value', version: 1, sig: 'test-value' }),
+      service.get('test-value', { stream: 'test-value', version: 1, sig: 'test-value' }),
     ).rejects.toBeInstanceOf(UnauthorizedError);
   });
 
@@ -665,7 +664,7 @@ describe('ConnectionsClient (wire)', () => {
 
     const service = new ConnectionsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
     const events: unknown[] = [];
-    for await (const event of await service.watch({ key: 'test-value' })) {
+    for await (const event of await service.watch('test-value')) {
       events.push(event);
     }
 
@@ -698,7 +697,7 @@ describe('ConnectionsClient (wire)', () => {
     const service = new ConnectionsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
     const drainStream = async () => {
       const events: unknown[] = [];
-      for await (const event of await service.watch({ key: 'test-value' })) {
+      for await (const event of await service.watch('test-value')) {
         events.push(event);
       }
       return events;

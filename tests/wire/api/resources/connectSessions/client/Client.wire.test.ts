@@ -203,7 +203,7 @@ describe('ConnectSessionsClient (wire)', () => {
       baseUrl,
       token: 'test-token',
     } as BaseClientOptions);
-    const result = await service.get({ sessionId: 'test-value' });
+    const result = await service.get('test-value');
 
     expect(capturedRequests).toHaveLength(1);
     const { url, init } = capturedRequests[0];
@@ -260,8 +260,8 @@ describe('ConnectSessionsClient (wire)', () => {
       token: 'test-token',
     } as BaseClientOptions);
 
-    await expect(service.get({ sessionId: 'test-value' })).rejects.toBeInstanceOf(BadRequestError);
-    await expect(service.get({ sessionId: 'test-value' })).rejects.toMatchObject({
+    await expect(service.get('test-value')).rejects.toBeInstanceOf(BadRequestError);
+    await expect(service.get('test-value')).rejects.toMatchObject({
       body: {
         _tag: 'ApiBadRequestError',
         error: {
@@ -317,10 +317,7 @@ describe('ConnectSessionsClient (wire)', () => {
       baseUrl,
       token: 'test-token',
     } as BaseClientOptions);
-    const result = await service.finalize({
-      ...{ selectedAccountIds: ['test-value'] },
-      sessionId: 'test-value',
-    });
+    const result = await service.finalize('test-value', { selectedAccountIds: ['test-value'] });
 
     expect(capturedRequests).toHaveLength(1);
     const { url, init } = capturedRequests[0];
@@ -379,10 +376,10 @@ describe('ConnectSessionsClient (wire)', () => {
     } as BaseClientOptions);
 
     await expect(
-      service.finalize({ ...{ selectedAccountIds: ['test-value'] }, sessionId: 'test-value' }),
+      service.finalize('test-value', { selectedAccountIds: ['test-value'] }),
     ).rejects.toBeInstanceOf(BadRequestError);
     await expect(
-      service.finalize({ ...{ selectedAccountIds: ['test-value'] }, sessionId: 'test-value' }),
+      service.finalize('test-value', { selectedAccountIds: ['test-value'] }),
     ).rejects.toMatchObject({
       body: {
         _tag: 'ApiBadRequestError',

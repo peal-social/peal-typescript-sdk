@@ -27,7 +27,7 @@ describe('ConnectSessionsClient', () => {
     });
     Object.assign(service, { client: { callWithRawResponse } });
 
-    await service.get({ sessionId: 'test-value' });
+    await service.get('test-value');
 
     expect(callWithRawResponse).toHaveBeenCalledTimes(1);
     const request = callWithRawResponse.mock.calls[0][0];
@@ -44,7 +44,7 @@ describe('ConnectSessionsClient', () => {
     });
     Object.assign(service, { client: { callWithRawResponse } });
 
-    await service.finalize({ ...({} as any), sessionId: 'test-value' });
+    await service.finalize('test-value', {} as never);
 
     expect(callWithRawResponse).toHaveBeenCalledTimes(1);
     const request = callWithRawResponse.mock.calls[0][0];

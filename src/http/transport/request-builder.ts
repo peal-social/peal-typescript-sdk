@@ -29,7 +29,7 @@ export class RequestBuilder<Page extends unknown[] = unknown[]> {
    */
   constructor() {
     this.params = {
-      baseUrl: PealEnvironment.Default,
+      baseUrl: PealEnvironment.Production,
       method: 'GET',
       path: '',
       config: {

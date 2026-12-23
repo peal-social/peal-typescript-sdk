@@ -298,8 +298,7 @@ describe('ReviewsClient (wire)', () => {
     );
 
     const service = new ReviewsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.get({
-      key: 'test-value',
+    const result = await service.get('test-value', {
       stream: 'test-value',
       version: 1,
       sig: 'test-value',
@@ -344,7 +343,7 @@ describe('ReviewsClient (wire)', () => {
     const service = new ReviewsClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
     await expect(
-      service.get({ key: 'test-value', stream: 'test-value', version: 1, sig: 'test-value' }),
+      service.get('test-value', { stream: 'test-value', version: 1, sig: 'test-value' }),
     ).rejects.toBeInstanceOf(UnauthorizedError);
   });
 });

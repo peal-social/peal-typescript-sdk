@@ -694,7 +694,7 @@ await client.workspaces.revokeInvitation({
 </dl>
 </details>
 
-<details><summary><code>client.workspaces.<a href="/src/api/resources/workspaces/client/Client.ts">getKeys</a>({ ...params }) -> Peal.GetKeysWorkspacesResponse</code></summary>
+<details><summary><code>client.workspaces.<a href="/src/api/resources/workspaces/client/Client.ts">getKeys</a>(key, { ...params }) -> Peal.GetKeysWorkspacesResponse</code></summary>
 <dl>
 <dd>
 
@@ -722,8 +722,7 @@ Lists API keys with their name, scopes, and status. It never returns the keys th
 <dd>
 
 ```typescript
-await client.workspaces.getKeys({
-  key: 'key',
+await client.workspaces.getKeys('key', {
   stream: 'stream',
   version: 2,
   sig: 'sig',
@@ -739,6 +738,14 @@ await client.workspaces.getKeys({
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**key:** `string`— Your workspace's ID, such as `ws_northstar`.
+
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -762,7 +769,7 @@ await client.workspaces.getKeys({
 </dl>
 </details>
 
-<details><summary><code>client.workspaces.<a href="/src/api/resources/workspaces/client/Client.ts">getMembers</a>({ ...params }) -> Peal.GetMembersWorkspacesResponse</code></summary>
+<details><summary><code>client.workspaces.<a href="/src/api/resources/workspaces/client/Client.ts">getMembers</a>(key, { ...params }) -> Peal.GetMembersWorkspacesResponse</code></summary>
 <dl>
 <dd>
 
@@ -790,8 +797,7 @@ Lists members with their roles, and invitations that are still open.
 <dd>
 
 ```typescript
-await client.workspaces.getMembers({
-  key: 'key',
+await client.workspaces.getMembers('key', {
   stream: 'stream',
   version: 3,
   sig: 'sig',
@@ -807,6 +813,14 @@ await client.workspaces.getMembers({
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**key:** `string`— Your workspace's ID, such as `ws_northstar`.
+
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -905,7 +919,7 @@ await client.ads.proposeChangeSheet({
 </dl>
 </details>
 
-<details><summary><code>client.ads.<a href="/src/api/resources/ads/client/Client.ts">getChangeSheet</a>({ ...params }) -> Peal.GetChangeSheetAdsResponse</code></summary>
+<details><summary><code>client.ads.<a href="/src/api/resources/ads/client/Client.ts">getChangeSheet</a>(changeSheetId) -> Peal.GetChangeSheetAdsResponse</code></summary>
 <dl>
 <dd>
 
@@ -933,9 +947,7 @@ Returns a proposed ad change and its status.
 <dd>
 
 ```typescript
-await client.ads.getChangeSheet({
-  changeSheetId: 'changeSheetId',
-});
+await client.ads.getChangeSheet('changeSheetId');
 ```
 
 </dd>
@@ -951,7 +963,7 @@ await client.ads.getChangeSheet({
 <dl>
 <dd>
 
-**request:** `Peal.GetChangeSheetAdsRequest`
+**changeSheetId:** `string`
 
 </dd>
 </dl>
@@ -1474,7 +1486,7 @@ await client.ads.rollbackChange({
 </dl>
 </details>
 
-<details><summary><code>client.ads.<a href="/src/api/resources/ads/client/Client.ts">get</a>({ ...params }) -> Peal.GetAdsResponse</code></summary>
+<details><summary><code>client.ads.<a href="/src/api/resources/ads/client/Client.ts">get</a>(key, { ...params }) -> Peal.GetAdsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1502,8 +1514,7 @@ Returns connected ad accounts, campaigns, and proposed changes.
 <dd>
 
 ```typescript
-await client.ads.get({
-  key: 'key',
+await client.ads.get('key', {
   stream: 'stream',
   version: 4,
   sig: 'sig',
@@ -1519,6 +1530,14 @@ await client.ads.get({
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**key:** `string`— Your workspace's ID, such as `ws_northstar`.
+
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -1542,7 +1561,7 @@ await client.ads.get({
 </dl>
 </details>
 
-<details><summary><code>client.ads.<a href="/src/api/resources/ads/client/Client.ts">watch</a>({ ...params }) -> core.Stream&lt;Peal.WatchAdsResponse&gt;</code></summary>
+<details><summary><code>client.ads.<a href="/src/api/resources/ads/client/Client.ts">watch</a>(key) -> core.Stream&lt;Peal.WatchAdsResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -1570,9 +1589,7 @@ Sends the current ad accounts and proposed changes, then again whenever somethin
 <dd>
 
 ```typescript
-const response = await client.ads.watch({
-  key: 'key',
-});
+const response = await client.ads.watch('key');
 for await (const item of response) {
   console.log(item);
 }
@@ -1591,7 +1608,7 @@ for await (const item of response) {
 <dl>
 <dd>
 
-**request:** `Peal.WatchAdsRequest`
+**key:** `string`— Your workspace's ID, such as `ws_northstar`.
 
 </dd>
 </dl>
@@ -1888,7 +1905,7 @@ await client.analytics.listPostMetrics({
 </dl>
 </details>
 
-<details><summary><code>client.analytics.<a href="/src/api/resources/analytics/client/Client.ts">get</a>({ ...params }) -> Peal.GetAnalyticsResponse</code></summary>
+<details><summary><code>client.analytics.<a href="/src/api/resources/analytics/client/Client.ts">get</a>(key, { ...params }) -> Peal.GetAnalyticsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1916,8 +1933,7 @@ Returns post results and ad results for the workspace, kept separate.
 <dd>
 
 ```typescript
-await client.analytics.get({
-  key: 'key',
+await client.analytics.get('key', {
   stream: 'stream',
   version: 2,
   sig: 'sig',
@@ -1933,6 +1949,14 @@ await client.analytics.get({
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**key:** `string`— Your workspace's ID, such as `ws_northstar`.
+
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -2121,7 +2145,7 @@ await client.posts.create({
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="/src/api/resources/posts/client/Client.ts">retryTarget</a>({ ...params }) -> Peal.RetryTargetPostsResponse</code></summary>
+<details><summary><code>client.posts.<a href="/src/api/resources/posts/client/Client.ts">retryTarget</a>(postId, targetId) -> Peal.RetryTargetPostsResponse</code></summary>
 <dl>
 <dd>
 
@@ -2149,10 +2173,7 @@ Publishes again to a target that failed. Targets that are already live are left 
 <dd>
 
 ```typescript
-await client.posts.retryTarget({
-  postId: 'postId',
-  targetId: 'targetId',
-});
+await client.posts.retryTarget('postId', 'targetId');
 ```
 
 </dd>
@@ -2168,7 +2189,15 @@ await client.posts.retryTarget({
 <dl>
 <dd>
 
-**request:** `Peal.RetryTargetPostsRequest`
+**postId:** `string`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**targetId:** `string`
 
 </dd>
 </dl>
@@ -2554,7 +2583,7 @@ await client.posts.update({
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="/src/api/resources/posts/client/Client.ts">get</a>({ ...params }) -> Peal.GetPostsResponse</code></summary>
+<details><summary><code>client.posts.<a href="/src/api/resources/posts/client/Client.ts">get</a>(key, { ...params }) -> Peal.GetPostsResponse</code></summary>
 <dl>
 <dd>
 
@@ -2582,8 +2611,7 @@ Returns every post in the workspace with its status and targets.
 <dd>
 
 ```typescript
-await client.posts.get({
-  key: 'key',
+await client.posts.get('key', {
   stream: 'stream',
   version: 3,
   sig: 'sig',
@@ -2599,6 +2627,14 @@ await client.posts.get({
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**key:** `string`— Your workspace's ID, such as `ws_northstar`.
+
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -2622,7 +2658,7 @@ await client.posts.get({
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="/src/api/resources/posts/client/Client.ts">watch</a>({ ...params }) -> core.Stream&lt;Peal.WatchPostsResponse&gt;</code></summary>
+<details><summary><code>client.posts.<a href="/src/api/resources/posts/client/Client.ts">watch</a>(key) -> core.Stream&lt;Peal.WatchPostsResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -2650,9 +2686,7 @@ Sends the current posts, then again whenever one changes status.
 <dd>
 
 ```typescript
-const response = await client.posts.watch({
-  key: 'key',
-});
+const response = await client.posts.watch('key');
 for await (const item of response) {
   console.log(item);
 }
@@ -2671,7 +2705,7 @@ for await (const item of response) {
 <dl>
 <dd>
 
-**request:** `Peal.WatchPostsRequest`
+**key:** `string`— Your workspace's ID, such as `ws_northstar`.
 
 </dd>
 </dl>
@@ -2951,7 +2985,7 @@ await client.billing.getUsage();
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="/src/api/resources/billing/client/Client.ts">getEntitlements</a>({ ...params }) -> Peal.GetEntitlementsBillingResponse</code></summary>
+<details><summary><code>client.billing.<a href="/src/api/resources/billing/client/Client.ts">getEntitlements</a>(key, { ...params }) -> Peal.GetEntitlementsBillingResponse</code></summary>
 <dl>
 <dd>
 
@@ -2979,8 +3013,7 @@ Returns the workspace's plan, its limits, and X usage this month.
 <dd>
 
 ```typescript
-await client.billing.getEntitlements({
-  key: 'key',
+await client.billing.getEntitlements('key', {
   stream: 'stream',
   version: 9,
   sig: 'sig',
@@ -2996,6 +3029,14 @@ await client.billing.getEntitlements({
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**key:** `string`— Your workspace's ID, such as `ws_northstar`.
+
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -3155,7 +3196,7 @@ await client.queues.configureSlots({
 </dl>
 </details>
 
-<details><summary><code>client.queues.<a href="/src/api/resources/queues/client/Client.ts">getSlots</a>({ ...params }) -> Peal.GetSlotsQueuesResponse</code></summary>
+<details><summary><code>client.queues.<a href="/src/api/resources/queues/client/Client.ts">getSlots</a>(key, { ...params }) -> Peal.GetSlotsQueuesResponse</code></summary>
 <dl>
 <dd>
 
@@ -3183,8 +3224,7 @@ Reads the workspace's weekly publishing slots and the time zone they were saved 
 <dd>
 
 ```typescript
-await client.queues.getSlots({
-  key: 'key',
+await client.queues.getSlots('key', {
   stream: 'stream',
   version: 123,
   sig: 'sig',
@@ -3200,6 +3240,14 @@ await client.queues.getSlots({
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**key:** `string`— Your workspace's ID, such as `ws_northstar`.
+
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -3292,7 +3340,7 @@ await client.connectSessions.create({
 </dl>
 </details>
 
-<details><summary><code>client.connectSessions.<a href="/src/api/resources/connectSessions/client/Client.ts">get</a>({ ...params }) -> Peal.GetConnectSessionsResponse</code></summary>
+<details><summary><code>client.connectSessions.<a href="/src/api/resources/connectSessions/client/Client.ts">get</a>(sessionId) -> Peal.GetConnectSessionsResponse</code></summary>
 <dl>
 <dd>
 
@@ -3320,9 +3368,7 @@ Returns a connect session's status, so you can tell whether the customer finishe
 <dd>
 
 ```typescript
-await client.connectSessions.get({
-  sessionId: 'sessionId',
-});
+await client.connectSessions.get('sessionId');
 ```
 
 </dd>
@@ -3338,7 +3384,7 @@ await client.connectSessions.get({
 <dl>
 <dd>
 
-**request:** `Peal.GetConnectSessionsRequest`
+**sessionId:** `string`
 
 </dd>
 </dl>
@@ -3357,7 +3403,7 @@ await client.connectSessions.get({
 </dl>
 </details>
 
-<details><summary><code>client.connectSessions.<a href="/src/api/resources/connectSessions/client/Client.ts">finalize</a>({ ...params }) -> Peal.FinalizeConnectSessionsResponse</code></summary>
+<details><summary><code>client.connectSessions.<a href="/src/api/resources/connectSessions/client/Client.ts">finalize</a>(sessionId, { ...params }) -> Peal.FinalizeConnectSessionsResponse</code></summary>
 <dl>
 <dd>
 
@@ -3385,8 +3431,7 @@ Completes a session by choosing which connected accounts to keep. The accounts h
 <dd>
 
 ```typescript
-await client.connectSessions.finalize({
-  sessionId: 'sessionId',
+await client.connectSessions.finalize('sessionId', {
   selectedAccountIds: ['selectedAccountIds'],
 });
 ```
@@ -3400,6 +3445,14 @@ await client.connectSessions.finalize({
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**sessionId:** `string`
+
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -3846,7 +3899,7 @@ await client.connections.setXAnalyticsOptIn({
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="/src/api/resources/connections/client/Client.ts">get</a>({ ...params }) -> Peal.GetConnectionsResponse</code></summary>
+<details><summary><code>client.connections.<a href="/src/api/resources/connections/client/Client.ts">get</a>(key, { ...params }) -> Peal.GetConnectionsResponse</code></summary>
 <dl>
 <dd>
 
@@ -3874,8 +3927,7 @@ Returns connected social accounts with their status, and active client connect l
 <dd>
 
 ```typescript
-await client.connections.get({
-  key: 'key',
+await client.connections.get('key', {
   stream: 'stream',
   version: 8,
   sig: 'sig',
@@ -3891,6 +3943,14 @@ await client.connections.get({
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**key:** `string`— Your workspace's ID, such as `ws_northstar`.
+
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -3914,7 +3974,7 @@ await client.connections.get({
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="/src/api/resources/connections/client/Client.ts">watch</a>({ ...params }) -> core.Stream&lt;Peal.WatchConnectionsResponse&gt;</code></summary>
+<details><summary><code>client.connections.<a href="/src/api/resources/connections/client/Client.ts">watch</a>(key) -> core.Stream&lt;Peal.WatchConnectionsResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -3942,9 +4002,7 @@ Sends the current connections, then again whenever one is added, removed, or nee
 <dd>
 
 ```typescript
-const response = await client.connections.watch({
-  key: 'key',
-});
+const response = await client.connections.watch('key');
 for await (const item of response) {
   console.log(item);
 }
@@ -3963,7 +4021,7 @@ for await (const item of response) {
 <dl>
 <dd>
 
-**request:** `Peal.WatchConnectionsRequest`
+**key:** `string`— Your workspace's ID, such as `ws_northstar`.
 
 </dd>
 </dl>
@@ -4197,7 +4255,7 @@ await client.reviews.revokeBatch({
 </dl>
 </details>
 
-<details><summary><code>client.reviews.<a href="/src/api/resources/reviews/client/Client.ts">get</a>({ ...params }) -> Peal.GetReviewsResponse</code></summary>
+<details><summary><code>client.reviews.<a href="/src/api/resources/reviews/client/Client.ts">get</a>(key, { ...params }) -> Peal.GetReviewsResponse</code></summary>
 <dl>
 <dd>
 
@@ -4225,8 +4283,7 @@ Returns review batches with how many posts have been decided.
 <dd>
 
 ```typescript
-await client.reviews.get({
-  key: 'key',
+await client.reviews.get('key', {
   stream: 'stream',
   version: 5,
   sig: 'sig',
@@ -4242,6 +4299,14 @@ await client.reviews.get({
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**key:** `string`— Your workspace's ID, such as `ws_northstar`.
+
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -4541,7 +4606,7 @@ await client.media.initiateUpload({
 </dl>
 </details>
 
-<details><summary><code>client.media.<a href="/src/api/resources/media/client/Client.ts">abortUpload</a>({ ...params }) -> Peal.AbortUploadMediaResponse</code></summary>
+<details><summary><code>client.media.<a href="/src/api/resources/media/client/Client.ts">abortUpload</a>(mediaId) -> Peal.AbortUploadMediaResponse</code></summary>
 <dl>
 <dd>
 
@@ -4569,9 +4634,7 @@ Stops an unfinished upload and removes the parts you've already sent.
 <dd>
 
 ```typescript
-await client.media.abortUpload({
-  mediaId: 'mediaId',
-});
+await client.media.abortUpload('mediaId');
 ```
 
 </dd>
@@ -4587,7 +4650,7 @@ await client.media.abortUpload({
 <dl>
 <dd>
 
-**request:** `Peal.AbortUploadMediaRequest`
+**mediaId:** `string`
 
 </dd>
 </dl>
@@ -4606,7 +4669,7 @@ await client.media.abortUpload({
 </dl>
 </details>
 
-<details><summary><code>client.media.<a href="/src/api/resources/media/client/Client.ts">completeUpload</a>({ ...params }) -> Peal.CompleteUploadMediaResponse</code></summary>
+<details><summary><code>client.media.<a href="/src/api/resources/media/client/Client.ts">completeUpload</a>(mediaId, { ...params }) -> Peal.CompleteUploadMediaResponse</code></summary>
 <dl>
 <dd>
 
@@ -4634,9 +4697,7 @@ Marks the file as ready to use in posts. For a file sent in parts, include each 
 <dd>
 
 ```typescript
-await client.media.completeUpload({
-  mediaId: 'mediaId',
-});
+await client.media.completeUpload('mediaId');
 ```
 
 </dd>
@@ -4648,6 +4709,14 @@ await client.media.completeUpload({
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**mediaId:** `string`
+
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -4671,7 +4740,7 @@ await client.media.completeUpload({
 </dl>
 </details>
 
-<details><summary><code>client.media.<a href="/src/api/resources/media/client/Client.ts">resignUploadParts</a>({ ...params }) -> Peal.ResignUploadPartsMediaResponse</code></summary>
+<details><summary><code>client.media.<a href="/src/api/resources/media/client/Client.ts">resignUploadParts</a>(mediaId, { ...params }) -> Peal.ResignUploadPartsMediaResponse</code></summary>
 <dl>
 <dd>
 
@@ -4699,8 +4768,7 @@ Returns new addresses for parts of a large upload whose addresses have expired.
 <dd>
 
 ```typescript
-await client.media.resignUploadParts({
-  mediaId: 'mediaId',
+await client.media.resignUploadParts('mediaId', {
   partNumbers: [6040074939669672],
 });
 ```
@@ -4714,6 +4782,14 @@ await client.media.resignUploadParts({
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**mediaId:** `string`
+
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -4945,7 +5021,7 @@ await client.profiles.create({
 </dl>
 </details>
 
-<details><summary><code>client.profiles.<a href="/src/api/resources/profiles/client/Client.ts">get</a>({ ...params }) -> Peal.GetProfilesResponse</code></summary>
+<details><summary><code>client.profiles.<a href="/src/api/resources/profiles/client/Client.ts">get</a>(profileId) -> Peal.GetProfilesResponse</code></summary>
 <dl>
 <dd>
 
@@ -4973,9 +5049,7 @@ Returns one customer profile.
 <dd>
 
 ```typescript
-await client.profiles.get({
-  profileId: 'profileId',
-});
+await client.profiles.get('profileId');
 ```
 
 </dd>
@@ -4991,7 +5065,7 @@ await client.profiles.get({
 <dl>
 <dd>
 
-**request:** `Peal.GetProfilesRequest`
+**profileId:** `string`
 
 </dd>
 </dl>
@@ -5010,7 +5084,7 @@ await client.profiles.get({
 </dl>
 </details>
 
-<details><summary><code>client.profiles.<a href="/src/api/resources/profiles/client/Client.ts">upsertByExternalId</a>({ ...params }) -> Peal.UpsertByExternalIdProfilesResponse</code></summary>
+<details><summary><code>client.profiles.<a href="/src/api/resources/profiles/client/Client.ts">upsertByExternalId</a>(externalId, { ...params }) -> Peal.UpsertByExternalIdProfilesResponse</code></summary>
 <dl>
 <dd>
 
@@ -5038,8 +5112,7 @@ Creates a profile for your own customer ID, or updates it if it already exists. 
 <dd>
 
 ```typescript
-await client.profiles.upsertByExternalId({
-  externalId: 'externalId',
+await client.profiles.upsertByExternalId('externalId', {
   displayName: 'displayName',
 });
 ```
@@ -5053,6 +5126,14 @@ await client.profiles.upsertByExternalId({
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**externalId:** `string`
+
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -5224,7 +5305,7 @@ await client.webhooks.revoke({
 </dl>
 </details>
 
-<details><summary><code>client.webhooks.<a href="/src/api/resources/webhooks/client/Client.ts">replayDelivery</a>({ ...params }) -> Peal.ReplayDeliveryWebhooksResponse</code></summary>
+<details><summary><code>client.webhooks.<a href="/src/api/resources/webhooks/client/Client.ts">replayDelivery</a>(endpointId, deliveryId) -> Peal.ReplayDeliveryWebhooksResponse</code></summary>
 <dl>
 <dd>
 
@@ -5252,10 +5333,7 @@ Sends a failed webhook delivery again.
 <dd>
 
 ```typescript
-await client.webhooks.replayDelivery({
-  endpointId: 'endpointId',
-  deliveryId: 'deliveryId',
-});
+await client.webhooks.replayDelivery('endpointId', 'deliveryId');
 ```
 
 </dd>
@@ -5271,7 +5349,15 @@ await client.webhooks.replayDelivery({
 <dl>
 <dd>
 
-**request:** `Peal.ReplayDeliveryWebhooksRequest`
+**endpointId:** `string`
+
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**deliveryId:** `string`
 
 </dd>
 </dl>
@@ -5290,7 +5376,7 @@ await client.webhooks.replayDelivery({
 </dl>
 </details>
 
-<details><summary><code>client.webhooks.<a href="/src/api/resources/webhooks/client/Client.ts">sendTest</a>({ ...params }) -> Peal.SendTestWebhooksResponse</code></summary>
+<details><summary><code>client.webhooks.<a href="/src/api/resources/webhooks/client/Client.ts">sendTest</a>(endpointId, { ...params }) -> Peal.SendTestWebhooksResponse</code></summary>
 <dl>
 <dd>
 
@@ -5318,9 +5404,7 @@ Sends a signed test event to a webhook.
 <dd>
 
 ```typescript
-await client.webhooks.sendTest({
-  endpointId: 'endpointId',
-});
+await client.webhooks.sendTest('endpointId');
 ```
 
 </dd>
@@ -5332,6 +5416,14 @@ await client.webhooks.sendTest({
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**endpointId:** `string`
+
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -5355,7 +5447,7 @@ await client.webhooks.sendTest({
 </dl>
 </details>
 
-<details><summary><code>client.webhooks.<a href="/src/api/resources/webhooks/client/Client.ts">list</a>({ ...params }) -> Peal.ListWebhooksResponse</code></summary>
+<details><summary><code>client.webhooks.<a href="/src/api/resources/webhooks/client/Client.ts">list</a>(key, { ...params }) -> Peal.ListWebhooksResponse</code></summary>
 <dl>
 <dd>
 
@@ -5383,8 +5475,7 @@ Lists active webhook endpoints with their URL, events and creation time. Signing
 <dd>
 
 ```typescript
-await client.webhooks.list({
-  key: 'key',
+await client.webhooks.list('key', {
   stream: 'stream',
   version: 7,
   sig: 'sig',
@@ -5400,6 +5491,14 @@ await client.webhooks.list({
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**key:** `string`— Your workspace's ID, such as `ws_northstar`.
+
+</dd>
+</dl>
 
 <dl>
 <dd>

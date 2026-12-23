@@ -1,10 +1,11 @@
 import * as core from '../../../../core';
-import { ResignMediaPartsRequest } from '../client/requests/ResignMediaPartsRequest';
 
 /**
  * Part numbers requiring fresh presigned S3 upload URLs.
  */
-export type { ResignMediaPartsRequest };
+export interface ResignMediaPartsRequest {
+  partNumbers: number[];
+}
 
 /**
  * Cast schema for the ResignMediaPartsRequest model — a bare identity (see cast.ts): this

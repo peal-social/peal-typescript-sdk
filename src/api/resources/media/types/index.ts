@@ -6,10 +6,12 @@ export type { InitiateUploadMediaResponse } from './InitiateUploadMediaResponse'
 export type { InitiateMediaUploadRequest } from './InitiateMediaUploadRequest';
 export type { AbortUploadMediaResponse } from './AbortUploadMediaResponse';
 export type { CompleteUploadMediaResponse } from './CompleteUploadMediaResponse';
+export type { CompleteMediaUploadRequest } from './CompleteMediaUploadRequest';
 export type { CompleteMediaUploadRequestPartsItem } from './CompleteMediaUploadRequestPartsItem';
 export type { ResignUploadPartsMediaResponse } from './ResignUploadPartsMediaResponse';
 export type { ResignUploadPartsMediaResponseData } from './ResignUploadPartsMediaResponseData';
 export type { ResignUploadPartsMediaResponseDataPartsItem } from './ResignUploadPartsMediaResponseDataPartsItem';
+export type { ResignMediaPartsRequest } from './ResignMediaPartsRequest';
 export type { ReserveMediaUploadRequest } from './ReserveMediaUploadRequest';
 export type { DeleteUnprocessableEntityResponse } from './DeleteUnprocessableEntityResponse';
 export type { MarkReadyUnprocessableEntityResponse } from './MarkReadyUnprocessableEntityResponse';

@@ -437,7 +437,7 @@ describe('MediaClient (wire)', () => {
     );
 
     const service = new MediaClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.abortUpload({ mediaId: 'test-value' });
+    const result = await service.abortUpload('test-value');
 
     expect(capturedRequests).toHaveLength(1);
     const { url, init } = capturedRequests[0];
@@ -479,10 +479,8 @@ describe('MediaClient (wire)', () => {
 
     const service = new MediaClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
-    await expect(service.abortUpload({ mediaId: 'test-value' })).rejects.toBeInstanceOf(
-      BadRequestError,
-    );
-    await expect(service.abortUpload({ mediaId: 'test-value' })).rejects.toMatchObject({
+    await expect(service.abortUpload('test-value')).rejects.toBeInstanceOf(BadRequestError);
+    await expect(service.abortUpload('test-value')).rejects.toMatchObject({
       body: {
         _tag: 'ApiBadRequestError',
         error: {
@@ -519,9 +517,9 @@ describe('MediaClient (wire)', () => {
     );
 
     const service = new MediaClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.completeUpload({
-      ...{ parts: [{ etag: 'test-value', partNumber: 1 }], sha256: 'test-value' },
-      mediaId: 'test-value',
+    const result = await service.completeUpload('test-value', {
+      parts: [{ etag: 'test-value', partNumber: 1 }],
+      sha256: 'test-value',
     });
 
     expect(capturedRequests).toHaveLength(1);
@@ -569,15 +567,15 @@ describe('MediaClient (wire)', () => {
     const service = new MediaClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
     await expect(
-      service.completeUpload({
-        ...{ parts: [{ etag: 'test-value', partNumber: 1 }], sha256: 'test-value' },
-        mediaId: 'test-value',
+      service.completeUpload('test-value', {
+        parts: [{ etag: 'test-value', partNumber: 1 }],
+        sha256: 'test-value',
       }),
     ).rejects.toBeInstanceOf(BadRequestError);
     await expect(
-      service.completeUpload({
-        ...{ parts: [{ etag: 'test-value', partNumber: 1 }], sha256: 'test-value' },
-        mediaId: 'test-value',
+      service.completeUpload('test-value', {
+        parts: [{ etag: 'test-value', partNumber: 1 }],
+        sha256: 'test-value',
       }),
     ).rejects.toMatchObject({
       body: {
@@ -611,10 +609,7 @@ describe('MediaClient (wire)', () => {
     );
 
     const service = new MediaClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
-    const result = await service.resignUploadParts({
-      ...{ partNumbers: [1] },
-      mediaId: 'test-value',
-    });
+    const result = await service.resignUploadParts('test-value', { partNumbers: [1] });
 
     expect(capturedRequests).toHaveLength(1);
     const { url, init } = capturedRequests[0];
@@ -653,10 +648,10 @@ describe('MediaClient (wire)', () => {
     const service = new MediaClient({ baseUrl, token: 'test-token' } as BaseClientOptions);
 
     await expect(
-      service.resignUploadParts({ ...{ partNumbers: [1] }, mediaId: 'test-value' }),
+      service.resignUploadParts('test-value', { partNumbers: [1] }),
     ).rejects.toBeInstanceOf(BadRequestError);
     await expect(
-      service.resignUploadParts({ ...{ partNumbers: [1] }, mediaId: 'test-value' }),
+      service.resignUploadParts('test-value', { partNumbers: [1] }),
     ).rejects.toMatchObject({
       body: {
         _tag: 'ApiBadRequestError',

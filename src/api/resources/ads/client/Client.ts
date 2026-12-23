@@ -33,7 +33,6 @@ import {
   GetChangeSheetAdsResponse,
   getChangeSheetAdsResponseResponse,
 } from '../types/GetChangeSheetAdsResponse';
-import { GetAdsRequest, GetChangeSheetAdsRequest, WatchAdsRequest } from './requests';
 import {
   ApproveAdChangeRequest,
   approveAdChangeRequestRequest,
@@ -87,6 +86,7 @@ import { RollbackChangeForbiddenResponse } from '../types/RollbackChangeForbidde
 import { RollbackChangeUnprocessableEntityResponse } from '../types/RollbackChangeUnprocessableEntityResponse';
 import { GetAdsResponse, getAdsResponseResponse } from '../types/GetAdsResponse';
 import { ConsistencyTimeoutEncoded } from '../../../types/ConsistencyTimeoutEncoded';
+import { GetAdsRequest } from './requests';
 import { WatchAdsResponse, watchAdsResponseResponse } from '../types/WatchAdsResponse';
 
 export declare namespace AdsClient {
@@ -310,7 +310,7 @@ export class AdsClient extends BaseService {
 
   /**
    * Returns a proposed ad change and its status.
-   * @param {Peal.GetChangeSheetAdsRequest} request
+   * @param {string} changeSheetId -
    * @param {AdsClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.GetChangeSheetAdsResponse>} - Success
    *
@@ -324,18 +324,16 @@ export class AdsClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.ads.getChangeSheet({
-   *         changeSheetId: "changeSheetId"
-   *     })
+   *     await client.ads.getChangeSheet("changeSheetId")
    */
   getChangeSheet(
-    request: Peal.GetChangeSheetAdsRequest,
+    changeSheetId: string,
     requestOptions?: AdsClient.RequestOptions,
   ): HttpResponsePromise<Peal.GetChangeSheetAdsResponse> {
-    return HttpResponsePromise.fromPromise(this.__getChangeSheet(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__getChangeSheet(changeSheetId, requestOptions));
   }
   private async __getChangeSheet(
-    request: Peal.GetChangeSheetAdsRequest,
+    changeSheetId: string,
     requestOptions?: AdsClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.GetChangeSheetAdsResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.getChangeSheetConfig, requestOptions);
@@ -372,7 +370,7 @@ export class AdsClient extends BaseService {
       .setDeclaredErrorStatuses([400, 401, 403, 404, 409, 503])
       .addPathParam({
         key: 'changeSheetId',
-        value: request.changeSheetId,
+        value: changeSheetId,
       })
       .build();
     return this.client.callWithRawResponse<Peal.GetChangeSheetAdsResponse>(_request);
@@ -878,6 +876,7 @@ export class AdsClient extends BaseService {
 
   /**
    * Returns connected ad accounts, campaigns, and proposed changes.
+   * @param {string} key - Your workspace's ID, such as `ws_northstar`.
    * @param {Peal.GetAdsRequest} request
    * @param {AdsClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Peal.GetAdsResponse>} - Success
@@ -889,18 +888,18 @@ export class AdsClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.ads.get({
-   *         key: "key"
-   *     })
+   *     await client.ads.get("key")
    */
   get(
-    request: Peal.GetAdsRequest,
+    key: string,
+    request: Peal.GetAdsRequest = {},
     requestOptions?: AdsClient.RequestOptions,
   ): HttpResponsePromise<Peal.GetAdsResponse> {
-    return HttpResponsePromise.fromPromise(this.__get(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__get(key, request, requestOptions));
   }
   private async __get(
-    request: Peal.GetAdsRequest,
+    key: string,
+    request: Peal.GetAdsRequest = {},
     requestOptions?: AdsClient.RequestOptions,
   ): Promise<WithRawResponse<Peal.GetAdsResponse>> {
     const resolvedConfig = this.getResolvedConfig(this.getConfig, requestOptions);
@@ -937,7 +936,7 @@ export class AdsClient extends BaseService {
       .setDeclaredErrorStatuses([401, 403, 422])
       .addPathParam({
         key: 'key',
-        value: request.key,
+        value: key,
       })
       .addQueryParam({
         key: 'stream',
@@ -957,7 +956,7 @@ export class AdsClient extends BaseService {
 
   /**
    * Sends the current ad accounts and proposed changes, then again whenever something changes.
-   * @param {WatchAdsRequest} request
+   * @param {string} key - Your workspace's ID, such as `ws_northstar`.
    * @param {AdsClient.RequestOptions} [requestOptions] - Request-specific configuration.
    * @returns {HttpResponsePromise<Stream<WatchAdsResponse>>} - Success
    *
@@ -967,18 +966,16 @@ export class AdsClient extends BaseService {
    * @throws {@link errors.PealTimeoutError}
    *
    * @example
-   *     await client.ads.watch({
-   *         key: "key"
-   *     })
+   *     await client.ads.watch("key")
    */
   public watch(
-    request: WatchAdsRequest,
+    key: string,
     requestOptions?: AdsClient.RequestOptions,
   ): HttpResponsePromise<Stream<WatchAdsResponse>> {
-    return HttpResponsePromise.fromPromise(this.__watch(request, requestOptions));
+    return HttpResponsePromise.fromPromise(this.__watch(key, requestOptions));
   }
   private async __watch(
-    request: WatchAdsRequest,
+    key: string,
     requestOptions?: AdsClient.RequestOptions,
   ): Promise<WithRawResponse<Stream<WatchAdsResponse>>> {
     const resolvedConfig = this.getResolvedConfig(this.watchConfig, requestOptions);
@@ -1016,7 +1013,7 @@ export class AdsClient extends BaseService {
       .setDeclaredErrorStatuses([401, 403])
       .addPathParam({
         key: 'key',
-        value: request.key,
+        value: key,
       })
       .addHeaderParam({ key: 'Accept', value: 'text/event-stream' })
       .build();
