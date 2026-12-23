@@ -12,5 +12,11 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-typescript-sdk: 4.29.0
-current_generation: 11cbaedffa74a0123b97a7f2734a435ac9f884d1
+  - commit_sha: a18b032ddc6c312cda218bfbe5423a9336525475
+    tree_hash: 3e3a30d3e9fb3348aa92b8ded69105db2d6e4553
+    timestamp: 2026-12-23T08:21:04.376Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-typescript-sdk: 4.29.0
+current_generation: a18b032ddc6c312cda218bfbe5423a9336525475
 patches: []
