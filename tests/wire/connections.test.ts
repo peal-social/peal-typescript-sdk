@@ -742,6 +742,130 @@ describe("ConnectionsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("resumeSocialAccount (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { socialAccountId: "socialAccountId", workspaceId: "workspaceId" } };
+        const rawResponseBody = {
+            commits: [{ stream: "post:ws_northstar:post_q4_launch", version: 1 }],
+            reply: null,
+            stream: "post:ws_northstar:post_q4_launch",
+            version: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .post("/v1/ResumeSocialAccount")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.connections.resumeSocialAccount({
+            input: {
+                socialAccountId: "socialAccountId",
+                workspaceId: "workspaceId",
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("resumeSocialAccount (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { socialAccountId: "x", workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/ResumeSocialAccount")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connections.resumeSocialAccount({
+                input: {
+                    socialAccountId: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.UnauthorizedError);
+    });
+
+    test("resumeSocialAccount (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { socialAccountId: "x", workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/ResumeSocialAccount")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connections.resumeSocialAccount({
+                input: {
+                    socialAccountId: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ForbiddenError);
+    });
+
+    test("resumeSocialAccount (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { socialAccountId: "x", workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/ResumeSocialAccount")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connections.resumeSocialAccount({
+                input: {
+                    socialAccountId: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.UnprocessableEntityError);
+    });
+
     test("revokeConnectLink (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -1012,6 +1136,7 @@ describe("ConnectionsClient", () => {
                     displayName: "displayName",
                     handle: "handle",
                     loginKind: "instagramLogin",
+                    paused: true,
                     platform: "linkedin",
                     profileId: "profileId",
                     status: "active",

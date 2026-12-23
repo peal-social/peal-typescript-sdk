@@ -2742,7 +2742,7 @@ await client.billing.cancelSubscription({
 <dl>
 <dd>
 
-Chooses what happens after the plan's X posts are used up, and sets the monthly cap for extra ones.
+Chooses whether X posts use the plan's monthly number or your own X app.
 </dd>
 </dl>
 </dd>
@@ -3665,6 +3665,74 @@ await client.connections.disconnect({
 <dd>
 
 **request:** `Peal.DisconnectSocialAccountRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConnectionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.connections.<a href="/src/api/resources/connections/client/Client.ts">resumeSocialAccount</a>({ ...params }) -> Peal.CommandReceipt</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Puts a paused account back to work. Accounts are paused when a workspace has more than its plan covers. If the plan has no room, you get a 403. On Scale, each account past 100 costs $1 a month.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.connections.resumeSocialAccount({
+    input: {
+        socialAccountId: "socialAccountId",
+        workspaceId: "workspaceId"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Peal.ResumeSocialAccountRequest` 
     
 </dd>
 </dl>

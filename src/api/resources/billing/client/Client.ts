@@ -110,7 +110,7 @@ export class BillingClient {
     }
 
     /**
-     * Chooses what happens after the plan's X posts are used up, and sets the monthly cap for extra ones.
+     * Chooses whether X posts use the plan's monthly number or your own X app.
      *
      * @param {Peal.ConfigureXGuardrailRequest} request
      * @param {BillingClient.RequestOptions} requestOptions - Request-specific configuration.

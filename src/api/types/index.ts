@@ -233,6 +233,7 @@ export * from "./ReplayWebhookDeliveryResponseStatus.js";
 export * from "./ReserveMediaUploadInput.js";
 export * from "./ReserveMediaUploadResponse.js";
 export * from "./ReserveMediaUploadResponseReply.js";
+export * from "./ResumeSocialAccountInput.js";
 export * from "./RetryPostTargetResponse.js";
 export * from "./RetryPostTargetResponseStatus.js";
 export * from "./ReviewBatchAlreadyExistsEncoded.js";

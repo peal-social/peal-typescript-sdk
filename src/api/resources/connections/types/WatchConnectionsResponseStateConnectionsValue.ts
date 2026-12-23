@@ -6,6 +6,7 @@ export interface WatchConnectionsResponseStateConnectionsValue {
     displayName: string;
     handle: string;
     loginKind?: (Peal.SocialLoginKind | null) | undefined;
+    paused?: boolean | undefined;
     platform: Peal.SocialPlatform;
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
     profileId?: string | undefined;

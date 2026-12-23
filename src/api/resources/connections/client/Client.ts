@@ -400,6 +400,89 @@ export class ConnectionsClient {
     }
 
     /**
+     * Puts a paused account back to work. Accounts are paused when a workspace has more than its plan covers. If the plan has no room, you get a 403. On Scale, each account past 100 costs $1 a month.
+     *
+     * @param {Peal.ResumeSocialAccountRequest} request
+     * @param {ConnectionsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Peal.UnauthorizedError}
+     * @throws {@link Peal.ForbiddenError}
+     * @throws {@link Peal.UnprocessableEntityError}
+     * @throws {@link errors.PealError}
+     * @throws {@link errors.PealTimeoutError}
+     *
+     * @example
+     *     await client.connections.resumeSocialAccount({
+     *         input: {
+     *             socialAccountId: "socialAccountId",
+     *             workspaceId: "workspaceId"
+     *         }
+     *     })
+     */
+    public resumeSocialAccount(
+        request: Peal.ResumeSocialAccountRequest,
+        requestOptions?: ConnectionsClient.RequestOptions,
+    ): core.HttpResponsePromise<Peal.CommandReceipt> {
+        return core.HttpResponsePromise.fromPromise(this.__resumeSocialAccount(request, requestOptions));
+    }
+
+    private async __resumeSocialAccount(
+        request: Peal.ResumeSocialAccountRequest,
+        requestOptions?: ConnectionsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Peal.CommandReceipt>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-PostHog-Session-Id": requestOptions?.xPostHogSessionId ?? this._options?.xPostHogSessionId,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PealEnvironment.Production,
+                "v1/ResumeSocialAccount",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Peal.CommandReceipt, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.PealError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v1/ResumeSocialAccount");
+    }
+
+    /**
      * Turns off a client connect link. Accounts it already connected stay connected.
      *
      * @param {Peal.RevokeConnectLinkRequest} request
