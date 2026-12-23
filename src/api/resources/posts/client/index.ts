@@ -1,2 +1,1 @@
-export * from './requests';
-export { PostsClient } from './Client';
+export * from "./requests/index.js";

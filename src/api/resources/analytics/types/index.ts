@@ -1,4 +1,4 @@
-export type { GetDeltaAnalyticsResponse } from './GetDeltaAnalyticsResponse';
-export type { GetAnalyticsResponse } from './GetAnalyticsResponse';
-export { GetAnalyticsResponseOrganicPostsValue } from './GetAnalyticsResponseOrganicPostsValue';
-export { GetAnalyticsResponseOrganicPostsValueSource } from './GetAnalyticsResponseOrganicPostsValueSource';
+export * from "./GetAnalyticsResponse.js";
+export * from "./GetAnalyticsResponseOrganicPostsValue.js";
+export * from "./GetAnalyticsResponseOrganicPostsValueSource.js";
+export * from "./GetDeltaAnalyticsResponse.js";

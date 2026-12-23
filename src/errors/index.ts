@@ -1,1 +1,2 @@
-export { PealError, PealTimeoutError } from '../http/errors';
+export { PealError } from "./PealError.js";
+export { PealTimeoutError } from "./PealTimeoutError.js";

@@ -1,2 +1,1 @@
-export * from './requests';
-export { WorkspacesClient } from './Client';
+export * from "./requests/index.js";
