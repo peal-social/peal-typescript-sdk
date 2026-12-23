@@ -1,6 +1,4 @@
-export type { CreateConnectSessionsResponse } from './CreateConnectSessionsResponse';
-export { CreateConnectSessionRequest } from './CreateConnectSessionRequest';
-export { CreateConnectSessionRequestCredentialsMode } from './CreateConnectSessionRequestCredentialsMode';
-export type { GetConnectSessionsResponse } from './GetConnectSessionsResponse';
-export type { FinalizeConnectSessionsResponse } from './FinalizeConnectSessionsResponse';
-export type { FinalizeConnectSessionRequest } from './FinalizeConnectSessionRequest';
+export * from "./CreateConnectSessionRequestCredentialsMode.js";
+export * from "./CreateConnectSessionsResponse.js";
+export * from "./FinalizeConnectSessionsResponse.js";
+export * from "./GetConnectSessionsResponse.js";

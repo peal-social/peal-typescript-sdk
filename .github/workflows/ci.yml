@@ -1,12 +1,6 @@
 name: ci
 
-# Runs on pull requests and pushes to main. Only tags starting with v run this workflow,
-# for example: git tag v1.2.3 && git push origin v1.2.3
-on:
-  pull_request:
-  push:
-    branches: ['main']
-    tags: ['v*']
+on: [push]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -27,7 +21,7 @@ jobs:
         uses: pnpm/action-setup@v4
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: Compile
         run: pnpm build
@@ -41,20 +35,23 @@ jobs:
 
       - name: Set up node
         uses: actions/setup-node@v6
-
+                
       - name: Install pnpm
         uses: pnpm/action-setup@v4
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: Test
         run: pnpm test
 
   publish:
-    needs: [compile, test]
+    needs: [ compile, test ]
     if: github.event_name == 'push' && contains(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
+    permissions:
+      contents: read   # Required for checkout
+      id-token: write  # Required for OIDC
     steps:
       - name: Checkout repo
         uses: actions/checkout@v6
@@ -62,20 +59,19 @@ jobs:
       - name: Set up node
         uses: actions/setup-node@v6
         with:
-          node-version: 'lts/Krypton'
+          node-version: "lts/Krypton"
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: Build
         run: pnpm build
 
       - name: Publish to npm
         run: |
-          npm config set //registry.npmjs.org/:_authToken ${NPM_TOKEN}
           if [[ ${GITHUB_REF} == *alpha* ]]; then
             npm publish --access public --tag alpha
           elif [[ ${GITHUB_REF} == *beta* ]]; then
@@ -91,5 +87,3 @@ jobs:
               npm publish --access public
             fi
           fi
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

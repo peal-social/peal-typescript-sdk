@@ -1,1 +1,1 @@
-export { CapabilitiesClient } from './Client';
+export {};

@@ -1,5 +1,3 @@
-export type { ConfigureQueueSlotsRequest } from './ConfigureQueueSlotsRequest';
-export type { GetSlotsQueuesResponse } from './GetSlotsQueuesResponse';
-export type { GetSlotsQueuesResponseSlotsItem } from './GetSlotsQueuesResponseSlotsItem';
-export type { GetSlotsQueuesResponseSlotsItemTime } from './GetSlotsQueuesResponseSlotsItemTime';
-export type { ConfigureSlotsUnprocessableEntityResponse } from './ConfigureSlotsUnprocessableEntityResponse';
+export * from "./GetSlotsQueuesResponse.js";
+export * from "./GetSlotsQueuesResponseSlotsItem.js";
+export * from "./GetSlotsQueuesResponseSlotsItemTime.js";

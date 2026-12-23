@@ -1,1 +1,1 @@
-export { BearerAuthProvider } from './BearerAuthProvider';
+export { BearerAuthProvider } from "./BearerAuthProvider.js";
