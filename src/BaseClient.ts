@@ -70,8 +70,8 @@ export function normalizeClientOptions<T extends BaseClientOptions = BaseClientO
         {
             "X-Fern-Language": "JavaScript",
             "X-Fern-SDK-Name": "@peal-social/sdk",
-            "X-Fern-SDK-Version": "2.0.0-alpha.0",
-            "User-Agent": "@peal-social/sdk/2.0.0-alpha.0",
+            "X-Fern-SDK-Version": "2.0.0-alpha.1",
+            "User-Agent": "@peal-social/sdk/2.0.0-alpha.1",
             "X-Fern-Runtime": core.RUNTIME.type,
             "X-Fern-Runtime-Version": core.RUNTIME.version,
             "X-PostHog-Session-Id": options?.xPostHogSessionId,
