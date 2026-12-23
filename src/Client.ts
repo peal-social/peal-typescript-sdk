@@ -24,7 +24,12 @@ import { MediaClient } from './api/resources/media';
 import { ProfilesClient } from './api/resources/profiles';
 import { WebhooksClient } from './api/resources/webhooks';
 
-export default class PealClient {
+export declare namespace PealClient {
+  export type Options = BaseClientOptions;
+  export interface RequestOptions extends BaseRequestOptions {}
+}
+
+export class PealClient {
   protected readonly _options: NormalizedClientOptions<BaseClientOptions>;
 
   protected _workspaces: WorkspacesClient | undefined;

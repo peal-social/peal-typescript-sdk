@@ -5,4 +5,4 @@ export { PealError, PealTimeoutError } from './errors';
 export { PealEnvironment } from './http/environment';
 export * from './exports';
 export { logging } from './exports';
-export { default } from './Client';
+export { PealClient } from './Client';

@@ -52,7 +52,7 @@
         "methods": ["GET", "PUT", "DELETE", "HEAD", "OPTIONS"],
         "maxRetryAfterDelayMs": 60000
       },
-      "responseHeaders": true,
+      "responseHeaders": false,
       "multiTenant": false,
       "additionalConstructorParameters": [],
       "timeoutMs": 60000,
@@ -216,7 +216,7 @@
           },
           "packageManager": "pnpm",
           "testFramework": "vitest",
-          "exportClassDefault": true,
+          "exportClassDefault": false,
           "namespaceExportName": "Peal",
           "allowExtraFields": true,
           "generateSubpackageExports": true,
