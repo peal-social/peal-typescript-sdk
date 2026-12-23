@@ -1,1 +1,9 @@
-export type { GetAdsRequest } from './GetAdsRequest';
+export type { ApproveAdChangeRequest } from "./ApproveAdChangeRequest.js";
+export type { ConfigureAdAccountWritesRequest } from "./ConfigureAdAccountWritesRequest.js";
+export type { ConnectAdAccountRequest } from "./ConnectAdAccountRequest.js";
+export type { DisconnectAdAccountRequest } from "./DisconnectAdAccountRequest.js";
+export type { GetAdsRequest } from "./GetAdsRequest.js";
+export type { ProposeAdChangeRequest } from "./ProposeAdChangeRequest.js";
+export type { ProposeChangeSheetRequest } from "./ProposeChangeSheetRequest.js";
+export type { RejectAdChangeRequest } from "./RejectAdChangeRequest.js";
+export type { RollbackAdChangeRequest } from "./RollbackAdChangeRequest.js";

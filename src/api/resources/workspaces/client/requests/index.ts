@@ -1,2 +1,12 @@
-export type { GetKeysWorkspacesRequest } from './GetKeysWorkspacesRequest';
-export type { GetMembersWorkspacesRequest } from './GetMembersWorkspacesRequest';
+export type { AcceptInvitationRequest } from "./AcceptInvitationRequest.js";
+export type { ChangeMemberRoleRequest } from "./ChangeMemberRoleRequest.js";
+export type { CreateWorkspaceRequest } from "./CreateWorkspaceRequest.js";
+export type { EraseWorkspaceRequest } from "./EraseWorkspaceRequest.js";
+export type { GetKeysWorkspacesRequest } from "./GetKeysWorkspacesRequest.js";
+export type { GetMembersWorkspacesRequest } from "./GetMembersWorkspacesRequest.js";
+export type { InviteMemberRequest } from "./InviteMemberRequest.js";
+export type { IssueApiKeyRequest } from "./IssueApiKeyRequest.js";
+export type { RemoveMemberRequest } from "./RemoveMemberRequest.js";
+export type { RenameWorkspaceRequest } from "./RenameWorkspaceRequest.js";
+export type { RevokeApiKeyRequest } from "./RevokeApiKeyRequest.js";
+export type { RevokeInvitationRequest } from "./RevokeInvitationRequest.js";

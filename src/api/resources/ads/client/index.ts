@@ -1,2 +1,1 @@
-export * from './requests';
-export { AdsClient } from './Client';
+export * from "./requests/index.js";

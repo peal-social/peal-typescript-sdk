@@ -1,2 +1,1 @@
-export { getUserAgent } from './getUserAgent';
-export { RUNTIME } from './runtime';
+export { getUserAgent, RUNTIME } from "./runtime.js";

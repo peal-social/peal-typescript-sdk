@@ -1,1 +1,1 @@
-export { ConnectSessionsClient } from './Client';
+export * from "./requests/index.js";

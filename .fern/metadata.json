@@ -1,0 +1,30 @@
+{
+    "cliVersion": "5.258.0",
+    "generatorName": "fernapi/fern-typescript-sdk",
+    "generatorVersion": "3.111.1",
+    "generatorConfig": {
+        "namespaceExport": "Peal",
+        "allowCustomFetcher": true,
+        "allowExtraFields": true,
+        "defaultTimeoutInSeconds": 60,
+        "enableInlineTypes": false,
+        "fetchSupport": "native",
+        "generateSubpackageExports": true,
+        "generateWireTests": true,
+        "inlinePathParameters": false,
+        "noSerdeLayer": true,
+        "packageManager": "pnpm",
+        "testFramework": "vitest",
+        "packageJson": {
+            "description": "Official Peal SDK for scheduling social media posts and managing Meta and Google Ads.",
+            "homepage": "https://peal.social/docs/developers/typescript",
+            "keywords": ["peal", "social-media", "scheduler", "meta-ads", "google-ads"]
+        }
+    },
+    "originGitCommit": "64009d7d91d3749d812f1b68c97521d8fb88c599",
+    "originGitCommitIsDirty": false,
+    "invokedBy": "ci",
+    "requestedVersion": "2.0.0-alpha.0",
+    "ciProvider": "github",
+    "sdkVersion": "2.0.0-alpha.0"
+}
