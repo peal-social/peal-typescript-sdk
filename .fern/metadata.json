@@ -21,10 +21,10 @@
             "keywords": ["peal", "social-media", "scheduler", "meta-ads", "google-ads"]
         }
     },
-    "originGitCommit": "06ef526bd9cc67efba2b30a8e3bb2526389612ad",
+    "originGitCommit": "a8c0669316dcd7f4e2c070dba6416ddd0a8d249c",
     "originGitCommitIsDirty": false,
     "invokedBy": "ci",
-    "requestedVersion": "2.0.0-alpha.0",
+    "requestedVersion": "2.0.0-alpha.1",
     "ciProvider": "github",
-    "sdkVersion": "2.0.0-alpha.0"
+    "sdkVersion": "2.0.0-alpha.1"
 }
