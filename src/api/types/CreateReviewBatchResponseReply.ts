@@ -3,4 +3,6 @@
 export interface CreateReviewBatchResponseReply {
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
     reviewBatchId: string;
+    /** The private link to send to the reviewer. Shown only in this reply. */
+    reviewUrl?: string | undefined;
 }

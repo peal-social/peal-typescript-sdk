@@ -196,7 +196,7 @@ export class WorkspacesClient {
     }
 
     /**
-     * Creates a workspace owned by the signed-in person.
+     * Creates a workspace owned by the signed-in person. Peal generates its id and returns it in `reply.workspaceId`. If you send a `workspaceId`, it is ignored. Send a `commandId` so a retry returns the same workspace. Without one, each request creates another.
      *
      * @param {Peal.CreateWorkspaceRequest} request
      * @param {WorkspacesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -213,8 +213,7 @@ export class WorkspacesClient {
      *             name: "name",
      *             ownerId: "ownerId",
      *             slug: "slug",
-     *             timeZone: "timeZone",
-     *             workspaceId: "workspaceId"
+     *             timeZone: "timeZone"
      *         }
      *     })
      */
@@ -371,6 +370,7 @@ export class WorkspacesClient {
      *
      * @throws {@link Peal.UnauthorizedError}
      * @throws {@link Peal.ForbiddenError}
+     * @throws {@link Peal.ConflictError}
      * @throws {@link Peal.UnprocessableEntityError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
@@ -434,6 +434,8 @@ export class WorkspacesClient {
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -456,6 +458,7 @@ export class WorkspacesClient {
      *
      * @throws {@link Peal.UnauthorizedError}
      * @throws {@link Peal.ForbiddenError}
+     * @throws {@link Peal.ConflictError}
      * @throws {@link Peal.UnprocessableEntityError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
@@ -521,6 +524,8 @@ export class WorkspacesClient {
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
                 default:

@@ -151,7 +151,7 @@ await client.workspaces.changeMemberRole({
 <dl>
 <dd>
 
-Creates a workspace owned by the signed-in person.
+Creates a workspace owned by the signed-in person. Peal generates its id and returns it in `reply.workspaceId`. If you send a `workspaceId`, it is ignored. Send a `commandId` so a retry returns the same workspace. Without one, each request creates another.
 </dd>
 </dl>
 </dd>
@@ -171,8 +171,7 @@ await client.workspaces.create({
         name: "name",
         ownerId: "ownerId",
         slug: "slug",
-        timeZone: "timeZone",
-        workspaceId: "workspaceId"
+        timeZone: "timeZone"
     }
 });
 
@@ -1003,6 +1002,7 @@ await client.ads.approveChange({
     consistency: "strong",
     input: {
         adAccountId: "ad_meta_northstar",
+        expectedDailyBudgetCents: 12000,
         proposalId: "prop_meta_01",
         remainingDaysInMonth: 15,
         workspaceId: "ws_northstar"
@@ -1436,6 +1436,7 @@ await client.ads.rollbackChange({
     commandId: "cmd_rollback_prop_meta_01",
     consistency: "strong",
     input: {
+        adAccountId: "ad_meta_northstar",
         proposalId: "prop_meta_01",
         workspaceId: "ws_northstar"
     }
@@ -1877,7 +1878,7 @@ await client.analytics.listPostMetrics();
 <dl>
 <dd>
 
-Returns post results and ad results for the workspace, kept separate.
+Returns post results and ad results for the workspace, kept separate. Needs the `ads:read` scope.
 </dd>
 </dl>
 </dd>
@@ -1917,6 +1918,77 @@ await client.analytics.get("key");
 <dd>
 
 **request:** `Peal.GetAnalyticsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AnalyticsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.analytics.<a href="/src/api/resources/analytics/client/Client.ts">getOrganic</a>(key, { ...params }) -> Peal.GetOrganicAnalyticsResponse | null</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns post results for the workspace, without any ad results.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.analytics.getOrganic("key");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**key:** `string` — Your workspace's ID, such as `ws_northstar`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Peal.GetOrganicAnalyticsRequest` 
     
 </dd>
 </dl>
@@ -2248,7 +2320,7 @@ await client.posts.validate({
 <dl>
 <dd>
 
-Approves a post, or sends it back to draft with a comment.
+Approves a post, or sends it back to draft with a comment. Send the `revision` you reviewed. If the post changed since, the call returns `PostContentChanged`.
 </dd>
 </dl>
 </dd>
@@ -2269,6 +2341,7 @@ await client.posts.review({
         decision: "approved",
         postId: "postId",
         reviewerName: "reviewerName",
+        revision: 1,
         workspaceId: "workspaceId"
     }
 });
@@ -2447,7 +2520,7 @@ await client.posts.submitForReview({
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="/src/api/resources/posts/client/Client.ts">update</a>({ ...params }) -> Peal.CommandReceipt</code></summary>
+<details><summary><code>client.posts.<a href="/src/api/resources/posts/client/Client.ts">update</a>({ ...params }) -> Peal.UpdatePostResponse</code></summary>
 <dl>
 <dd>
 
@@ -2459,7 +2532,7 @@ await client.posts.submitForReview({
 <dl>
 <dd>
 
-Replaces a post's text, media, and targets. A scheduled or approved post goes back to draft.
+Replaces a post's text, media, and targets, and returns its new `revision`. A scheduled or approved post goes back to draft.
 </dd>
 </dl>
 </dd>
@@ -2536,7 +2609,7 @@ await client.posts.update({
 <dl>
 <dd>
 
-Returns every post in the workspace with its status and targets.
+Returns the workspace's posts with their status and targets. In a workspace with a lot of text, the oldest published and cancelled posts come without `parts`, and then no longer at all.
 </dd>
 </dl>
 </dd>
@@ -2742,7 +2815,7 @@ await client.billing.cancelSubscription({
 <dl>
 <dd>
 
-Chooses what happens after the plan's X posts are used up, and sets the monthly cap for extra ones.
+Chooses whether X posts use the plan's monthly number or your own X app.
 </dd>
 </dl>
 </dd>
@@ -3553,7 +3626,7 @@ await client.connections.connect({
 <dl>
 <dd>
 
-Creates a link where a client can connect their accounts to your workspace without a Peal login.
+Creates a link where a client can connect their accounts to your workspace without a Peal login. Peal makes the link and returns it once, as `connectUrl`. `expiresAt` can be at most 30 days away.
 </dd>
 </dl>
 </dd>
@@ -3577,7 +3650,6 @@ await client.connections.createConnectLink({
         expiresAt: "2026-12-30T23:59:59.000Z",
         label: "Northstar Q4 Client Onboarding",
         maxUses: 5,
-        tokenDigest: "sha256_demo_digest_northstar_q4",
         workspaceId: "ws_northstar"
     }
 });
@@ -3665,6 +3737,74 @@ await client.connections.disconnect({
 <dd>
 
 **request:** `Peal.DisconnectSocialAccountRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConnectionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.connections.<a href="/src/api/resources/connections/client/Client.ts">resumeSocialAccount</a>({ ...params }) -> Peal.CommandReceipt</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Puts a paused account back to work. Accounts are paused when a workspace has more than its plan covers. If the plan has no room, you get a 403. On Scale, each account past 100 costs $1 a month.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.connections.resumeSocialAccount({
+    input: {
+        socialAccountId: "socialAccountId",
+        workspaceId: "workspaceId"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Peal.ResumeSocialAccountRequest` 
     
 </dd>
 </dl>
@@ -3971,7 +4111,7 @@ for await (const item of response) {
 <dl>
 <dd>
 
-Groups posts into a review link that a client can open without an account. You choose the link's secret token and send its SHA-256 hash as `tokenDigest`. The link is `https://app.peal.social/review/` followed by the token.
+Groups up to 100 posts into a review link that a client can open without an account. Peal makes the link and returns it once, as `reviewUrl`. `expiresAt` can be at most 30 days away.
 </dd>
 </dl>
 </dd>
@@ -3993,7 +4133,6 @@ await client.reviews.createBatch({
         postIds: ["post_q4_launch"],
         reviewBatchId: "rev_wk51_northstar",
         title: "Week of Dec 15\u201321",
-        tokenDigest: "sha256_demo_review_wk51",
         workspaceId: "ws_northstar"
     }
 });
@@ -4044,7 +4183,7 @@ await client.reviews.createBatch({
 <dl>
 <dd>
 
-Records whether a reviewer approved a post in a batch or asked for changes. The post itself doesn't change.
+Records whether a reviewer approved a post in a batch or asked for changes. Send the `revision` the reviewer saw. If the post changed since, the call returns `PostContentChanged`. The post itself doesn't change.
 </dd>
 </dl>
 </dd>
@@ -4066,6 +4205,7 @@ await client.reviews.recordDecision({
         postId: "postId",
         reviewBatchId: "reviewBatchId",
         reviewerName: "reviewerName",
+        revision: 1,
         tokenDigest: null
     }
 });
@@ -4759,7 +4899,7 @@ await client.media.reserveUpload({
         contentType: "video/mp4",
         fileName: "warehouse-reel-v3-original.mp4",
         mediaId: "med_reel_q4",
-        storageKey: "ws_northstar/med_reel_q4/warehouse-reel-v3-original.mp4",
+        storageKey: "workspaces/ws_northstar/media/med_reel_q4/warehouse-reel-v3-original.mp4",
         workspaceId: "ws_northstar"
     }
 });

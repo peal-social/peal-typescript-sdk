@@ -3,6 +3,7 @@
 export interface ApproveAdChangeInput {
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
     adAccountId: string;
+    expectedDailyBudgetCents: number;
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
     proposalId: string;
     remainingDaysInMonth?: number | undefined;

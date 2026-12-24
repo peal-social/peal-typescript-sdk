@@ -8,4 +8,5 @@ export type UnprocessableEntityErrorBody =
     | Peal.EmptyPostPartsEncoded
     | Peal.EmptyPostTargetsEncoded
     | Peal.ConsistencyTimeoutEncoded
-    | Peal.CommandIdReusedEncoded;
+    | Peal.CommandIdReusedEncoded
+    | Peal.MediaFileMissingEncoded;

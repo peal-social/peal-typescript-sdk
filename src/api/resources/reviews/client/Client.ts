@@ -27,13 +27,15 @@ export class ReviewsClient {
     }
 
     /**
-     * Groups posts into a review link that a client can open without an account. You choose the link's secret token and send its SHA-256 hash as `tokenDigest`. The link is `https://app.peal.social/review/` followed by the token.
+     * Groups up to 100 posts into a review link that a client can open without an account. Peal makes the link and returns it once, as `reviewUrl`. `expiresAt` can be at most 30 days away.
      *
      * @param {Peal.CreateReviewBatchRequest} request
      * @param {ReviewsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Peal.BadRequestError}
      * @throws {@link Peal.UnauthorizedError}
      * @throws {@link Peal.ForbiddenError}
+     * @throws {@link Peal.ConflictError}
      * @throws {@link Peal.UnprocessableEntityError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
@@ -46,7 +48,6 @@ export class ReviewsClient {
      *             postIds: ["post_q4_launch"],
      *             reviewBatchId: "rev_wk51_northstar",
      *             title: "Week of Dec 15\u201321",
-     *             tokenDigest: "sha256_demo_review_wk51",
      *             workspaceId: "ws_northstar"
      *         }
      *     })
@@ -96,10 +97,14 @@ export class ReviewsClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new Peal.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -115,13 +120,14 @@ export class ReviewsClient {
     }
 
     /**
-     * Records whether a reviewer approved a post in a batch or asked for changes. The post itself doesn't change.
+     * Records whether a reviewer approved a post in a batch or asked for changes. Send the `revision` the reviewer saw. If the post changed since, the call returns `PostContentChanged`. The post itself doesn't change.
      *
      * @param {Peal.RecordReviewDecisionRequest} request
      * @param {ReviewsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Peal.UnauthorizedError}
      * @throws {@link Peal.ForbiddenError}
+     * @throws {@link Peal.ConflictError}
      * @throws {@link Peal.UnprocessableEntityError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
@@ -134,6 +140,7 @@ export class ReviewsClient {
      *             postId: "postId",
      *             reviewBatchId: "reviewBatchId",
      *             reviewerName: "reviewerName",
+     *             revision: 1,
      *             tokenDigest: null
      *         }
      *     })
@@ -187,6 +194,8 @@ export class ReviewsClient {
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
                 default:

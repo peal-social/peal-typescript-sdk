@@ -351,10 +351,7 @@ describe("MediaClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { fileName: "x", sourceUrl: "x" };
-        const rawResponseBody = {
-            _tag: "ApiBadRequestError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -469,10 +466,7 @@ describe("MediaClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { fileName: "x", sourceUrl: "x" };
-        const rawResponseBody = {
-            _tag: "ApiConflictError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -500,10 +494,7 @@ describe("MediaClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { fileName: "x", sourceUrl: "x" };
-        const rawResponseBody = {
-            _tag: "ApiServiceUnavailableError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -574,10 +565,7 @@ describe("MediaClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { byteSize: 1, fileName: "x", mimeType: "image/gif" };
-        const rawResponseBody = {
-            _tag: "ApiBadRequestError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -696,10 +684,7 @@ describe("MediaClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { byteSize: 1, fileName: "x", mimeType: "image/gif" };
-        const rawResponseBody = {
-            _tag: "ApiConflictError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -728,10 +713,7 @@ describe("MediaClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { byteSize: 1, fileName: "x", mimeType: "image/gif" };
-        const rawResponseBody = {
-            _tag: "ApiServiceUnavailableError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -785,10 +767,7 @@ describe("MediaClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiBadRequestError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -887,10 +866,7 @@ describe("MediaClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiConflictError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -914,10 +890,7 @@ describe("MediaClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiServiceUnavailableError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -967,10 +940,7 @@ describe("MediaClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = {
-            _tag: "ApiBadRequestError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1073,10 +1043,7 @@ describe("MediaClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = {
-            _tag: "ApiConflictError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1101,10 +1068,7 @@ describe("MediaClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {};
-        const rawResponseBody = {
-            _tag: "ApiServiceUnavailableError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1155,10 +1119,7 @@ describe("MediaClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { partNumbers: [1, 1] };
-        const rawResponseBody = {
-            _tag: "ApiBadRequestError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1269,10 +1230,7 @@ describe("MediaClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { partNumbers: [1, 1] };
-        const rawResponseBody = {
-            _tag: "ApiConflictError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1299,10 +1257,7 @@ describe("MediaClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { partNumbers: [1, 1] };
-        const rawResponseBody = {
-            _tag: "ApiServiceUnavailableError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -1335,7 +1290,7 @@ describe("MediaClient", () => {
                 contentType: "video/mp4",
                 fileName: "warehouse-reel-v3-original.mp4",
                 mediaId: "med_reel_q4",
-                storageKey: "ws_northstar/med_reel_q4/warehouse-reel-v3-original.mp4",
+                storageKey: "workspaces/ws_northstar/media/med_reel_q4/warehouse-reel-v3-original.mp4",
                 workspaceId: "ws_northstar",
             },
         };
@@ -1362,7 +1317,7 @@ describe("MediaClient", () => {
                 contentType: "video/mp4",
                 fileName: "warehouse-reel-v3-original.mp4",
                 mediaId: "med_reel_q4",
-                storageKey: "ws_northstar/med_reel_q4/warehouse-reel-v3-original.mp4",
+                storageKey: "workspaces/ws_northstar/media/med_reel_q4/warehouse-reel-v3-original.mp4",
                 workspaceId: "ws_northstar",
             },
         });

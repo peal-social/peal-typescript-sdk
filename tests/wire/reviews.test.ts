@@ -20,13 +20,12 @@ describe("ReviewsClient", () => {
                 postIds: ["post_q4_launch"],
                 reviewBatchId: "rev_wk51_northstar",
                 title: "Week of Dec 15–21",
-                tokenDigest: "sha256_demo_review_wk51",
                 workspaceId: "ws_northstar",
             },
         };
         const rawResponseBody = {
             commits: [{ stream: "post:ws_northstar:post_q4_launch", version: 1 }],
-            reply: { reviewBatchId: "reviewBatchId" },
+            reply: { reviewBatchId: "rev_wk51_northstar", reviewUrl: "https://app.peal.social/review/rev_demo" },
             stream: "post:ws_northstar:post_q4_launch",
             version: 1,
         };
@@ -47,7 +46,6 @@ describe("ReviewsClient", () => {
                 postIds: ["post_q4_launch"],
                 reviewBatchId: "rev_wk51_northstar",
                 title: "Week of Dec 15\u201321",
-                tokenDigest: "sha256_demo_review_wk51",
                 workspaceId: "ws_northstar",
             },
         });
@@ -68,7 +66,47 @@ describe("ReviewsClient", () => {
                 postIds: ["postIds", "postIds"],
                 reviewBatchId: "x",
                 title: "x",
-                tokenDigest: "x",
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/CreateReviewBatch")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.reviews.createBatch({
+                input: {
+                    expiresAt: "expiresAt",
+                    postIds: ["postIds", "postIds"],
+                    reviewBatchId: "x",
+                    title: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.BadRequestError);
+    });
+
+    test("createBatch (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                expiresAt: "expiresAt",
+                postIds: ["postIds", "postIds"],
+                reviewBatchId: "x",
+                title: "x",
                 workspaceId: "x",
             },
         };
@@ -90,14 +128,13 @@ describe("ReviewsClient", () => {
                     postIds: ["postIds", "postIds"],
                     reviewBatchId: "x",
                     title: "x",
-                    tokenDigest: "x",
                     workspaceId: "x",
                 },
             });
         }).rejects.toThrow(Peal.UnauthorizedError);
     });
 
-    test("createBatch (3)", async () => {
+    test("createBatch (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
             maxRetries: 0,
@@ -111,7 +148,6 @@ describe("ReviewsClient", () => {
                 postIds: ["postIds", "postIds"],
                 reviewBatchId: "x",
                 title: "x",
-                tokenDigest: "x",
                 workspaceId: "x",
             },
         };
@@ -133,14 +169,13 @@ describe("ReviewsClient", () => {
                     postIds: ["postIds", "postIds"],
                     reviewBatchId: "x",
                     title: "x",
-                    tokenDigest: "x",
                     workspaceId: "x",
                 },
             });
         }).rejects.toThrow(Peal.ForbiddenError);
     });
 
-    test("createBatch (4)", async () => {
+    test("createBatch (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
             maxRetries: 0,
@@ -154,7 +189,47 @@ describe("ReviewsClient", () => {
                 postIds: ["postIds", "postIds"],
                 reviewBatchId: "x",
                 title: "x",
-                tokenDigest: "x",
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/CreateReviewBatch")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.reviews.createBatch({
+                input: {
+                    expiresAt: "expiresAt",
+                    postIds: ["postIds", "postIds"],
+                    reviewBatchId: "x",
+                    title: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ConflictError);
+    });
+
+    test("createBatch (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                expiresAt: "expiresAt",
+                postIds: ["postIds", "postIds"],
+                reviewBatchId: "x",
+                title: "x",
                 workspaceId: "x",
             },
         };
@@ -176,7 +251,6 @@ describe("ReviewsClient", () => {
                     postIds: ["postIds", "postIds"],
                     reviewBatchId: "x",
                     title: "x",
-                    tokenDigest: "x",
                     workspaceId: "x",
                 },
             });
@@ -198,6 +272,7 @@ describe("ReviewsClient", () => {
                 postId: "postId",
                 reviewBatchId: "reviewBatchId",
                 reviewerName: "reviewerName",
+                revision: 1,
                 tokenDigest: null,
             },
         };
@@ -224,6 +299,7 @@ describe("ReviewsClient", () => {
                 postId: "postId",
                 reviewBatchId: "reviewBatchId",
                 reviewerName: "reviewerName",
+                revision: 1,
                 tokenDigest: null,
             },
         });
@@ -245,6 +321,7 @@ describe("ReviewsClient", () => {
                 postId: "x",
                 reviewBatchId: "x",
                 reviewerName: "x",
+                revision: 1,
                 tokenDigest: null,
             },
         };
@@ -267,6 +344,7 @@ describe("ReviewsClient", () => {
                     postId: "x",
                     reviewBatchId: "x",
                     reviewerName: "x",
+                    revision: 1,
                     tokenDigest: null,
                 },
             });
@@ -288,6 +366,7 @@ describe("ReviewsClient", () => {
                 postId: "x",
                 reviewBatchId: "x",
                 reviewerName: "x",
+                revision: 1,
                 tokenDigest: null,
             },
         };
@@ -310,6 +389,7 @@ describe("ReviewsClient", () => {
                     postId: "x",
                     reviewBatchId: "x",
                     reviewerName: "x",
+                    revision: 1,
                     tokenDigest: null,
                 },
             });
@@ -331,6 +411,52 @@ describe("ReviewsClient", () => {
                 postId: "x",
                 reviewBatchId: "x",
                 reviewerName: "x",
+                revision: 1,
+                tokenDigest: null,
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/RecordReviewDecision")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.reviews.recordDecision({
+                input: {
+                    comment: null,
+                    decision: "approved",
+                    postId: "x",
+                    reviewBatchId: "x",
+                    reviewerName: "x",
+                    revision: 1,
+                    tokenDigest: null,
+                },
+            });
+        }).rejects.toThrow(Peal.ConflictError);
+    });
+
+    test("recordDecision (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                comment: null,
+                decision: "approved",
+                postId: "x",
+                reviewBatchId: "x",
+                reviewerName: "x",
+                revision: 1,
                 tokenDigest: null,
             },
         };
@@ -353,6 +479,7 @@ describe("ReviewsClient", () => {
                     postId: "x",
                     reviewBatchId: "x",
                     reviewerName: "x",
+                    revision: 1,
                     tokenDigest: null,
                 },
             });
@@ -493,7 +620,16 @@ describe("ReviewsClient", () => {
         });
 
         const rawResponseBody = {
-            batches: { key: { decidedCount: 1, expiresAt: "expiresAt", postCount: 1, status: "open", title: "title" } },
+            batches: {
+                key: {
+                    answeredRevisions: { key: 1 },
+                    decidedCount: 1,
+                    expiresAt: "expiresAt",
+                    postCount: 1,
+                    status: "open",
+                    title: "title",
+                },
+            },
         };
 
         server

@@ -101,10 +101,7 @@ export class AnalyticsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new Peal.BadRequestError(
-                        _response.error.body as Peal.ApiBadRequestErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
@@ -115,15 +112,9 @@ export class AnalyticsClient {
                         _response.rawResponse,
                     );
                 case 409:
-                    throw new Peal.ConflictError(
-                        _response.error.body as Peal.ApiConflictErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
-                    throw new Peal.ServiceUnavailableError(
-                        _response.error.body as Peal.ApiServiceUnavailableErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -209,10 +200,7 @@ export class AnalyticsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new Peal.BadRequestError(
-                        _response.error.body as Peal.ApiBadRequestErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
@@ -223,15 +211,9 @@ export class AnalyticsClient {
                         _response.rawResponse,
                     );
                 case 409:
-                    throw new Peal.ConflictError(
-                        _response.error.body as Peal.ApiConflictErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
-                    throw new Peal.ServiceUnavailableError(
-                        _response.error.body as Peal.ApiServiceUnavailableErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -317,10 +299,7 @@ export class AnalyticsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new Peal.BadRequestError(
-                        _response.error.body as Peal.ApiBadRequestErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
@@ -331,15 +310,9 @@ export class AnalyticsClient {
                         _response.rawResponse,
                     );
                 case 409:
-                    throw new Peal.ConflictError(
-                        _response.error.body as Peal.ApiConflictErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
-                    throw new Peal.ServiceUnavailableError(
-                        _response.error.body as Peal.ApiServiceUnavailableErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -428,10 +401,7 @@ export class AnalyticsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new Peal.BadRequestError(
-                        _response.error.body as Peal.ApiBadRequestErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
@@ -442,15 +412,9 @@ export class AnalyticsClient {
                         _response.rawResponse,
                     );
                 case 409:
-                    throw new Peal.ConflictError(
-                        _response.error.body as Peal.ApiConflictErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
-                    throw new Peal.ServiceUnavailableError(
-                        _response.error.body as Peal.ApiServiceUnavailableErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -464,7 +428,7 @@ export class AnalyticsClient {
     }
 
     /**
-     * Returns post results and ad results for the workspace, kept separate.
+     * Returns post results and ad results for the workspace, kept separate. Needs the `ads:read` scope.
      *
      * @param {string} key - Your workspace's ID, such as `ws_northstar`.
      * @param {Peal.GetAnalyticsRequest} request
@@ -549,5 +513,101 @@ export class AnalyticsClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v1/WorkspaceAnalytics/{key}");
+    }
+
+    /**
+     * Returns post results for the workspace, without any ad results.
+     *
+     * @param {string} key - Your workspace's ID, such as `ws_northstar`.
+     * @param {Peal.GetOrganicAnalyticsRequest} request
+     * @param {AnalyticsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Peal.UnauthorizedError}
+     * @throws {@link Peal.ForbiddenError}
+     * @throws {@link Peal.UnprocessableEntityError}
+     * @throws {@link errors.PealError}
+     * @throws {@link errors.PealTimeoutError}
+     *
+     * @example
+     *     await client.analytics.getOrganic("key")
+     */
+    public getOrganic(
+        key: string,
+        request: Peal.GetOrganicAnalyticsRequest = {},
+        requestOptions?: AnalyticsClient.RequestOptions,
+    ): core.HttpResponsePromise<Peal.GetOrganicAnalyticsResponse | null> {
+        return core.HttpResponsePromise.fromPromise(this.__getOrganic(key, request, requestOptions));
+    }
+
+    private async __getOrganic(
+        key: string,
+        request: Peal.GetOrganicAnalyticsRequest = {},
+        requestOptions?: AnalyticsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Peal.GetOrganicAnalyticsResponse | null>> {
+        const { stream, version, sig } = request;
+        const _queryParams: Record<string, unknown> = {
+            stream,
+            version,
+            sig,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-PostHog-Session-Id": requestOptions?.xPostHogSessionId ?? this._options?.xPostHogSessionId,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PealEnvironment.Production,
+                `v1/WorkspaceOrganicAnalytics/${core.url.encodePathParam(key, errors.PealError)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as Peal.GetOrganicAnalyticsResponse | null,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.PealError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v1/WorkspaceOrganicAnalytics/{key}",
+        );
     }
 }

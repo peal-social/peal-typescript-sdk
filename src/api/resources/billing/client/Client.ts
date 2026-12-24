@@ -110,7 +110,7 @@ export class BillingClient {
     }
 
     /**
-     * Chooses what happens after the plan's X posts are used up, and sets the monthly cap for extra ones.
+     * Chooses whether X posts use the plan's monthly number or your own X app.
      *
      * @param {Peal.ConfigureXGuardrailRequest} request
      * @param {BillingClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -333,10 +333,7 @@ export class BillingClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new Peal.BadRequestError(
-                        _response.error.body as Peal.ApiBadRequestErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
@@ -347,15 +344,9 @@ export class BillingClient {
                         _response.rawResponse,
                     );
                 case 409:
-                    throw new Peal.ConflictError(
-                        _response.error.body as Peal.ApiConflictErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
-                    throw new Peal.ServiceUnavailableError(
-                        _response.error.body as Peal.ApiServiceUnavailableErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,

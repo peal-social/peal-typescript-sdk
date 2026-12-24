@@ -8,6 +8,7 @@ import type * as Peal from "../../../../index.js";
  *         commandId: "cmd_rollback_prop_meta_01",
  *         consistency: "strong",
  *         input: {
+ *             adAccountId: "ad_meta_northstar",
  *             proposalId: "prop_meta_01",
  *             workspaceId: "ws_northstar"
  *         }

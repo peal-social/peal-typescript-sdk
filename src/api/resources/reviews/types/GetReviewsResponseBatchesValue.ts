@@ -3,6 +3,8 @@
 import type * as Peal from "../../../index.js";
 
 export interface GetReviewsResponseBatchesValue {
+    /** The revision each post had when it was answered, by post id. If the post's revision is now higher, the post changed since and the answer is out of date. */
+    answeredRevisions?: Record<string, number> | undefined;
     decidedCount: number;
     expiresAt: string;
     postCount: number;

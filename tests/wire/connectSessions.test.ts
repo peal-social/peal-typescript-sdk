@@ -59,10 +59,7 @@ describe("ConnectSessionsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { platform: "linkedin", profileId: "x", redirectUrl: "x" };
-        const rawResponseBody = {
-            _tag: "ApiBadRequestError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -181,10 +178,7 @@ describe("ConnectSessionsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { platform: "linkedin", profileId: "x", redirectUrl: "x" };
-        const rawResponseBody = {
-            _tag: "ApiConflictError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -213,10 +207,7 @@ describe("ConnectSessionsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { platform: "linkedin", profileId: "x", redirectUrl: "x" };
-        const rawResponseBody = {
-            _tag: "ApiServiceUnavailableError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -285,10 +276,7 @@ describe("ConnectSessionsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiBadRequestError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -387,10 +375,7 @@ describe("ConnectSessionsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiConflictError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -414,10 +399,7 @@ describe("ConnectSessionsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiServiceUnavailableError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -484,10 +466,7 @@ describe("ConnectSessionsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { selectedAccountIds: ["selectedAccountIds", "selectedAccountIds"] };
-        const rawResponseBody = {
-            _tag: "ApiBadRequestError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -598,10 +577,7 @@ describe("ConnectSessionsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { selectedAccountIds: ["selectedAccountIds", "selectedAccountIds"] };
-        const rawResponseBody = {
-            _tag: "ApiConflictError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -628,10 +604,7 @@ describe("ConnectSessionsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { selectedAccountIds: ["selectedAccountIds", "selectedAccountIds"] };
-        const rawResponseBody = {
-            _tag: "ApiServiceUnavailableError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()

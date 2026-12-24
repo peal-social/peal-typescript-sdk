@@ -2,6 +2,8 @@
 
 export interface RollbackAdChangeInput {
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
+    adAccountId: string;
+    /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
     proposalId: string;
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
     workspaceId: string;

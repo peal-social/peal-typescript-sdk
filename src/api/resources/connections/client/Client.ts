@@ -96,10 +96,7 @@ export class ConnectionsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new Peal.BadRequestError(
-                        _response.error.body as Peal.ApiBadRequestErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
@@ -110,15 +107,9 @@ export class ConnectionsClient {
                         _response.rawResponse,
                     );
                 case 409:
-                    throw new Peal.ConflictError(
-                        _response.error.body as Peal.ApiConflictErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
-                    throw new Peal.ServiceUnavailableError(
-                        _response.error.body as Peal.ApiServiceUnavailableErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -227,13 +218,15 @@ export class ConnectionsClient {
     }
 
     /**
-     * Creates a link where a client can connect their accounts to your workspace without a Peal login.
+     * Creates a link where a client can connect their accounts to your workspace without a Peal login. Peal makes the link and returns it once, as `connectUrl`. `expiresAt` can be at most 30 days away.
      *
      * @param {Peal.CreateConnectLinkRequest} request
      * @param {ConnectionsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Peal.BadRequestError}
      * @throws {@link Peal.UnauthorizedError}
      * @throws {@link Peal.ForbiddenError}
+     * @throws {@link Peal.ConflictError}
      * @throws {@link Peal.UnprocessableEntityError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
@@ -248,7 +241,6 @@ export class ConnectionsClient {
      *             expiresAt: "2026-12-30T23:59:59.000Z",
      *             label: "Northstar Q4 Client Onboarding",
      *             maxUses: 5,
-     *             tokenDigest: "sha256_demo_digest_northstar_q4",
      *             workspaceId: "ws_northstar"
      *         }
      *     })
@@ -298,10 +290,14 @@ export class ConnectionsClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new Peal.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -397,6 +393,89 @@ export class ConnectionsClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v1/DisconnectSocialAccount");
+    }
+
+    /**
+     * Puts a paused account back to work. Accounts are paused when a workspace has more than its plan covers. If the plan has no room, you get a 403. On Scale, each account past 100 costs $1 a month.
+     *
+     * @param {Peal.ResumeSocialAccountRequest} request
+     * @param {ConnectionsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Peal.UnauthorizedError}
+     * @throws {@link Peal.ForbiddenError}
+     * @throws {@link Peal.UnprocessableEntityError}
+     * @throws {@link errors.PealError}
+     * @throws {@link errors.PealTimeoutError}
+     *
+     * @example
+     *     await client.connections.resumeSocialAccount({
+     *         input: {
+     *             socialAccountId: "socialAccountId",
+     *             workspaceId: "workspaceId"
+     *         }
+     *     })
+     */
+    public resumeSocialAccount(
+        request: Peal.ResumeSocialAccountRequest,
+        requestOptions?: ConnectionsClient.RequestOptions,
+    ): core.HttpResponsePromise<Peal.CommandReceipt> {
+        return core.HttpResponsePromise.fromPromise(this.__resumeSocialAccount(request, requestOptions));
+    }
+
+    private async __resumeSocialAccount(
+        request: Peal.ResumeSocialAccountRequest,
+        requestOptions?: ConnectionsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Peal.CommandReceipt>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-PostHog-Session-Id": requestOptions?.xPostHogSessionId ?? this._options?.xPostHogSessionId,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PealEnvironment.Production,
+                "v1/ResumeSocialAccount",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Peal.CommandReceipt, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.PealError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v1/ResumeSocialAccount");
     }
 
     /**

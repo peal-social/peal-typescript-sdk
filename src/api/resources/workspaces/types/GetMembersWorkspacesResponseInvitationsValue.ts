@@ -4,5 +4,6 @@ import type * as Peal from "../../../index.js";
 
 export interface GetMembersWorkspacesResponseInvitationsValue {
     email: string;
+    invitedAt?: string | undefined;
     role: Peal.WorkspaceRole;
 }

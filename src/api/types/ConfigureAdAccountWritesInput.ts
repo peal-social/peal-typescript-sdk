@@ -8,6 +8,9 @@ export interface ConfigureAdAccountWritesInput {
     currency?: Peal.Iso4217Currency | undefined;
     dailyBudgetCapCents: number;
     enableWrites: boolean;
+    learningPhaseWarnDeltaPct?: number | undefined;
+    max24hBudgetDeltaPct?: number | undefined;
+    maxCampaignsCreatedPer24h?: number | undefined;
     monthlySpendCeilingCents: number;
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
     workspaceId: string;

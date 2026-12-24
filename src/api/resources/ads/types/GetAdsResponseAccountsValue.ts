@@ -4,6 +4,7 @@ import type * as Peal from "../../../index.js";
 
 export interface GetAdsResponseAccountsValue {
     ceiling: Peal.AdSpendCeiling;
+    changeLimits?: Peal.AdChangeLimits | undefined;
     committedDailyBudgetCents?: number | undefined;
     currency?: Peal.Iso4217Currency | undefined;
     currentMonthSpendCents: number;
