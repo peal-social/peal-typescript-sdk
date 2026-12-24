@@ -2,12 +2,9 @@
 
 import type * as core from "../../core/index.js";
 import * as errors from "../../errors/index.js";
-import type * as Peal from "../index.js";
 
 export class ServiceUnavailableError extends errors.PealError {
-    public declare readonly body: Peal.ApiServiceUnavailableErrorEncoded;
-
-    constructor(body: Peal.ApiServiceUnavailableErrorEncoded, rawResponse?: core.RawResponse) {
+    constructor(body?: unknown, rawResponse?: core.RawResponse) {
         super({
             message: "ServiceUnavailableError",
             statusCode: 503,

@@ -6,7 +6,9 @@ import type * as Peal from "../index.js";
  * Pre-flight validation report without mutating state or dispatching upstream calls.
  */
 export interface ValidatePostResponse {
+    /** What would stop the post, at most the first 500. */
     issues: Peal.ValidatePostResponseIssuesItem[];
     valid: boolean;
+    /** What to check before publishing, at most the first 500. */
     warnings: Peal.ValidatePostResponseWarningsItem[];
 }

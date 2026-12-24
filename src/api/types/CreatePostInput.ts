@@ -4,9 +4,11 @@ import type * as Peal from "../index.js";
 
 export interface CreatePostInput {
     idempotencyKey: string;
+    /** At most 25 parts. Each has at most 35 files, with at most 5000 characters of alt text for each file. */
     parts: Peal.CreatePostInputPartsItem[];
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
     postId: string;
+    /** At most 100 accounts. The `overrideParts` of an account have the same limits as `parts`, and its `firstComment` has at most 65536 characters. */
     targets: Peal.CreatePostInputTargetsItem[];
     /** Internal title shown in Peal and on client review links. Never published to a platform. Omit on update to keep the current title; send an empty string to clear it. */
     title?: string | undefined;

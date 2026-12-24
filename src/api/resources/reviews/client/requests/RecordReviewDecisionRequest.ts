@@ -11,6 +11,7 @@ import type * as Peal from "../../../../index.js";
  *             postId: "postId",
  *             reviewBatchId: "reviewBatchId",
  *             reviewerName: "reviewerName",
+ *             revision: 1,
  *             tokenDigest: null
  *         }
  *     }

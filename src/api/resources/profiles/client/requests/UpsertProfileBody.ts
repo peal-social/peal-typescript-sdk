@@ -8,6 +8,7 @@
  */
 export interface UpsertProfileBody {
     displayName: string;
+    /** Your own labels. At most 50 keys of 64 characters, with values of 512 characters. */
     metadata?: Record<string, string>;
     timeZone?: string;
 }

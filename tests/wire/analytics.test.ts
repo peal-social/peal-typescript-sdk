@@ -60,10 +60,7 @@ describe("AnalyticsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiBadRequestError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -162,10 +159,7 @@ describe("AnalyticsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiConflictError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -189,10 +183,7 @@ describe("AnalyticsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiServiceUnavailableError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -267,10 +258,7 @@ describe("AnalyticsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiBadRequestError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/v1/analytics/ads").respondWith().statusCode(400).jsonBody(rawResponseBody).build();
 
@@ -345,10 +333,7 @@ describe("AnalyticsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiConflictError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/v1/analytics/ads").respondWith().statusCode(409).jsonBody(rawResponseBody).build();
 
@@ -366,10 +351,7 @@ describe("AnalyticsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiServiceUnavailableError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server.mockEndpoint().get("/v1/analytics/ads").respondWith().statusCode(503).jsonBody(rawResponseBody).build();
 
@@ -494,10 +476,7 @@ describe("AnalyticsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiBadRequestError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -596,10 +575,7 @@ describe("AnalyticsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiConflictError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -623,10 +599,7 @@ describe("AnalyticsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiServiceUnavailableError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -705,10 +678,7 @@ describe("AnalyticsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiBadRequestError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -807,10 +777,7 @@ describe("AnalyticsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiConflictError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -834,10 +801,7 @@ describe("AnalyticsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiServiceUnavailableError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -975,6 +939,117 @@ describe("AnalyticsClient", () => {
 
         await expect(async () => {
             return await client.analytics.get("key");
+        }).rejects.toThrow(Peal.UnprocessableEntityError);
+    });
+
+    test("getOrganic (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {
+            organicPosts: {
+                key: {
+                    comments: 1,
+                    impressions: 1,
+                    likes: 1,
+                    platform: "linkedin",
+                    postId: "postId",
+                    saves: 1,
+                    shares: 1,
+                    socialAccountId: "socialAccountId",
+                    source: "peal",
+                    syncedAt: "syncedAt",
+                    views: 1,
+                },
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v1/WorkspaceOrganicAnalytics/key")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.analytics.getOrganic("key");
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("getOrganic (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v1/WorkspaceOrganicAnalytics/key")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.analytics.getOrganic("key");
+        }).rejects.toThrow(Peal.UnauthorizedError);
+    });
+
+    test("getOrganic (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v1/WorkspaceOrganicAnalytics/key")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.analytics.getOrganic("key");
+        }).rejects.toThrow(Peal.ForbiddenError);
+    });
+
+    test("getOrganic (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v1/WorkspaceOrganicAnalytics/key")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.analytics.getOrganic("key");
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 });

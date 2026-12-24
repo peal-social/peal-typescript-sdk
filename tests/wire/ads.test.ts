@@ -31,6 +31,7 @@ describe("AdsClient", () => {
                 budgetDeltaPct: 1.1,
                 createdAt: "createdAt",
                 currency: "currency",
+                currentDailyBudgetMinorUnits: 1,
                 currentValue: "currentValue",
                 field: "field",
                 id: "id",
@@ -38,7 +39,9 @@ describe("AdsClient", () => {
                 learningPhaseWarning: true,
                 network: "meta",
                 proposedBy: "proposedBy",
+                proposedByCredentialId: "proposedByCredentialId",
                 proposedByKind: "member",
+                proposedDailyBudgetMinorUnits: 1,
                 proposedValue: "proposedValue",
                 rationale: "rationale",
                 status: "pendingApproval",
@@ -88,10 +91,7 @@ describe("AdsClient", () => {
             rationale: "x",
             targetRef: "x",
         };
-        const rawResponseBody = {
-            _tag: "ApiBadRequestError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -274,10 +274,7 @@ describe("AdsClient", () => {
             rationale: "x",
             targetRef: "x",
         };
-        const rawResponseBody = {
-            _tag: "ApiConflictError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -322,10 +319,7 @@ describe("AdsClient", () => {
             rationale: "x",
             targetRef: "x",
         };
-        const rawResponseBody = {
-            _tag: "ApiServiceUnavailableError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -367,6 +361,7 @@ describe("AdsClient", () => {
                 budgetDeltaPct: 1.1,
                 createdAt: "createdAt",
                 currency: "currency",
+                currentDailyBudgetMinorUnits: 1,
                 currentValue: "currentValue",
                 field: "field",
                 id: "id",
@@ -374,7 +369,9 @@ describe("AdsClient", () => {
                 learningPhaseWarning: true,
                 network: "meta",
                 proposedBy: "proposedBy",
+                proposedByCredentialId: "proposedByCredentialId",
                 proposedByKind: "member",
+                proposedDailyBudgetMinorUnits: 1,
                 proposedValue: "proposedValue",
                 rationale: "rationale",
                 status: "pendingApproval",
@@ -403,10 +400,7 @@ describe("AdsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiBadRequestError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -505,10 +499,7 @@ describe("AdsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiConflictError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -532,10 +523,7 @@ describe("AdsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiServiceUnavailableError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -563,6 +551,7 @@ describe("AdsClient", () => {
             consistency: "strong",
             input: {
                 adAccountId: "ad_meta_northstar",
+                expectedDailyBudgetCents: 12000,
                 proposalId: "prop_meta_01",
                 remainingDaysInMonth: 15,
                 workspaceId: "ws_northstar",
@@ -589,6 +578,7 @@ describe("AdsClient", () => {
             consistency: "strong",
             input: {
                 adAccountId: "ad_meta_northstar",
+                expectedDailyBudgetCents: 12000,
                 proposalId: "prop_meta_01",
                 remainingDaysInMonth: 15,
                 workspaceId: "ws_northstar",
@@ -605,7 +595,9 @@ describe("AdsClient", () => {
             xPostHogSessionId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { input: { adAccountId: "x", proposalId: "x", workspaceId: "x" } };
+        const rawRequestBody = {
+            input: { adAccountId: "x", expectedDailyBudgetCents: 1, proposalId: "x", workspaceId: "x" },
+        };
         const rawResponseBody = { key: "value" };
 
         server
@@ -621,6 +613,7 @@ describe("AdsClient", () => {
             return await client.ads.approveChange({
                 input: {
                     adAccountId: "x",
+                    expectedDailyBudgetCents: 1,
                     proposalId: "x",
                     workspaceId: "x",
                 },
@@ -636,7 +629,9 @@ describe("AdsClient", () => {
             xPostHogSessionId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { input: { adAccountId: "x", proposalId: "x", workspaceId: "x" } };
+        const rawRequestBody = {
+            input: { adAccountId: "x", expectedDailyBudgetCents: 1, proposalId: "x", workspaceId: "x" },
+        };
         const rawResponseBody = { key: "value" };
 
         server
@@ -652,6 +647,7 @@ describe("AdsClient", () => {
             return await client.ads.approveChange({
                 input: {
                     adAccountId: "x",
+                    expectedDailyBudgetCents: 1,
                     proposalId: "x",
                     workspaceId: "x",
                 },
@@ -667,7 +663,9 @@ describe("AdsClient", () => {
             xPostHogSessionId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { input: { adAccountId: "x", proposalId: "x", workspaceId: "x" } };
+        const rawRequestBody = {
+            input: { adAccountId: "x", expectedDailyBudgetCents: 1, proposalId: "x", workspaceId: "x" },
+        };
         const rawResponseBody = { key: "value" };
 
         server
@@ -683,6 +681,7 @@ describe("AdsClient", () => {
             return await client.ads.approveChange({
                 input: {
                     adAccountId: "x",
+                    expectedDailyBudgetCents: 1,
                     proposalId: "x",
                     workspaceId: "x",
                 },
@@ -999,6 +998,51 @@ describe("AdsClient", () => {
     });
 
     test("connectAccount (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                adAccountId: "x",
+                defaultAttributionWindow: "1d_view_7d_click",
+                displayName: "x",
+                externalAccountId: "x",
+                network: "meta",
+                vaultRef: "x",
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/ConnectAdAccount")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ads.connectAccount({
+                input: {
+                    adAccountId: "x",
+                    defaultAttributionWindow: "1d_view_7d_click",
+                    displayName: "x",
+                    externalAccountId: "x",
+                    network: "meta",
+                    vaultRef: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ConflictError);
+    });
+
+    test("connectAccount (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
             maxRetries: 0,
@@ -1383,6 +1427,65 @@ describe("AdsClient", () => {
             .post("/v1/ProposeAdChange")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ads.proposeChange({
+                input: {
+                    adAccountId: "x",
+                    campaignId: null,
+                    currentValue: "currentValue",
+                    estimatedDailySpendDeltaCents: 1,
+                    field: "x",
+                    kind: "pauseCampaign",
+                    linkedPostId: null,
+                    network: "meta",
+                    proposalId: "x",
+                    proposedDailyBudgetCents: 1,
+                    proposedValue: "proposedValue",
+                    rationale: "x",
+                    targetRef: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ConflictError);
+    });
+
+    test("proposeChange (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                adAccountId: "x",
+                campaignId: null,
+                currentValue: "currentValue",
+                estimatedDailySpendDeltaCents: 1,
+                field: "x",
+                kind: "pauseCampaign",
+                linkedPostId: null,
+                network: "meta",
+                proposalId: "x",
+                proposedDailyBudgetCents: 1,
+                proposedValue: "proposedValue",
+                rationale: "x",
+                targetRef: "x",
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/ProposeAdChange")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(422)
             .jsonBody(rawResponseBody)
             .build();
@@ -1548,7 +1651,7 @@ describe("AdsClient", () => {
         const rawRequestBody = {
             commandId: "cmd_rollback_prop_meta_01",
             consistency: "strong",
-            input: { proposalId: "prop_meta_01", workspaceId: "ws_northstar" },
+            input: { adAccountId: "ad_meta_northstar", proposalId: "prop_meta_01", workspaceId: "ws_northstar" },
         };
         const rawResponseBody = {
             commits: [{ stream: "ad:ws_northstar:prop_meta_01", version: 2 }],
@@ -1570,6 +1673,7 @@ describe("AdsClient", () => {
             commandId: "cmd_rollback_prop_meta_01",
             consistency: "strong",
             input: {
+                adAccountId: "ad_meta_northstar",
                 proposalId: "prop_meta_01",
                 workspaceId: "ws_northstar",
             },
@@ -1585,7 +1689,7 @@ describe("AdsClient", () => {
             xPostHogSessionId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { input: { proposalId: "x", workspaceId: "x" } };
+        const rawRequestBody = { input: { adAccountId: "x", proposalId: "x", workspaceId: "x" } };
         const rawResponseBody = { key: "value" };
 
         server
@@ -1600,6 +1704,7 @@ describe("AdsClient", () => {
         await expect(async () => {
             return await client.ads.rollbackChange({
                 input: {
+                    adAccountId: "x",
                     proposalId: "x",
                     workspaceId: "x",
                 },
@@ -1615,7 +1720,7 @@ describe("AdsClient", () => {
             xPostHogSessionId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { input: { proposalId: "x", workspaceId: "x" } };
+        const rawRequestBody = { input: { adAccountId: "x", proposalId: "x", workspaceId: "x" } };
         const rawResponseBody = { key: "value" };
 
         server
@@ -1630,6 +1735,7 @@ describe("AdsClient", () => {
         await expect(async () => {
             return await client.ads.rollbackChange({
                 input: {
+                    adAccountId: "x",
                     proposalId: "x",
                     workspaceId: "x",
                 },
@@ -1645,7 +1751,7 @@ describe("AdsClient", () => {
             xPostHogSessionId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { input: { proposalId: "x", workspaceId: "x" } };
+        const rawRequestBody = { input: { adAccountId: "x", proposalId: "x", workspaceId: "x" } };
         const rawResponseBody = { key: "value" };
 
         server
@@ -1660,6 +1766,7 @@ describe("AdsClient", () => {
         await expect(async () => {
             return await client.ads.rollbackChange({
                 input: {
+                    adAccountId: "x",
                     proposalId: "x",
                     workspaceId: "x",
                 },
@@ -1680,6 +1787,11 @@ describe("AdsClient", () => {
             accounts: {
                 key: {
                     ceiling: { currency: "currency", dailyBudgetCapCents: 1, monthlySpendCeilingCents: 1 },
+                    changeLimits: {
+                        learningPhaseWarnDeltaPct: 1,
+                        max24hBudgetDeltaPct: 1,
+                        maxCampaignsCreatedPer24h: 1,
+                    },
                     committedDailyBudgetCents: 1,
                     currency: "currency",
                     currentMonthSpendCents: 1,
@@ -1692,6 +1804,7 @@ describe("AdsClient", () => {
                 key: {
                     adAccountId: "adAccountId",
                     approvedBy: "approvedBy",
+                    currentDailyBudgetCents: 1,
                     currentValue: "currentValue",
                     estimatedDailySpendDeltaCents: 1,
                     field: "field",
@@ -1699,6 +1812,9 @@ describe("AdsClient", () => {
                     liveVerifiedValue: "liveVerifiedValue",
                     network: "meta",
                     previousValueSnapshot: "previousValueSnapshot",
+                    proposedByCredentialId: "proposedByCredentialId",
+                    proposedByKind: "member",
+                    proposedByUserId: "proposedByUserId",
                     proposedDailyBudgetCents: 1,
                     proposedValue: "proposedValue",
                     rationale: "rationale",

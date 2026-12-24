@@ -275,9 +275,7 @@ describe("WorkspacesClient", () => {
             xPostHogSessionId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = {
-            input: { name: "name", ownerId: "ownerId", slug: "slug", timeZone: "timeZone", workspaceId: "workspaceId" },
-        };
+        const rawRequestBody = { input: { name: "name", ownerId: "ownerId", slug: "slug", timeZone: "timeZone" } };
         const rawResponseBody = {
             commits: [{ sig: "sig", stream: "stream", version: 1 }],
             reply: { workspaceId: "workspaceId" },
@@ -301,7 +299,6 @@ describe("WorkspacesClient", () => {
                 ownerId: "ownerId",
                 slug: "slug",
                 timeZone: "timeZone",
-                workspaceId: "workspaceId",
             },
         });
         expect(response).toEqual(rawResponseBody);
@@ -315,9 +312,7 @@ describe("WorkspacesClient", () => {
             xPostHogSessionId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = {
-            input: { name: "x", ownerId: "x", slug: "slug", timeZone: "timeZone", workspaceId: "x" },
-        };
+        const rawRequestBody = { input: { name: "x", ownerId: "x", slug: "slug", timeZone: "timeZone" } };
         const rawResponseBody = { key: "value" };
 
         server
@@ -336,7 +331,6 @@ describe("WorkspacesClient", () => {
                     ownerId: "x",
                     slug: "slug",
                     timeZone: "timeZone",
-                    workspaceId: "x",
                 },
             });
         }).rejects.toThrow(Peal.UnauthorizedError);
@@ -350,9 +344,7 @@ describe("WorkspacesClient", () => {
             xPostHogSessionId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = {
-            input: { name: "x", ownerId: "x", slug: "slug", timeZone: "timeZone", workspaceId: "x" },
-        };
+        const rawRequestBody = { input: { name: "x", ownerId: "x", slug: "slug", timeZone: "timeZone" } };
         const rawResponseBody = { key: "value" };
 
         server
@@ -371,7 +363,6 @@ describe("WorkspacesClient", () => {
                     ownerId: "x",
                     slug: "slug",
                     timeZone: "timeZone",
-                    workspaceId: "x",
                 },
             });
         }).rejects.toThrow(Peal.ForbiddenError);
@@ -385,9 +376,7 @@ describe("WorkspacesClient", () => {
             xPostHogSessionId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = {
-            input: { name: "x", ownerId: "x", slug: "slug", timeZone: "timeZone", workspaceId: "x" },
-        };
+        const rawRequestBody = { input: { name: "x", ownerId: "x", slug: "slug", timeZone: "timeZone" } };
         const rawResponseBody = { key: "value" };
 
         server
@@ -406,7 +395,6 @@ describe("WorkspacesClient", () => {
                     ownerId: "x",
                     slug: "slug",
                     timeZone: "timeZone",
-                    workspaceId: "x",
                 },
             });
         }).rejects.toThrow(Peal.UnprocessableEntityError);
@@ -578,7 +566,7 @@ describe("WorkspacesClient", () => {
             xPostHogSessionId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { input: { email: "x", invitationId: "x", role: "owner", workspaceId: "x" } };
+        const rawRequestBody = { input: { email: "email", invitationId: "x", role: "owner", workspaceId: "x" } };
         const rawResponseBody = { key: "value" };
 
         server
@@ -593,7 +581,7 @@ describe("WorkspacesClient", () => {
         await expect(async () => {
             return await client.workspaces.inviteMember({
                 input: {
-                    email: "x",
+                    email: "email",
                     invitationId: "x",
                     role: "owner",
                     workspaceId: "x",
@@ -610,7 +598,7 @@ describe("WorkspacesClient", () => {
             xPostHogSessionId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { input: { email: "x", invitationId: "x", role: "owner", workspaceId: "x" } };
+        const rawRequestBody = { input: { email: "email", invitationId: "x", role: "owner", workspaceId: "x" } };
         const rawResponseBody = { key: "value" };
 
         server
@@ -625,7 +613,7 @@ describe("WorkspacesClient", () => {
         await expect(async () => {
             return await client.workspaces.inviteMember({
                 input: {
-                    email: "x",
+                    email: "email",
                     invitationId: "x",
                     role: "owner",
                     workspaceId: "x",
@@ -642,7 +630,39 @@ describe("WorkspacesClient", () => {
             xPostHogSessionId: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { input: { email: "x", invitationId: "x", role: "owner", workspaceId: "x" } };
+        const rawRequestBody = { input: { email: "email", invitationId: "x", role: "owner", workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/InviteMember")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.workspaces.inviteMember({
+                input: {
+                    email: "email",
+                    invitationId: "x",
+                    role: "owner",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ConflictError);
+    });
+
+    test("inviteMember (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { email: "email", invitationId: "x", role: "owner", workspaceId: "x" } };
         const rawResponseBody = { key: "value" };
 
         server
@@ -657,7 +677,7 @@ describe("WorkspacesClient", () => {
         await expect(async () => {
             return await client.workspaces.inviteMember({
                 input: {
-                    email: "x",
+                    email: "email",
                     invitationId: "x",
                     role: "owner",
                     workspaceId: "x",
@@ -801,6 +821,49 @@ describe("WorkspacesClient", () => {
     });
 
     test("issueApiKey (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                apiKeyId: "x",
+                digest: "x",
+                label: "x",
+                prefix: "x",
+                scopes: ["workspace:read", "workspace:read"],
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/IssueApiKey")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.workspaces.issueApiKey({
+                input: {
+                    apiKeyId: "x",
+                    digest: "x",
+                    label: "x",
+                    prefix: "x",
+                    scopes: ["workspace:read", "workspace:read"],
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ConflictError);
+    });
+
+    test("issueApiKey (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
             maxRetries: 0,
@@ -1452,7 +1515,7 @@ describe("WorkspacesClient", () => {
 
         const rawResponseBody = {
             erased: true,
-            invitations: { key: { email: "email", role: "owner" } },
+            invitations: { key: { email: "email", invitedAt: "invitedAt", role: "owner" } },
             members: { key: "owner" },
             name: "name",
             slug: "slug",

@@ -9,6 +9,7 @@ import type * as Peal from "../../../../index.js";
  *         consistency: "strong",
  *         input: {
  *             adAccountId: "ad_meta_northstar",
+ *             expectedDailyBudgetCents: 12000,
  *             proposalId: "prop_meta_01",
  *             remainingDaysInMonth: 15,
  *             workspaceId: "ws_northstar"

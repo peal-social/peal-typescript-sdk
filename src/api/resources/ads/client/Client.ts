@@ -100,10 +100,7 @@ export class AdsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new Peal.BadRequestError(
-                        _response.error.body as Peal.ApiBadRequestErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
@@ -114,15 +111,9 @@ export class AdsClient {
                         _response.rawResponse,
                     );
                 case 409:
-                    throw new Peal.ConflictError(
-                        _response.error.body as Peal.ApiConflictErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
-                    throw new Peal.ServiceUnavailableError(
-                        _response.error.body as Peal.ApiServiceUnavailableErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -196,10 +187,7 @@ export class AdsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new Peal.BadRequestError(
-                        _response.error.body as Peal.ApiBadRequestErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
@@ -210,15 +198,9 @@ export class AdsClient {
                         _response.rawResponse,
                     );
                 case 409:
-                    throw new Peal.ConflictError(
-                        _response.error.body as Peal.ApiConflictErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
-                    throw new Peal.ServiceUnavailableError(
-                        _response.error.body as Peal.ApiServiceUnavailableErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -254,6 +236,7 @@ export class AdsClient {
      *         consistency: "strong",
      *         input: {
      *             adAccountId: "ad_meta_northstar",
+     *             expectedDailyBudgetCents: 12000,
      *             proposalId: "prop_meta_01",
      *             remainingDaysInMonth: 15,
      *             workspaceId: "ws_northstar"
@@ -417,6 +400,7 @@ export class AdsClient {
      *
      * @throws {@link Peal.UnauthorizedError}
      * @throws {@link Peal.ForbiddenError}
+     * @throws {@link Peal.ConflictError}
      * @throws {@link Peal.UnprocessableEntityError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
@@ -483,6 +467,8 @@ export class AdsClient {
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -588,6 +574,7 @@ export class AdsClient {
      *
      * @throws {@link Peal.UnauthorizedError}
      * @throws {@link Peal.ForbiddenError}
+     * @throws {@link Peal.ConflictError}
      * @throws {@link Peal.UnprocessableEntityError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
@@ -662,6 +649,8 @@ export class AdsClient {
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -777,6 +766,7 @@ export class AdsClient {
      *         commandId: "cmd_rollback_prop_meta_01",
      *         consistency: "strong",
      *         input: {
+     *             adAccountId: "ad_meta_northstar",
      *             proposalId: "prop_meta_01",
      *             workspaceId: "ws_northstar"
      *         }

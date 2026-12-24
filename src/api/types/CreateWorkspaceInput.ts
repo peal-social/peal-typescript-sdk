@@ -6,6 +6,6 @@ export interface CreateWorkspaceInput {
     ownerId: string;
     slug: string;
     timeZone: string;
-    /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
-    workspaceId: string;
+    /** Ignored. Peal generates the workspace's id and returns it in `reply.workspaceId`. */
+    workspaceId?: string | undefined;
 }
