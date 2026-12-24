@@ -10,7 +10,6 @@ export interface CreateConnectLinkInput {
     expiresAt: string;
     label: string;
     maxUses: number;
-    tokenDigest: string;
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
     workspaceId: string;
 }

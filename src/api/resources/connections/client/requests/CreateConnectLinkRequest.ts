@@ -13,7 +13,6 @@ import type * as Peal from "../../../../index.js";
  *             expiresAt: "2026-12-30T23:59:59.000Z",
  *             label: "Northstar Q4 Client Onboarding",
  *             maxUses: 5,
- *             tokenDigest: "sha256_demo_digest_northstar_q4",
  *             workspaceId: "ws_northstar"
  *         }
  *     }

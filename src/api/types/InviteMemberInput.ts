@@ -3,6 +3,7 @@
 import type * as Peal from "../index.js";
 
 export interface InviteMemberInput {
+    /** One email address, such as `dana@client.example` */
     email: string;
     invitationId: string;
     role: Peal.WorkspaceRole;

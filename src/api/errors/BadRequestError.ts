@@ -2,12 +2,9 @@
 
 import type * as core from "../../core/index.js";
 import * as errors from "../../errors/index.js";
-import type * as Peal from "../index.js";
 
 export class BadRequestError extends errors.PealError {
-    public declare readonly body: Peal.ApiBadRequestErrorEncoded;
-
-    constructor(body: Peal.ApiBadRequestErrorEncoded, rawResponse?: core.RawResponse) {
+    constructor(body?: unknown, rawResponse?: core.RawResponse) {
         super({
             message: "BadRequestError",
             statusCode: 400,

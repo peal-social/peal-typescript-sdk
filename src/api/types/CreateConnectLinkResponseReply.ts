@@ -3,4 +3,6 @@
 export interface CreateConnectLinkResponseReply {
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
     connectLinkId: string;
+    /** The private link to send to the client. Shown only in this reply. */
+    connectUrl?: string | undefined;
 }

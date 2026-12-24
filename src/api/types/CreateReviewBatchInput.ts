@@ -6,7 +6,6 @@ export interface CreateReviewBatchInput {
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
     reviewBatchId: string;
     title: string;
-    tokenDigest: string;
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
     workspaceId: string;
 }

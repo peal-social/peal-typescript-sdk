@@ -11,6 +11,7 @@ export interface AdChangeSheet {
     budgetDeltaPct: number | null;
     createdAt: string;
     currency: Peal.Iso4217Currency;
+    currentDailyBudgetMinorUnits: number | null;
     currentValue: string;
     field: string;
     id: string;
@@ -18,7 +19,9 @@ export interface AdChangeSheet {
     learningPhaseWarning: boolean;
     network: Peal.AdNetwork;
     proposedBy: string;
+    proposedByCredentialId: string | null;
     proposedByKind: Peal.AdChangeSheetProposedByKind;
+    proposedDailyBudgetMinorUnits: number | null;
     proposedValue: string;
     rationale: string;
     status: Peal.AdChangeStatus;

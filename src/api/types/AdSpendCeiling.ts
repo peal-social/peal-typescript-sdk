@@ -3,13 +3,10 @@
 import type * as Peal from "../index.js";
 
 /**
- * Owner-set hard daily and monthly spend caps and delta guardrails on an ad account.
+ * Owner-set hard daily and monthly spend caps on an ad account.
  */
 export interface AdSpendCeiling {
     currency: Peal.Iso4217Currency;
     dailyBudgetCapCents: number;
-    learningPhaseWarnDeltaPct?: number | undefined;
-    max24hBudgetDeltaPct?: number | undefined;
-    maxCampaignsCreatedPer24h?: number | undefined;
     monthlySpendCeilingCents: number;
 }

@@ -10,6 +10,7 @@ import type * as Peal from "../../../../index.js";
  *             decision: "approved",
  *             postId: "postId",
  *             reviewerName: "reviewerName",
+ *             revision: 1,
  *             workspaceId: "workspaceId"
  *         }
  *     }

@@ -7,6 +7,7 @@ export interface WatchAdsResponseStateProposalsValue {
     adAccountId: string;
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
     approvedBy?: (string | null) | undefined;
+    currentDailyBudgetCents?: number | undefined;
     currentValue: string;
     estimatedDailySpendDeltaCents?: number | undefined;
     field: string;
@@ -14,6 +15,10 @@ export interface WatchAdsResponseStateProposalsValue {
     liveVerifiedValue?: (string | null) | undefined;
     network: Peal.AdNetwork;
     previousValueSnapshot?: (string | null) | undefined;
+    proposedByCredentialId?: string | undefined;
+    proposedByKind?: Peal.AdProposalActorKind | undefined;
+    /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
+    proposedByUserId?: string | undefined;
     proposedDailyBudgetCents?: number | undefined;
     proposedValue: string;
     rationale: string;

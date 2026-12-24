@@ -8,6 +8,8 @@ export interface ReviewPostInput {
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
     postId: string;
     reviewerName: string;
+    /** Revision of the post's content: `0` when created, one more after each update. Read it from `WorkspacePosts` and send back the one you reviewed. */
+    revision: number;
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
     workspaceId: string;
 }

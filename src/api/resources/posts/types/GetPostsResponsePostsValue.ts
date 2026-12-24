@@ -7,6 +7,8 @@ export interface GetPostsResponsePostsValue {
     parts?: Peal.GetPostsResponsePostsValuePartsItem[] | undefined;
     previewText: string;
     publishedAt?: (string | null) | undefined;
+    /** Revision of the post's content: `0` when created, one more after each update. Peal always sends it. Send it back when you approve the post. */
+    revision?: number | undefined;
     scheduledAt: string | null;
     status: Peal.GetPostsResponsePostsValueStatus;
     targetCount: number;

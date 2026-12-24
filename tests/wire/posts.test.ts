@@ -369,6 +369,73 @@ describe("PostsClient", () => {
             .post("/v1/CreatePost")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.posts.create({
+                input: {
+                    idempotencyKey: "x",
+                    parts: [
+                        {
+                            mediaIds: ["mediaIds", "mediaIds"],
+                            text: "text",
+                        },
+                        {
+                            mediaIds: ["mediaIds", "mediaIds"],
+                            text: "text",
+                        },
+                    ],
+                    postId: "x",
+                    targets: [
+                        {
+                            platform: "linkedin",
+                            socialAccountId: "x",
+                            targetId: "x",
+                        },
+                        {
+                            platform: "linkedin",
+                            socialAccountId: "x",
+                            targetId: "x",
+                        },
+                    ],
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ConflictError);
+    });
+
+    test("create (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                idempotencyKey: "x",
+                parts: [
+                    { mediaIds: ["mediaIds", "mediaIds"], text: "text" },
+                    { mediaIds: ["mediaIds", "mediaIds"], text: "text" },
+                ],
+                postId: "x",
+                targets: [
+                    { platform: "linkedin", socialAccountId: "x", targetId: "x" },
+                    { platform: "linkedin", socialAccountId: "x", targetId: "x" },
+                ],
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/CreatePost")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(422)
             .jsonBody(rawResponseBody)
             .build();
@@ -406,6 +473,73 @@ describe("PostsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("create (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                idempotencyKey: "x",
+                parts: [
+                    { mediaIds: ["mediaIds", "mediaIds"], text: "text" },
+                    { mediaIds: ["mediaIds", "mediaIds"], text: "text" },
+                ],
+                postId: "x",
+                targets: [
+                    { platform: "linkedin", socialAccountId: "x", targetId: "x" },
+                    { platform: "linkedin", socialAccountId: "x", targetId: "x" },
+                ],
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/CreatePost")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.posts.create({
+                input: {
+                    idempotencyKey: "x",
+                    parts: [
+                        {
+                            mediaIds: ["mediaIds", "mediaIds"],
+                            text: "text",
+                        },
+                        {
+                            mediaIds: ["mediaIds", "mediaIds"],
+                            text: "text",
+                        },
+                    ],
+                    postId: "x",
+                    targets: [
+                        {
+                            platform: "linkedin",
+                            socialAccountId: "x",
+                            targetId: "x",
+                        },
+                        {
+                            platform: "linkedin",
+                            socialAccountId: "x",
+                            targetId: "x",
+                        },
+                    ],
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("retryTarget (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -438,10 +572,7 @@ describe("PostsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiBadRequestError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -540,10 +671,7 @@ describe("PostsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiConflictError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -567,10 +695,7 @@ describe("PostsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            _tag: "ApiServiceUnavailableError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -646,10 +771,7 @@ describe("PostsClient", () => {
                 { platform: "linkedin", targetId: "x" },
             ],
         };
-        const rawResponseBody = {
-            _tag: "ApiBadRequestError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -852,10 +974,7 @@ describe("PostsClient", () => {
                 { platform: "linkedin", targetId: "x" },
             ],
         };
-        const rawResponseBody = {
-            _tag: "ApiConflictError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -905,10 +1024,7 @@ describe("PostsClient", () => {
                 { platform: "linkedin", targetId: "x" },
             ],
         };
-        const rawResponseBody = {
-            _tag: "ApiServiceUnavailableError",
-            error: { code: "INVALID_REQUEST", message: "x", retryable: true },
-        };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -957,6 +1073,7 @@ describe("PostsClient", () => {
                 decision: "approved",
                 postId: "postId",
                 reviewerName: "reviewerName",
+                revision: 1,
                 workspaceId: "workspaceId",
             },
         };
@@ -982,6 +1099,7 @@ describe("PostsClient", () => {
                 decision: "approved",
                 postId: "postId",
                 reviewerName: "reviewerName",
+                revision: 1,
                 workspaceId: "workspaceId",
             },
         });
@@ -997,7 +1115,14 @@ describe("PostsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {
-            input: { comment: null, decision: "approved", postId: "x", reviewerName: "x", workspaceId: "x" },
+            input: {
+                comment: null,
+                decision: "approved",
+                postId: "x",
+                reviewerName: "x",
+                revision: 1,
+                workspaceId: "x",
+            },
         };
         const rawResponseBody = { key: "value" };
 
@@ -1017,6 +1142,7 @@ describe("PostsClient", () => {
                     decision: "approved",
                     postId: "x",
                     reviewerName: "x",
+                    revision: 1,
                     workspaceId: "x",
                 },
             });
@@ -1032,7 +1158,14 @@ describe("PostsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {
-            input: { comment: null, decision: "approved", postId: "x", reviewerName: "x", workspaceId: "x" },
+            input: {
+                comment: null,
+                decision: "approved",
+                postId: "x",
+                reviewerName: "x",
+                revision: 1,
+                workspaceId: "x",
+            },
         };
         const rawResponseBody = { key: "value" };
 
@@ -1052,6 +1185,7 @@ describe("PostsClient", () => {
                     decision: "approved",
                     postId: "x",
                     reviewerName: "x",
+                    revision: 1,
                     workspaceId: "x",
                 },
             });
@@ -1067,7 +1201,57 @@ describe("PostsClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {
-            input: { comment: null, decision: "approved", postId: "x", reviewerName: "x", workspaceId: "x" },
+            input: {
+                comment: null,
+                decision: "approved",
+                postId: "x",
+                reviewerName: "x",
+                revision: 1,
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/ReviewPost")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.posts.review({
+                input: {
+                    comment: null,
+                    decision: "approved",
+                    postId: "x",
+                    reviewerName: "x",
+                    revision: 1,
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ConflictError);
+    });
+
+    test("review (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                comment: null,
+                decision: "approved",
+                postId: "x",
+                reviewerName: "x",
+                revision: 1,
+                workspaceId: "x",
+            },
         };
         const rawResponseBody = { key: "value" };
 
@@ -1087,6 +1271,7 @@ describe("PostsClient", () => {
                     decision: "approved",
                     postId: "x",
                     reviewerName: "x",
+                    revision: 1,
                     workspaceId: "x",
                 },
             });
@@ -1209,6 +1394,40 @@ describe("PostsClient", () => {
     });
 
     test("schedule (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: { postId: "x", scheduledAt: "scheduledAt", timeZone: "timeZone", workspaceId: "x" },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/SchedulePost")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.posts.schedule({
+                input: {
+                    postId: "x",
+                    scheduledAt: "scheduledAt",
+                    timeZone: "timeZone",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ConflictError);
+    });
+
+    test("schedule (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
             maxRetries: 0,
@@ -1383,9 +1602,10 @@ describe("PostsClient", () => {
             },
         };
         const rawResponseBody = {
-            commits: [{ stream: "post:ws_northstar:post_q4_launch", version: 1 }],
-            reply: null,
-            stream: "post:ws_northstar:post_q4_launch",
+            commits: [{ sig: "sig", stream: "stream", version: 1 }],
+            reply: { revision: 1 },
+            sig: "sig",
+            stream: "stream",
             version: 1,
         };
 
@@ -1579,6 +1799,71 @@ describe("PostsClient", () => {
             .post("/v1/UpdatePost")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.posts.update({
+                input: {
+                    parts: [
+                        {
+                            mediaIds: ["mediaIds", "mediaIds"],
+                            text: "text",
+                        },
+                        {
+                            mediaIds: ["mediaIds", "mediaIds"],
+                            text: "text",
+                        },
+                    ],
+                    postId: "x",
+                    targets: [
+                        {
+                            platform: "linkedin",
+                            socialAccountId: "x",
+                            targetId: "x",
+                        },
+                        {
+                            platform: "linkedin",
+                            socialAccountId: "x",
+                            targetId: "x",
+                        },
+                    ],
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ConflictError);
+    });
+
+    test("update (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                parts: [
+                    { mediaIds: ["mediaIds", "mediaIds"], text: "text" },
+                    { mediaIds: ["mediaIds", "mediaIds"], text: "text" },
+                ],
+                postId: "x",
+                targets: [
+                    { platform: "linkedin", socialAccountId: "x", targetId: "x" },
+                    { platform: "linkedin", socialAccountId: "x", targetId: "x" },
+                ],
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/UpdatePost")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(422)
             .jsonBody(rawResponseBody)
             .build();
@@ -1615,6 +1900,71 @@ describe("PostsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("update (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                parts: [
+                    { mediaIds: ["mediaIds", "mediaIds"], text: "text" },
+                    { mediaIds: ["mediaIds", "mediaIds"], text: "text" },
+                ],
+                postId: "x",
+                targets: [
+                    { platform: "linkedin", socialAccountId: "x", targetId: "x" },
+                    { platform: "linkedin", socialAccountId: "x", targetId: "x" },
+                ],
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/UpdatePost")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.posts.update({
+                input: {
+                    parts: [
+                        {
+                            mediaIds: ["mediaIds", "mediaIds"],
+                            text: "text",
+                        },
+                        {
+                            mediaIds: ["mediaIds", "mediaIds"],
+                            text: "text",
+                        },
+                    ],
+                    postId: "x",
+                    targets: [
+                        {
+                            platform: "linkedin",
+                            socialAccountId: "x",
+                            targetId: "x",
+                        },
+                        {
+                            platform: "linkedin",
+                            socialAccountId: "x",
+                            targetId: "x",
+                        },
+                    ],
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("get (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -1631,6 +1981,7 @@ describe("PostsClient", () => {
                     parts: [{ mediaIds: ["mediaIds"], text: "text" }],
                     previewText: "previewText",
                     publishedAt: "publishedAt",
+                    revision: 1,
                     scheduledAt: "scheduledAt",
                     status: "draft",
                     targetCount: 1,

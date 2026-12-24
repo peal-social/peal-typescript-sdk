@@ -9,8 +9,7 @@ import type * as Peal from "../../../../index.js";
  *             name: "name",
  *             ownerId: "ownerId",
  *             slug: "slug",
- *             timeZone: "timeZone",
- *             workspaceId: "workspaceId"
+ *             timeZone: "timeZone"
  *         }
  *     }
  */

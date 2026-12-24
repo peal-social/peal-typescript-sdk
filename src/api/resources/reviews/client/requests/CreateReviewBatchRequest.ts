@@ -11,7 +11,6 @@ import type * as Peal from "../../../../index.js";
  *             postIds: ["post_q4_launch"],
  *             reviewBatchId: "rev_wk51_northstar",
  *             title: "Week of Dec 15\u201321",
- *             tokenDigest: "sha256_demo_review_wk51",
  *             workspaceId: "ws_northstar"
  *         }
  *     }

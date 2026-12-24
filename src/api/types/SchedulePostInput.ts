@@ -3,6 +3,8 @@
 export interface SchedulePostInput {
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
     postId: string;
+    /** Revision of the post's content: `0` when created, one more after each update. Read it from `WorkspacePosts` and send back the one you reviewed. */
+    revision?: number | undefined;
     scheduledAt: string;
     timeZone: string;
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */

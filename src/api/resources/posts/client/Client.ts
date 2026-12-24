@@ -117,7 +117,9 @@ export class PostsClient {
      *
      * @throws {@link Peal.UnauthorizedError}
      * @throws {@link Peal.ForbiddenError}
+     * @throws {@link Peal.ConflictError}
      * @throws {@link Peal.UnprocessableEntityError}
+     * @throws {@link Peal.ServiceUnavailableError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
      *
@@ -199,8 +201,12 @@ export class PostsClient {
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -277,10 +283,7 @@ export class PostsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new Peal.BadRequestError(
-                        _response.error.body as Peal.ApiBadRequestErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
@@ -291,15 +294,9 @@ export class PostsClient {
                         _response.rawResponse,
                     );
                 case 409:
-                    throw new Peal.ConflictError(
-                        _response.error.body as Peal.ApiConflictErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
-                    throw new Peal.ServiceUnavailableError(
-                        _response.error.body as Peal.ApiServiceUnavailableErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -389,10 +386,7 @@ export class PostsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new Peal.BadRequestError(
-                        _response.error.body as Peal.ApiBadRequestErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
@@ -403,15 +397,9 @@ export class PostsClient {
                         _response.rawResponse,
                     );
                 case 409:
-                    throw new Peal.ConflictError(
-                        _response.error.body as Peal.ApiConflictErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 503:
-                    throw new Peal.ServiceUnavailableError(
-                        _response.error.body as Peal.ApiServiceUnavailableErrorEncoded,
-                        _response.rawResponse,
-                    );
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -425,13 +413,14 @@ export class PostsClient {
     }
 
     /**
-     * Approves a post, or sends it back to draft with a comment.
+     * Approves a post, or sends it back to draft with a comment. Send the `revision` you reviewed. If the post changed since, the call returns `PostContentChanged`.
      *
      * @param {Peal.ReviewPostRequest} request
      * @param {PostsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Peal.UnauthorizedError}
      * @throws {@link Peal.ForbiddenError}
+     * @throws {@link Peal.ConflictError}
      * @throws {@link Peal.UnprocessableEntityError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
@@ -443,6 +432,7 @@ export class PostsClient {
      *             decision: "approved",
      *             postId: "postId",
      *             reviewerName: "reviewerName",
+     *             revision: 1,
      *             workspaceId: "workspaceId"
      *         }
      *     })
@@ -496,6 +486,8 @@ export class PostsClient {
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -518,6 +510,7 @@ export class PostsClient {
      *
      * @throws {@link Peal.UnauthorizedError}
      * @throws {@link Peal.ForbiddenError}
+     * @throws {@link Peal.ConflictError}
      * @throws {@link Peal.UnprocessableEntityError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
@@ -583,6 +576,8 @@ export class PostsClient {
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -681,14 +676,16 @@ export class PostsClient {
     }
 
     /**
-     * Replaces a post's text, media, and targets. A scheduled or approved post goes back to draft.
+     * Replaces a post's text, media, and targets, and returns its new `revision`. A scheduled or approved post goes back to draft.
      *
      * @param {Peal.UpdatePostRequest} request
      * @param {PostsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Peal.UnauthorizedError}
      * @throws {@link Peal.ForbiddenError}
+     * @throws {@link Peal.ConflictError}
      * @throws {@link Peal.UnprocessableEntityError}
+     * @throws {@link Peal.ServiceUnavailableError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
      *
@@ -712,14 +709,14 @@ export class PostsClient {
     public update(
         request: Peal.UpdatePostRequest,
         requestOptions?: PostsClient.RequestOptions,
-    ): core.HttpResponsePromise<Peal.CommandReceipt> {
+    ): core.HttpResponsePromise<Peal.UpdatePostResponse> {
         return core.HttpResponsePromise.fromPromise(this.__update(request, requestOptions));
     }
 
     private async __update(
         request: Peal.UpdatePostRequest,
         requestOptions?: PostsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Peal.CommandReceipt>> {
+    ): Promise<core.WithRawResponse<Peal.UpdatePostResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -749,7 +746,7 @@ export class PostsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Peal.CommandReceipt, rawResponse: _response.rawResponse };
+            return { data: _response.body as Peal.UpdatePostResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -758,8 +755,12 @@ export class PostsClient {
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -773,7 +774,7 @@ export class PostsClient {
     }
 
     /**
-     * Returns every post in the workspace with its status and targets.
+     * Returns the workspace's posts with their status and targets. In a workspace with a lot of text, the oldest published and cancelled posts come without `parts`, and then no longer at all.
      *
      * @param {string} key - Your workspace's ID, such as `ws_northstar`.
      * @param {Peal.GetPostsRequest} request
