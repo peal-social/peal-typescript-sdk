@@ -1,422 +1,373 @@
-# Peal TypeScript Library
+<p align="center">
+  <a href="https://peal.social"><img src="https://raw.githubusercontent.com/peal-social/peal/main/.github/logo/peal-mark.svg" alt="Peal" width="64" height="64" /></a>
+</p>
 
-[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Peal%2FTypeScript)
-[![npm shield](https://img.shields.io/npm/v/@peal-social/sdk)](https://www.npmjs.com/package/@peal-social/sdk)
+<h1 align="center">Peal TypeScript SDK</h1>
 
-Official Apache-2.0 SDK for **Peal** — the open-source social media scheduling (LinkedIn, X, Instagram, Facebook, TikTok, YouTube, Threads, Bluesky) and Meta/Google Ads control plane for teams and AI agents.
+<p align="center">
+  Schedule social media posts and manage Meta and Google Ads from TypeScript with the <a href="https://peal.social">Peal</a> API.
+</p>
 
-Set `PEAL_API_KEY` in your environment (or pass `token` to the client constructor), and point `baseUrl` / `base_url` at your own instance when self-hosting.
+<p align="center">
+  <a href="https://www.npmjs.com/package/@peal-social/sdk?activeTab=versions"><img src="https://img.shields.io/npm/v/%40peal-social%2Fsdk/alpha" alt="npm version" /></a>
+  <a href="https://github.com/peal-social/peal-typescript-sdk/actions/workflows/ci.yml"><img src="https://github.com/peal-social/peal-typescript-sdk/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
+  <a href="https://github.com/peal-social/peal-typescript-sdk/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache-2.0 license" /></a>
+</p>
 
+<p align="center">
+  <a href="https://peal.social/docs/developers/typescript/">Docs</a> ·
+  <a href="https://peal.social/docs/api-reference/">API reference</a> ·
+  <a href="https://github.com/peal-social/peal-typescript-sdk/blob/main/reference.md">All methods</a> ·
+  <a href="https://discord.gg/VBZ5pPT9ss">Discord</a>
+</p>
 
-## Table of Contents
+Peal is the modern marketing infrastructure for teams and agents. With this SDK you can:
 
-- [Documentation](#documentation)
-- [Installation](#installation)
-- [Reference](#reference)
-- [Read Your Own Writes](#read-your-own-writes)
-- [Verify Webhooks](#verify-webhooks)
-- [Ad Changes Need A Person](#ad-changes-need-a-person)
-- [Use A SelfHosted Server](#use-a-selfhosted-server)
-- [Usage](#usage)
-- [Environments](#environments)
-- [Request and Response Types](#request-and-response-types)
-- [Exception Handling](#exception-handling)
-- [Streaming Response](#streaming-response)
-- [Advanced](#advanced)
-  - [Subpackage Exports](#subpackage-exports)
-  - [Additional Headers](#additional-headers)
-  - [Additional Query String Parameters](#additional-query-string-parameters)
-  - [Retries](#retries)
-  - [Timeouts](#timeouts)
-  - [Aborting Requests](#aborting-requests)
-  - [Access Raw Response Data](#access-raw-response-data)
-  - [Logging](#logging)
-  - [Custom Fetch](#custom-fetch)
-  - [Custom Fetcher](#custom-fetcher)
-  - [Runtime Compatibility](#runtime-compatibility)
-- [Contributing](#contributing)
+- publish to LinkedIn, X, Instagram, Facebook, TikTok, YouTube, Threads, and Bluesky from one post
+- upload images, videos, and PDFs
+- read post, account, and ad results
+- propose changes to Meta Ads and Google Ads for an owner to approve
+- receive signed webhooks when a post is published or fails
 
-## Documentation
+It has no runtime dependencies, and everything is typed.
 
-API reference documentation is available [here](https://peal.social/docs/sdk-and-api).
-
-## Installation
+## Install
 
 ```sh
-npm i -s @peal-social/sdk
+npm install @peal-social/sdk@alpha
 ```
 
-## Reference
+Keep the `@alpha` tag, because plain `@peal-social/sdk` still installs version 1, which only works with an API that Peal has removed.
 
-A full reference for this library is available [here](./reference.md).
+It runs on Node.js 18 or later, Bun, Deno, and Cloudflare Workers. To verify webhooks on Node.js, use version 20 or later.
+
+## Make your first call
+
+A workspace owner creates the API key in Peal, under **Settings > API Keys**. For the examples below, give it the `workspace:read`, `workspace:write`, and `workspace:publish` scopes. Then set it as an environment variable:
+
+```sh
+export PEAL_API_KEY="peal_sk_..."
+```
+
+This prints your workspace ID and its connected accounts:
+
+```ts
+import { PealClient } from "@peal-social/sdk";
+
+const peal = new PealClient(); // reads PEAL_API_KEY
+
+const { data: usage } = await peal.billing.getUsage();
+const view = await peal.connections.get(usage.workspaceId);
+
+console.log(usage.workspaceId);
+
+for (const [accountId, account] of Object.entries(view?.connections ?? {})) {
+  console.log(accountId, account.platform, account.handle);
+}
+```
+
+If no account is listed, [connect one](https://peal.social/docs/guides/connect-accounts/) in Peal first.
+
+You can also pass the key yourself, with `new PealClient({ token })`. On Cloudflare Workers, pass it from your Worker's `env`. Use the SDK on your server only, because in a browser anyone could copy your key.
+
+## Create and schedule a post
+
+Use the workspace ID and account ID from the first call. This creates a draft, then schedules it for tomorrow:
+
+```ts
+import { PealClient } from "@peal-social/sdk";
+
+const peal = new PealClient();
+const workspaceId = "ws_northstar";
+const postId = "post_winter_blend";
+
+await peal.posts.create({
+  input: {
+    workspaceId,
+    postId,
+    idempotencyKey: postId,
+    title: "Winter blend",
+    parts: [{ text: "Our winter blend is back.", mediaIds: [] }],
+    targets: [
+      {
+        targetId: "tgt_linkedin",
+        platform: "linkedin",
+        socialAccountId: "conn_li_northstar",
+      },
+    ],
+  },
+});
+
+const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
+
+await peal.posts.schedule({
+  input: {
+    workspaceId,
+    postId,
+    scheduledAt: tomorrow.toISOString(),
+    timeZone: "Europe/Paris",
+  },
+});
+```
+
+You choose the post's ID. If you create a second post with the same ID, Peal refuses it with `PostAlreadyExists`. `scheduledAt` is in UTC, and `timeZone` records the timezone you planned the post in.
+
+`posts.create` saves the draft without checking it against each network's rules. Run `posts.validate` before you schedule:
+
+```ts
+const { data: check } = await peal.posts.validate({
+  parts: [{ text: "Our winter blend is back." }],
+  targets: [{ targetId: "tgt_linkedin", platform: "linkedin" }],
+});
+
+for (const issue of check.issues) {
+  console.log(issue.platform, issue.code, issue.message);
+}
+```
+
+[Publish posts](https://peal.social/docs/developers/publish-posts/) covers threads, different text per network, and first comments.
 
 ## Read your own writes
 
-Every write returns a receipt. Pass its `stream` and `version` to a read to be sure the result includes that write:
+A write returns before every list has caught up. Pass the `stream` and `version` from its receipt to a read, and Peal waits until the result includes that write. This cancels the post you scheduled, then reads its status:
 
-```typescript
-const receipt = await client.posts.create({ input });
+```ts
+const receipt = await peal.posts.cancel({
+  input: { workspaceId, postId: "post_winter_blend" },
+});
 
-const view = await client.posts.get("ws_northstar", {
+const view = await peal.posts.get(workspaceId, {
   stream: receipt.stream,
   version: receipt.version,
 });
+
+console.log(view?.posts["post_winter_blend"]?.status);
 ```
 
+## Upload media
+
+Ask for an upload address, send the file to it, then finish the upload:
+
+```ts
+import { readFile } from "node:fs/promises";
+
+const file = await readFile("winter.jpg");
+
+const { data: upload } = await peal.media.initiateUpload({
+  fileName: "winter.jpg",
+  mimeType: "image/jpeg",
+  byteSize: file.byteLength,
+});
+
+if (!upload.uploadUrl) {
+  throw new Error("This file has to be sent in parts");
+}
+
+const sent = await fetch(upload.uploadUrl, {
+  method: "PUT",
+  headers: upload.headers ?? {},
+  body: file,
+});
+
+if (!sent.ok) {
+  throw new Error(`Storage refused the file: ${sent.status}`);
+}
+
+await peal.media.completeUpload(upload.mediaId, {});
+```
+
+Then put `upload.mediaId` in a post's `mediaIds`. Files over 90 MB are [sent in parts](https://peal.social/docs/developers/upload-media/#upload-a-large-file).
+
+If the file already has a public HTTPS address, Peal can fetch it:
+
+```ts
+const { data: media } = await peal.media.fromUrl({
+  fileName: "winter.jpg",
+  sourceUrl: "https://cdn.example.com/winter.jpg",
+});
+
+console.log(media.mediaId);
+```
 
 ## Verify webhooks
 
-Check that a request came from Peal before you use it. Pass the raw body, before any JSON parsing:
+A workspace owner adds the endpoint in **Settings > Webhooks** and copies its signing secret. `constructEvent` checks that a request came from Peal and returns the event. Give it the raw body, before any JSON parsing:
 
-```typescript
-const event = await client.webhooks.constructEvent(
-  await request.text(),
-  request.headers,
-  process.env.PEAL_WEBHOOK_SECRET ?? "",
+```ts
+import { PealClient, PealWebhookVerificationError } from "@peal-social/sdk";
+
+const peal = new PealClient();
+
+export async function POST(request: Request): Promise<Response> {
+  try {
+    const event = await peal.webhooks.constructEvent(
+      await request.text(),
+      request.headers,
+      process.env.PEAL_WEBHOOK_SECRET ?? ""
+    );
+
+    if (event.type === "post.failed") {
+      console.log("Failed post:", event.data.postId);
+    }
+
+    return new Response(null, { status: 204 });
+  } catch (error) {
+    if (error instanceof PealWebhookVerificationError) {
+      return new Response(null, { status: 400 });
+    }
+
+    throw error;
+  }
+}
+```
+
+It throws `PealWebhookVerificationError` when the signature is wrong or the request is more than five minutes old. The same event can arrive more than once, so skip a `webhook-id` header you've already handled. [All events](https://peal.social/docs/developers/webhooks/)
+
+## Handle errors
+
+A `4xx` or `5xx` response throws a `PealError`. Common statuses have their own class, such as `Peal.ForbiddenError`, and a request that takes too long throws `PealTimeoutError`. Both extend `PealError`, so check for them first:
+
+```ts
+import { Peal, PealError, PealTimeoutError } from "@peal-social/sdk";
+
+try {
+  await peal.posts.get(workspaceId);
+} catch (error) {
+  if (error instanceof Peal.ForbiddenError) {
+    console.error("The key isn't allowed to do this", error.body);
+  } else if (error instanceof PealTimeoutError) {
+    console.error("Peal didn't answer in time");
+  } else if (error instanceof PealError) {
+    console.error(error.statusCode, error.body);
+  } else {
+    throw error;
+  }
+}
+```
+
+`error.body` names the problem. [What each error means](https://peal.social/docs/developers/errors/)
+
+## Retries, timeouts, and cancellation
+
+When Peal is busy or has a temporary problem (`408`, `429`, or `5xx`), the SDK tries again up to twice, and waits as long as Peal asks. Timeouts and dropped connections are yours to retry.
+
+A request times out after 60 seconds. You can change both settings for the whole client, or for one call:
+
+```ts
+const patient = new PealClient({ maxRetries: 4, timeoutInSeconds: 120 });
+
+await patient.posts.get(
+  workspaceId,
+  {},
+  { maxRetries: 0, abortSignal: AbortSignal.timeout(10_000) }
 );
 ```
 
-It throws `PealWebhookVerificationError` if the signature is wrong or the request is more than five minutes old.
+When you send a write again, give it a `commandId`. Peal applies the same `commandId` with the same input once:
 
+```ts
+const scheduledAt = tomorrow.toISOString(); // keep this value when you retry
 
-## Ad changes need a person
+await peal.posts.schedule({
+  commandId: "schedule_winter_blend_1",
+  input: {
+    workspaceId,
+    postId: "post_winter_blend",
+    scheduledAt,
+    timeZone: "Europe/Paris",
+  },
+});
+```
 
-An API key can propose an ad change with `client.ads.proposeChange`. Approving, rejecting and rolling back need a signed-in person, so those calls fail with a `403` for an API key.
+A few methods, such as `media.fromUrl`, take an `Idempotency-Key` header instead. [More about safe retries](https://peal.social/docs/developers/requests-and-retries/#retry-without-doing-it-twice)
 
+## Page through a list
+
+Lists such as `profiles.list` return one page at a time:
+
+```ts
+let cursor: string | undefined;
+
+do {
+  const page = await peal.profiles.list({ cursor, limit: 100 });
+
+  for (const profile of page.data) {
+    console.log(profile.id, profile.displayName);
+  }
+
+  cursor = page.pagination.nextCursor ?? undefined;
+} while (cursor !== undefined);
+```
+
+Views such as `posts.get` and `connections.get` return everything in one response.
+
+## Stream changes
+
+`posts.watch`, `connections.watch`, and `ads.watch` send the full state now and each time it changes:
+
+```ts
+const stream = await peal.posts.watch(workspaceId);
+
+for await (const event of stream) {
+  const post = event.state?.posts["post_winter_blend"];
+
+  if (post?.status === "published") {
+    console.log("It's live");
+    break;
+  }
+}
+```
+
+The SDK doesn't reconnect when the connection drops, so open a new stream. For a background job, [webhooks](#verify-webhooks) are simpler.
+
+## Read the raw response
+
+```ts
+const { data, rawResponse } = await peal.posts
+  .get(workspaceId)
+  .withRawResponse();
+
+console.log(rawResponse.status, rawResponse.headers.get("content-type"));
+console.log(Object.keys(data?.posts ?? {}).length);
+```
 
 ## Use a self-hosted server
 
-Set `PEAL_BASE_URL`, or pass the address:
-
-```typescript
-const client = new PealClient({ baseUrl: "https://peal.example.com" });
-```
-
-
-## Usage
-
-Instantiate and use the client with the following:
-
-```typescript
-import { PealClient } from "@peal-social/sdk";
-
-const client = new PealClient({ token: "YOUR_TOKEN", xPostHogSessionId: "YOUR_X_POST_HOG_SESSION_ID" });
-await client.posts.create({
-    commandId: "cmd_create_post_q4_launch",
-    consistency: "strong",
-    input: {
-        idempotencyKey: "release_2026_12_15",
-        parts: [{
-                mediaIds: ["med_img_03"],
-                text: "Our winter blend is back."
-            }],
-        postId: "post_q4_launch",
-        targets: [{
-                platform: "linkedin",
-                socialAccountId: "conn_li_northstar",
-                targetId: "tgt_li_01"
-            }, {
-                platform: "x",
-                socialAccountId: "conn_x_northstar",
-                targetId: "tgt_x_01"
-            }, {
-                platform: "bluesky",
-                socialAccountId: "conn_bsky_northstar",
-                targetId: "tgt_bsky_01"
-            }],
-        title: "Peal V2 Launch Announcement",
-        workspaceId: "ws_northstar"
-    }
-});
-```
-
-## Environments
-
-This SDK allows you to configure different environments for API requests.
-
-```typescript
-import { PealClient, PealEnvironment } from "@peal-social/sdk";
-
-const client = new PealClient({
-    environment: PealEnvironment.Production,
-});
-```
-
-## Request and Response Types
-
-The SDK exports all request and response types as TypeScript interfaces. Simply import them with the
-following namespace:
-
-```typescript
-import { Peal } from "@peal-social/sdk";
-
-const request: Peal.AcceptInvitationRequest = {
-    ...
-};
-```
-
-## Exception Handling
-
-When the API returns a non-success status code (4xx or 5xx response), a subclass of the following error
-will be thrown.
-
-```typescript
-import { PealError } from "@peal-social/sdk";
-
-try {
-    await client.posts.create(...);
-} catch (err) {
-    if (err instanceof PealError) {
-        console.log(err.statusCode);
-        console.log(err.message);
-        console.log(err.body);
-        console.log(err.rawResponse);
-    }
-}
-```
-
-## Streaming Response
-
-Some endpoints return streaming responses instead of returning the full response at once.
-The SDK uses async iterators, so you can consume the responses using a `for await...of` loop.
-
-```typescript
-import { PealClient } from "@peal-social/sdk";
-
-const client = new PealClient({ token: "YOUR_TOKEN", xPostHogSessionId: "YOUR_X_POST_HOG_SESSION_ID" });
-const response = await client.ads.watch("key");
-for await (const item of response) {
-    console.log(item);
-}
-```
-
-## Advanced
-
-### Subpackage Exports
-
-This SDK supports direct imports of subpackage clients, which allows JavaScript bundlers to tree-shake and include only the imported subpackage code. This results in much smaller bundle sizes.
-
-```typescript
-import { WorkspacesClient } from '@peal-social/sdk/workspaces';
-
-const client = new WorkspacesClient({...});
-```
-
-### Additional Headers
-
-If you would like to send additional headers as part of the request, use the `headers` request option.
-
-```typescript
-import { PealClient } from "@peal-social/sdk";
-
-const client = new PealClient({
-    ...
-    headers: {
-        'X-Custom-Header': 'custom value'
-    }
-});
-
-const response = await client.posts.create(..., {
-    headers: {
-        'X-Custom-Header': 'custom value'
-    }
-});
-```
-
-### Additional Query String Parameters
-
-If you would like to send additional query string parameters as part of the request, use the `queryParams` request option.
-
-```typescript
-const response = await client.posts.create(..., {
-    queryParams: {
-        'customQueryParamKey': 'custom query param value'
-    }
-});
-```
-
-### Retries
-
-The SDK is instrumented with automatic retries with exponential backoff. A request will be retried as long
-as the request is deemed retryable and the number of retry attempts has not grown larger than the configured
-retry limit (default: 2).
-
-A request is deemed retryable when any of the following HTTP status codes is returned:
-
-- [408](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408) (Timeout)
-- [429](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429) (Too Many Requests)
-- [5XX](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#server_error_responses) (All server errors, including 500)
-
-
-Use the `maxRetries` request option to configure this behavior.
-
-```typescript
-const response = await client.posts.create(..., {
-    maxRetries: 0 // override maxRetries at the request level
-});
-```
-
-### Timeouts
-
-The SDK defaults to a 60 second timeout. Use the `timeoutInSeconds` option to configure this behavior.
-
-```typescript
-const response = await client.posts.create(..., {
-    timeoutInSeconds: 30 // override timeout to 30s
-});
-```
-
-### Aborting Requests
-
-The SDK allows users to abort requests at any point by passing in an abort signal.
-
-```typescript
-const controller = new AbortController();
-const response = await client.posts.create(..., {
-    abortSignal: controller.signal
-});
-controller.abort(); // aborts the request
-```
-
-### Access Raw Response Data
-
-The SDK provides access to raw response data, including headers, through the `.withRawResponse()` method.
-The `.withRawResponse()` method returns a promise that results to an object with a `data` and a `rawResponse` property.
-
-```typescript
-const { data, rawResponse } = await client.posts.create(...).withRawResponse();
-
-console.log(data);
-console.log(rawResponse.headers.get('X-My-Header'));
-```
-
-### Logging
-
-The SDK supports logging. You can configure the logger by passing in a `logging` object to the client options.
-
-```typescript
-import { PealClient, logging } from "@peal-social/sdk";
-
-const client = new PealClient({
-    ...
-    logging: {
-        level: logging.LogLevel.Debug, // defaults to logging.LogLevel.Info
-        logger: new logging.ConsoleLogger(), // defaults to ConsoleLogger
-        silent: false, // defaults to true, set to false to enable logging
-    }
-});
-```
-The `logging` object can have the following properties:
-- `level`: The log level to use. Defaults to `logging.LogLevel.Info`.
-- `logger`: The logger to use. Defaults to a `logging.ConsoleLogger`.
-- `silent`: Whether to silence the logger. Defaults to `true`.
-
-The `level` property can be one of the following values:
-- `logging.LogLevel.Debug`
-- `logging.LogLevel.Info`
-- `logging.LogLevel.Warn`
-- `logging.LogLevel.Error`
-
-To provide a custom logger, you can pass in an object that implements the `logging.ILogger` interface.
-
-<details>
-<summary>Custom logger examples</summary>
-
-Here's an example using the popular `winston` logging library.
-```ts
-import { logging } from "@peal-social/sdk";
-import winston from 'winston';
-
-const winstonLogger = winston.createLogger({...});
-
-const logger: logging.ILogger = {
-    debug: (msg, ...args) => winstonLogger.debug(msg, ...args),
-    info: (msg, ...args) => winstonLogger.info(msg, ...args),
-    warn: (msg, ...args) => winstonLogger.warn(msg, ...args),
-    error: (msg, ...args) => winstonLogger.error(msg, ...args),
-};
-```
-
-Here's an example using the popular `pino` logging library.
+Set `PEAL_BASE_URL`, or pass the address of [your server](https://peal.social/docs/self-hosting/):
 
 ```ts
-import { logging } from "@peal-social/sdk";
-import pino from 'pino';
-
-const pinoLogger = pino({...});
-
-const logger: logging.ILogger = {
-  debug: (msg, ...args) => pinoLogger.debug(args, msg),
-  info: (msg, ...args) => pinoLogger.info(args, msg),
-  warn: (msg, ...args) => pinoLogger.warn(args, msg),
-  error: (msg, ...args) => pinoLogger.error(args, msg),
-};
-```
-</details>
-
-
-### Custom Fetch
-
-The SDK provides a low-level `fetch` method for making custom HTTP requests while still
-benefiting from SDK-level configuration like authentication, retries, timeouts, and logging.
-This is useful for calling API endpoints not yet supported in the SDK.
-
-```typescript
-const response = await client.fetch("/v1/custom/endpoint", {
-    method: "GET",
-}, {
-    timeoutInSeconds: 30,
-    maxRetries: 3,
-    headers: {
-        "X-Custom-Header": "custom-value",
-    },
-});
-
-const data = await response.json();
+const selfHosted = new PealClient({ baseUrl: "https://peal.example.com" });
 ```
 
-### Custom Fetcher
+## What needs a person
 
-The SDK provides a way for you to customize the underlying HTTP client / Fetch function. If you're running in an
-unsupported environment, this provides a way for you to break glass and ensure the SDK works.
+Some decisions stay with people, so these calls return a `403` when you use an API key:
 
-```typescript
-import { PealClient } from "@peal-social/sdk";
+- approving, rejecting, or rolling back an ad change
+- approving a post
+- scheduling a YouTube post, or a TikTok post that isn't sent as a draft, before someone approves it
+- inviting members, creating API keys, adding webhooks, and changing billing
 
-const client = new PealClient({
-    ...
-    fetcher: // provide your implementation here
-});
-```
+From your code, you can propose an ad change with `ads.proposeChange` or send a post for approval with `posts.submitForReview`. Someone then decides in Peal. [See the full list](https://peal.social/docs/agents/permissions/#what-always-needs-a-person)
 
-### Runtime Compatibility
+## Get help
 
-
-The SDK works in the following runtimes:
-
-
-
-- Node.js 18+
-- Vercel
-- Cloudflare Workers
-- Deno v1.25+
-- Bun 1.0+
-- React Native
-
-
-The client reads default credentials from environment variables through `process.env`, which is only
-defined in Node.js-compatible runtimes. To construct the client in runtimes that don't define `process`
-(for example Cloudflare Workers or browsers), pass the credentials explicitly or generate the SDK with
-`guardProcessEnvAccess: true`.
-
-
+- Ask in [Discussions](https://github.com/peal-social/peal/discussions) or on [Discord](https://discord.gg/VBZ5pPT9ss)
+- Report a bug in [this SDK's issues](https://github.com/peal-social/peal-typescript-sdk/issues), without your API key
+- Report a security problem privately to [security@peal.social](mailto:security@peal.social)
 
 ## Contributing
 
-While we value open-source contributions to this SDK, this library is generated programmatically.
-Additions made directly to this library would have to be moved over to our generation code,
-otherwise they would be overwritten upon the next generated release. Feel free to open a PR as
-a proof of concept, but know that we will not be able to merge it as-is. We suggest opening
-an issue first to discuss with us!
+Bug reports and fixes are welcome. [Fern](https://buildwithfern.com) generates most of this code from Peal's API, so a fix usually belongs in [peal-social/peal](https://github.com/peal-social/peal), where the API lives. Edits to generated files here are overwritten.
 
-On the other hand, contributions to the README are always very welcome!
+The hand-written files, such as the webhook checks and this README, are listed in `.fernignore`. Change them here and in [`fern/custom/typescript`](https://github.com/peal-social/peal/tree/main/packages/sdk/fern/custom/typescript), which keeps the originals.
+
+```sh
+pnpm install
+pnpm build
+pnpm test
+```
+
+## License
+
+[Apache-2.0](https://github.com/peal-social/peal-typescript-sdk/blob/main/LICENSE), so you can use it in closed-source products. The Peal server is a separate project under AGPL-3.0-only.
