@@ -8,6 +8,8 @@ export interface GetEntitlementsBillingResponse {
     cancelAtPeriodEnd: boolean;
     closed: boolean;
     hasPaymentMethod: boolean;
+    /** A renewal payment failed, and Stripe is still trying to collect it. */
+    paymentOverdue?: boolean | undefined;
     tier: Peal.PlanTier;
     /** UTC calendar month in YYYY-MM format */
     usageMonth?: string | undefined;

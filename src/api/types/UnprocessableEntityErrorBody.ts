@@ -7,6 +7,7 @@ export type UnprocessableEntityErrorBody =
     | Peal.PostNotEditableEncoded
     | Peal.EmptyPostPartsEncoded
     | Peal.EmptyPostTargetsEncoded
+    | Peal.PostOptionNotSentEncoded
     | Peal.ConsistencyTimeoutEncoded
     | Peal.CommandIdReusedEncoded
     | Peal.MediaFileMissingEncoded;
