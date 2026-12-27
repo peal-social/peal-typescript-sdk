@@ -11,5 +11,7 @@ export interface WatchPostsResponseStatePostsValueTargetsItem {
     socialAccountId: string;
     /** Opaque identifier using only ASCII letters, digits, underscores, and hyphens */
     targetId: string;
+    /** Address of the live post on the network. */
+    permalink?: string | undefined;
     status?: Peal.WatchPostsResponseStatePostsValueTargetsItemStatus | undefined;
 }

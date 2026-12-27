@@ -225,6 +225,8 @@ export * from "./PostNotFoundEncoded.js";
 export * from "./PostNotFoundEncodedTag.js";
 export * from "./PostNotInReviewBatchEncoded.js";
 export * from "./PostNotInReviewBatchEncodedTag.js";
+export * from "./PostOptionNotSentEncoded.js";
+export * from "./PostOptionNotSentEncodedTag.js";
 export * from "./Profile.js";
 export * from "./ProposalAlreadyExistsEncoded.js";
 export * from "./ProposalAlreadyExistsEncodedTag.js";

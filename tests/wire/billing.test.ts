@@ -530,6 +530,7 @@ describe("BillingClient", () => {
             cancelAtPeriodEnd: true,
             closed: true,
             hasPaymentMethod: true,
+            paymentOverdue: true,
             tier: "free",
             usageMonth: "usageMonth",
             xBillingMode: "includedAllowance",
