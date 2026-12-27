@@ -257,6 +257,47 @@ describe("ReviewsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("createBatch (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                expiresAt: "expiresAt",
+                postIds: ["postIds", "postIds"],
+                reviewBatchId: "x",
+                title: "x",
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/CreateReviewBatch")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.reviews.createBatch({
+                input: {
+                    expiresAt: "expiresAt",
+                    postIds: ["postIds", "postIds"],
+                    reviewBatchId: "x",
+                    title: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("recordDecision (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -486,6 +527,51 @@ describe("ReviewsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("recordDecision (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                comment: null,
+                decision: "approved",
+                postId: "x",
+                reviewBatchId: "x",
+                reviewerName: "x",
+                revision: 1,
+                tokenDigest: null,
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/RecordReviewDecision")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.reviews.recordDecision({
+                input: {
+                    comment: null,
+                    decision: "approved",
+                    postId: "x",
+                    reviewBatchId: "x",
+                    reviewerName: "x",
+                    revision: 1,
+                    tokenDigest: null,
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("revokeBatch (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -610,6 +696,36 @@ describe("ReviewsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("revokeBatch (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { reviewBatchId: "x", workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/RevokeReviewBatch")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.reviews.revokeBatch({
+                input: {
+                    reviewBatchId: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("get (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -714,5 +830,29 @@ describe("ReviewsClient", () => {
         await expect(async () => {
             return await client.reviews.get("key");
         }).rejects.toThrow(Peal.UnprocessableEntityError);
+    });
+
+    test("get (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v1/WorkspaceReviews/key")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.reviews.get("key");
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 });
