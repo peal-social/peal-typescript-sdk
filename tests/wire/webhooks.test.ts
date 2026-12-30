@@ -228,6 +228,47 @@ describe("WebhooksClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("register (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                endpointId: "x",
+                events: ["post.scheduled", "post.scheduled"],
+                secret: "x",
+                url: "url",
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/RegisterWebhookEndpoint")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.webhooks.register({
+                input: {
+                    endpointId: "x",
+                    events: ["post.scheduled", "post.scheduled"],
+                    secret: "x",
+                    url: "url",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("revoke (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -350,6 +391,36 @@ describe("WebhooksClient", () => {
                 },
             });
         }).rejects.toThrow(Peal.UnprocessableEntityError);
+    });
+
+    test("revoke (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { endpointId: "x", workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/RevokeWebhookEndpoint")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.webhooks.revoke({
+                input: {
+                    endpointId: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 
     test("replayDelivery (1)", async () => {
@@ -802,5 +873,29 @@ describe("WebhooksClient", () => {
         await expect(async () => {
             return await client.webhooks.list("key");
         }).rejects.toThrow(Peal.UnprocessableEntityError);
+    });
+
+    test("list (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v1/WorkspaceWebhooks/key")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.webhooks.list("key");
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 });
