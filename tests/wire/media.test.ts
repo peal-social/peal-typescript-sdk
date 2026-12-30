@@ -129,6 +129,36 @@ describe("MediaClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("delete (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { mediaId: "x", workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/DeleteMediaAsset")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.media.delete({
+                input: {
+                    mediaId: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("markReady (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -311,6 +341,51 @@ describe("MediaClient", () => {
                 },
             });
         }).rejects.toThrow(Peal.UnprocessableEntityError);
+    });
+
+    test("markReady (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                byteSize: 1,
+                durationMs: null,
+                height: null,
+                mediaId: "x",
+                sha256: "x",
+                width: null,
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/MarkMediaReady")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.media.markReady({
+                input: {
+                    byteSize: 1,
+                    durationMs: null,
+                    height: null,
+                    mediaId: "x",
+                    sha256: "x",
+                    width: null,
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 
     test("fromUrl (1)", async () => {
@@ -1451,5 +1526,48 @@ describe("MediaClient", () => {
                 },
             });
         }).rejects.toThrow(Peal.UnprocessableEntityError);
+    });
+
+    test("reserveUpload (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                byteSize: 1,
+                contentType: "image/gif",
+                fileName: "x",
+                mediaId: "x",
+                storageKey: "x",
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/ReserveMediaUpload")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.media.reserveUpload({
+                input: {
+                    byteSize: 1,
+                    contentType: "image/gif",
+                    fileName: "x",
+                    mediaId: "x",
+                    storageKey: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 });

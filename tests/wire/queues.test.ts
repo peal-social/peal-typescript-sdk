@@ -219,6 +219,61 @@ describe("QueuesClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("configureSlots (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                slots: [
+                    { dayOfWeek: 6, time: { hour: 23, minute: 59 } },
+                    { dayOfWeek: 6, time: { hour: 23, minute: 59 } },
+                ],
+                timeZone: "timeZone",
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/ConfigureQueueSlots")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.queues.configureSlots({
+                input: {
+                    slots: [
+                        {
+                            dayOfWeek: 6,
+                            time: {
+                                hour: 23,
+                                minute: 59,
+                            },
+                        },
+                        {
+                            dayOfWeek: 6,
+                            time: {
+                                hour: 23,
+                                minute: 59,
+                            },
+                        },
+                    ],
+                    timeZone: "timeZone",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("getSlots (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -312,5 +367,29 @@ describe("QueuesClient", () => {
         await expect(async () => {
             return await client.queues.getSlots("key");
         }).rejects.toThrow(Peal.UnprocessableEntityError);
+    });
+
+    test("getSlots (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v1/WorkspaceQueueSlots/key")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.queues.getSlots("key");
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 });
