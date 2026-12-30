@@ -689,6 +689,40 @@ describe("AdsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("approveChange (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: { adAccountId: "x", expectedDailyBudgetCents: 1, proposalId: "x", workspaceId: "x" },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/ApproveAdChange")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ads.approveChange({
+                input: {
+                    adAccountId: "x",
+                    expectedDailyBudgetCents: 1,
+                    proposalId: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("configureWrites (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -855,6 +889,47 @@ describe("AdsClient", () => {
                 },
             });
         }).rejects.toThrow(Peal.UnprocessableEntityError);
+    });
+
+    test("configureWrites (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                adAccountId: "x",
+                dailyBudgetCapCents: 1,
+                enableWrites: true,
+                monthlySpendCeilingCents: 1,
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/ConfigureAdAccountWrites")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ads.configureWrites({
+                input: {
+                    adAccountId: "x",
+                    dailyBudgetCapCents: 1,
+                    enableWrites: true,
+                    monthlySpendCeilingCents: 1,
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 
     test("connectAccount (1)", async () => {
@@ -1087,6 +1162,51 @@ describe("AdsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("connectAccount (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                adAccountId: "x",
+                defaultAttributionWindow: "1d_view_7d_click",
+                displayName: "x",
+                externalAccountId: "x",
+                network: "meta",
+                vaultRef: "x",
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/ConnectAdAccount")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ads.connectAccount({
+                input: {
+                    adAccountId: "x",
+                    defaultAttributionWindow: "1d_view_7d_click",
+                    displayName: "x",
+                    externalAccountId: "x",
+                    network: "meta",
+                    vaultRef: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("disconnectAccount (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -1209,6 +1329,36 @@ describe("AdsClient", () => {
                 },
             });
         }).rejects.toThrow(Peal.UnprocessableEntityError);
+    });
+
+    test("disconnectAccount (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { adAccountId: "x", workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/DisconnectAdAccount")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ads.disconnectAccount({
+                input: {
+                    adAccountId: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 
     test("proposeChange (1)", async () => {
@@ -1512,6 +1662,65 @@ describe("AdsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("proposeChange (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                adAccountId: "x",
+                campaignId: null,
+                currentValue: "currentValue",
+                estimatedDailySpendDeltaCents: 1,
+                field: "x",
+                kind: "pauseCampaign",
+                linkedPostId: null,
+                network: "meta",
+                proposalId: "x",
+                proposedDailyBudgetCents: 1,
+                proposedValue: "proposedValue",
+                rationale: "x",
+                targetRef: "x",
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/ProposeAdChange")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ads.proposeChange({
+                input: {
+                    adAccountId: "x",
+                    campaignId: null,
+                    currentValue: "currentValue",
+                    estimatedDailySpendDeltaCents: 1,
+                    field: "x",
+                    kind: "pauseCampaign",
+                    linkedPostId: null,
+                    network: "meta",
+                    proposalId: "x",
+                    proposedDailyBudgetCents: 1,
+                    proposedValue: "proposedValue",
+                    rationale: "x",
+                    targetRef: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("rejectChange (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -1638,6 +1847,37 @@ describe("AdsClient", () => {
                 },
             });
         }).rejects.toThrow(Peal.UnprocessableEntityError);
+    });
+
+    test("rejectChange (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { proposalId: "x", reason: "reason", workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/RejectAdChange")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ads.rejectChange({
+                input: {
+                    proposalId: "x",
+                    reason: "reason",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 
     test("rollbackChange (1)", async () => {
@@ -1774,6 +2014,37 @@ describe("AdsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("rollbackChange (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { adAccountId: "x", proposalId: "x", workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/RollbackAdChange")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ads.rollbackChange({
+                input: {
+                    adAccountId: "x",
+                    proposalId: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("get (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -1908,6 +2179,30 @@ describe("AdsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("get (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v1/WorkspaceAds/key")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ads.get("key");
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("watch (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -2017,5 +2312,29 @@ describe("AdsClient", () => {
         await expect(async () => {
             return await client.ads.watch("key");
         }).rejects.toThrow(Peal.ForbiddenError);
+    });
+
+    test("watch (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v1/WorkspaceAds/key/watch")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.ads.watch("key");
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 });

@@ -415,6 +415,55 @@ describe("ConnectionsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("connect (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                displayName: "x",
+                externalAccountId: "x",
+                handle: "x",
+                loginKind: null,
+                platform: "linkedin",
+                socialAccountId: "x",
+                tokenExpiresAt: null,
+                vaultRef: "x",
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/ConnectSocialAccount")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connections.connect({
+                input: {
+                    displayName: "x",
+                    externalAccountId: "x",
+                    handle: "x",
+                    loginKind: null,
+                    platform: "linkedin",
+                    socialAccountId: "x",
+                    tokenExpiresAt: null,
+                    vaultRef: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("createConnectLink (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -691,6 +740,51 @@ describe("ConnectionsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("createConnectLink (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                allowedAdNetworks: ["meta", "meta"],
+                allowedPlatforms: ["linkedin", "linkedin"],
+                connectLinkId: "x",
+                expiresAt: "expiresAt",
+                label: "x",
+                maxUses: 50,
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/CreateConnectLink")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connections.createConnectLink({
+                input: {
+                    allowedAdNetworks: ["meta", "meta"],
+                    allowedPlatforms: ["linkedin", "linkedin"],
+                    connectLinkId: "x",
+                    expiresAt: "expiresAt",
+                    label: "x",
+                    maxUses: 50,
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("disconnect (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -813,6 +907,36 @@ describe("ConnectionsClient", () => {
                 },
             });
         }).rejects.toThrow(Peal.UnprocessableEntityError);
+    });
+
+    test("disconnect (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { socialAccountId: "x", workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/DisconnectSocialAccount")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connections.disconnect({
+                input: {
+                    socialAccountId: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 
     test("resumeSocialAccount (1)", async () => {
@@ -939,6 +1063,36 @@ describe("ConnectionsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("resumeSocialAccount (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { socialAccountId: "x", workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/ResumeSocialAccount")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connections.resumeSocialAccount({
+                input: {
+                    socialAccountId: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("revokeConnectLink (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -1061,6 +1215,36 @@ describe("ConnectionsClient", () => {
                 },
             });
         }).rejects.toThrow(Peal.UnprocessableEntityError);
+    });
+
+    test("revokeConnectLink (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { connectLinkId: "x", workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/RevokeConnectLink")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connections.revokeConnectLink({
+                input: {
+                    connectLinkId: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 
     test("setXAnalyticsOptIn (1)", async () => {
@@ -1193,6 +1377,37 @@ describe("ConnectionsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("setXAnalyticsOptIn (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { enabled: true, socialAccountId: "x", workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/SetXAnalyticsOptIn")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connections.setXAnalyticsOptIn({
+                input: {
+                    enabled: true,
+                    socialAccountId: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("get (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -1303,6 +1518,30 @@ describe("ConnectionsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("get (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v1/WorkspaceConnections/key")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connections.get("key");
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("watch (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -1405,5 +1644,29 @@ describe("ConnectionsClient", () => {
         await expect(async () => {
             return await client.connections.watch("key");
         }).rejects.toThrow(Peal.ForbiddenError);
+    });
+
+    test("watch (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v1/WorkspaceConnections/key/watch")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.connections.watch("key");
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 });
