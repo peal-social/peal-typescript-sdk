@@ -27,7 +27,7 @@ import type * as Peal from "../../../../index.js";
  *                     socialAccountId: "conn_bsky_northstar",
  *                     targetId: "tgt_bsky_01"
  *                 }],
- *             title: "Peal V2 Launch Announcement",
+ *             title: "Peal Launch Announcement",
  *             workspaceId: "ws_northstar"
  *         }
  *     }

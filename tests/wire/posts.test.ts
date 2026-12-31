@@ -129,6 +129,36 @@ describe("PostsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("cancel (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { postId: "x", workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/CancelPost")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.posts.cancel({
+                input: {
+                    postId: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("create (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -149,7 +179,7 @@ describe("PostsClient", () => {
                     { platform: "x", socialAccountId: "conn_x_northstar", targetId: "tgt_x_01" },
                     { platform: "bluesky", socialAccountId: "conn_bsky_northstar", targetId: "tgt_bsky_01" },
                 ],
-                title: "Peal V2 Launch Announcement",
+                title: "Peal Launch Announcement",
                 workspaceId: "ws_northstar",
             },
         };
@@ -198,7 +228,7 @@ describe("PostsClient", () => {
                         targetId: "tgt_bsky_01",
                     },
                 ],
-                title: "Peal V2 Launch Announcement",
+                title: "Peal Launch Announcement",
                 workspaceId: "ws_northstar",
             },
         });
@@ -1278,6 +1308,49 @@ describe("PostsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("review (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: {
+                comment: null,
+                decision: "approved",
+                postId: "x",
+                reviewerName: "x",
+                revision: 1,
+                workspaceId: "x",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/ReviewPost")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.posts.review({
+                input: {
+                    comment: null,
+                    decision: "approved",
+                    postId: "x",
+                    reviewerName: "x",
+                    revision: 1,
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("schedule (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -1461,6 +1534,40 @@ describe("PostsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("schedule (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            input: { postId: "x", scheduledAt: "scheduledAt", timeZone: "timeZone", workspaceId: "x" },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/SchedulePost")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.posts.schedule({
+                input: {
+                    postId: "x",
+                    scheduledAt: "scheduledAt",
+                    timeZone: "timeZone",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("submitForReview (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -1583,6 +1690,36 @@ describe("PostsClient", () => {
                 },
             });
         }).rejects.toThrow(Peal.UnprocessableEntityError);
+    });
+
+    test("submitForReview (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { postId: "x", workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/SubmitPostForReview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.posts.submitForReview({
+                input: {
+                    postId: "x",
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 
     test("update (1)", async () => {
@@ -2076,6 +2213,30 @@ describe("PostsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("get (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v1/WorkspacePosts/key")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.posts.get("key");
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("watch (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -2169,5 +2330,29 @@ describe("PostsClient", () => {
         await expect(async () => {
             return await client.posts.watch("key");
         }).rejects.toThrow(Peal.ForbiddenError);
+    });
+
+    test("watch (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v1/WorkspacePosts/key/watch")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.posts.watch("key");
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 });

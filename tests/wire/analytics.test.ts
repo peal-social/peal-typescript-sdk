@@ -942,6 +942,30 @@ describe("AnalyticsClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("get (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v1/WorkspaceAnalytics/key")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.analytics.get("key");
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("getOrganic (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -1051,5 +1075,29 @@ describe("AnalyticsClient", () => {
         await expect(async () => {
             return await client.analytics.getOrganic("key");
         }).rejects.toThrow(Peal.UnprocessableEntityError);
+    });
+
+    test("getOrganic (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v1/WorkspaceOrganicAnalytics/key")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.analytics.getOrganic("key");
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 });

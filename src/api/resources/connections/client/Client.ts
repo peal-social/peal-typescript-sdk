@@ -136,6 +136,7 @@ export class ConnectionsClient {
      * @throws {@link Peal.UnauthorizedError}
      * @throws {@link Peal.ForbiddenError}
      * @throws {@link Peal.UnprocessableEntityError}
+     * @throws {@link Peal.ServiceUnavailableError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
      *
@@ -205,6 +206,8 @@ export class ConnectionsClient {
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -228,6 +231,7 @@ export class ConnectionsClient {
      * @throws {@link Peal.ForbiddenError}
      * @throws {@link Peal.ConflictError}
      * @throws {@link Peal.UnprocessableEntityError}
+     * @throws {@link Peal.ServiceUnavailableError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
      *
@@ -300,6 +304,8 @@ export class ConnectionsClient {
                     throw new Peal.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -321,6 +327,7 @@ export class ConnectionsClient {
      * @throws {@link Peal.UnauthorizedError}
      * @throws {@link Peal.ForbiddenError}
      * @throws {@link Peal.UnprocessableEntityError}
+     * @throws {@link Peal.ServiceUnavailableError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
      *
@@ -383,6 +390,8 @@ export class ConnectionsClient {
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -404,6 +413,7 @@ export class ConnectionsClient {
      * @throws {@link Peal.UnauthorizedError}
      * @throws {@link Peal.ForbiddenError}
      * @throws {@link Peal.UnprocessableEntityError}
+     * @throws {@link Peal.ServiceUnavailableError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
      *
@@ -466,6 +476,8 @@ export class ConnectionsClient {
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -487,6 +499,7 @@ export class ConnectionsClient {
      * @throws {@link Peal.UnauthorizedError}
      * @throws {@link Peal.ForbiddenError}
      * @throws {@link Peal.UnprocessableEntityError}
+     * @throws {@link Peal.ServiceUnavailableError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
      *
@@ -549,6 +562,8 @@ export class ConnectionsClient {
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -570,6 +585,7 @@ export class ConnectionsClient {
      * @throws {@link Peal.UnauthorizedError}
      * @throws {@link Peal.ForbiddenError}
      * @throws {@link Peal.UnprocessableEntityError}
+     * @throws {@link Peal.ServiceUnavailableError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
      *
@@ -633,6 +649,8 @@ export class ConnectionsClient {
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -655,6 +673,7 @@ export class ConnectionsClient {
      * @throws {@link Peal.UnauthorizedError}
      * @throws {@link Peal.ForbiddenError}
      * @throws {@link Peal.UnprocessableEntityError}
+     * @throws {@link Peal.ServiceUnavailableError}
      * @throws {@link errors.PealError}
      * @throws {@link errors.PealTimeoutError}
      *
@@ -721,6 +740,8 @@ export class ConnectionsClient {
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new Peal.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,
@@ -798,6 +819,8 @@ export class ConnectionsClient {
                     throw new Peal.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new Peal.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Peal.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.PealError({
                         statusCode: _response.error.statusCode,

@@ -129,6 +129,36 @@ describe("BillingClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("cancelSubscription (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { cancelImmediately: true, workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/CancelSubscription")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.cancelSubscription({
+                input: {
+                    cancelImmediately: true,
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("configureXGuardrail (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -257,6 +287,37 @@ describe("BillingClient", () => {
         }).rejects.toThrow(Peal.UnprocessableEntityError);
     });
 
+    test("configureXGuardrail (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { mode: "includedAllowance", monthlyCapCents: 1, workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/ConfigureXGuardrail")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.configureXGuardrail({
+                input: {
+                    mode: "includedAllowance",
+                    monthlyCapCents: 1,
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
+    });
+
     test("removePaymentMethod (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PealClient({
@@ -375,6 +436,35 @@ describe("BillingClient", () => {
                 },
             });
         }).rejects.toThrow(Peal.UnprocessableEntityError);
+    });
+
+    test("removePaymentMethod (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { input: { workspaceId: "x" } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/RemovePaymentMethod")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.removePaymentMethod({
+                input: {
+                    workspaceId: "x",
+                },
+            });
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 
     test("getUsage (1)", async () => {
@@ -621,5 +711,29 @@ describe("BillingClient", () => {
         await expect(async () => {
             return await client.billing.getEntitlements("key");
         }).rejects.toThrow(Peal.UnprocessableEntityError);
+    });
+
+    test("getEntitlements (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PealClient({
+            maxRetries: 0,
+            token: "test",
+            xPostHogSessionId: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/v1/WorkspaceEntitlements/key")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.getEntitlements("key");
+        }).rejects.toThrow(Peal.ServiceUnavailableError);
     });
 });
